@@ -664,22 +664,25 @@ The design makes it readable: a message states which document is expected, and t
     keywords: [
       ['kering', 6], ['privilege', 6], ['luxe', 4], ['luxury', 4], ['40k', 5], ['40 000', 5], ['40000', 5],
       ['carte', 3], ['card', 3], ['mobile', 3], ['application mobile', 4], ['mobile app', 4], ['quota', 5],
-      ['boutique', 3], ['retail', 3], ['projet mobile', 7], ['mobile project', 7],
+      ['boutique', 3], ['retail', 3], ['mvp', 6], ['vendeur', 5], ['sales associate', 5], ['scale', 3], ['projet mobile', 7], ['mobile project', 7],
     ],
     answer: {
       fr: {
         standard: `### Contexte
-De septembre 2022 à décembre 2023, Anne-Sophie est Product Designer au sein du **Groupe Kering**. Le projet : **numériser une carte de réduction physique** en une application mobile évolutive, la *Privilege Card*.
+De septembre 2022 à décembre 2023, Anne-Sophie est Product Designer au sein du **Groupe Kering**. Le projet : **numériser une carte de réduction physique** en une application mobile évolutive, la *Privilege Card*. Elle l'accompagne **du MVP jusqu'à 40 000 utilisateurs actifs**.
+
+L'application sert trois profils aux besoins très différents : les clients, les vendeurs en boutique et les administrateurs.
 
 ### Démarche
 - **Comprendre** — recherche utilisateurs, ateliers, audits et cartographies UX de parcours complexes.
 - **Concevoir** — conception UI et composants de Design System pensés pour évoluer avec l'application.
-- **Valider** — tests utilisateurs itératifs.
+- **Valider** — tests utilisateurs itératifs avant chaque évolution, en lien étroit avec les PO et les développeurs.
 
 ### Impact
-- ==40 000 utilisateurs== actifs sur l'application.
+- ==40 000 utilisateurs== actifs sur l'application.
 - **Fiabilisation** de la gestion des quotas d'achat et du respect des restrictions de vente en boutique.`,
-        express: `- **Projet** : carte de réduction physique → application mobile *Privilege Card* (sept. 2022 – déc. 2023).
+        express: `- **Projet** : carte de réduction physique → application mobile *Privilege Card*, du MVP à 40 000 utilisateurs (sept. 2022 – déc. 2023).
+- **Utilisateurs** : clients, vendeurs en boutique et administrateurs.
 - **Démarche** : recherche utilisateurs, ateliers, cartographies UX, composants de Design System, tests itératifs.
 - **Impact** : ==40 000 utilisateurs== actifs.
 - **Métier** : quotas d'achat et restrictions de vente en boutique fiabilisés.`,
@@ -690,17 +693,20 @@ De septembre 2022 à décembre 2023, Anne-Sophie est Product Designer au sein du
       },
       en: {
         standard: `### Context
-From September 2022 to December 2023, Anne-Sophie was a Product Designer at **Kering Group**. The project: **digitising a physical discount card** into a scalable mobile app, the *Privilege Card*.
+From September 2022 to December 2023, Anne-Sophie was a Product Designer at **Kering Group**. The project: **digitising a physical discount card** into a scalable mobile app, the *Privilege Card*. She took it **from the MVP to 40,000 active users**.
+
+The app serves three profiles with very different needs: customers, in-store sales associates and administrators.
 
 ### Approach
 - **Understand** — user research, workshops, UX audits and mapping of complex journeys.
 - **Design** — UI design and Design System components built to evolve with the app.
-- **Validate** — iterative user testing.
+- **Validate** — iterative user testing before each release, working closely with POs and developers.
 
 ### Impact
 - ==40,000 active users== on the app.
 - **More reliable** purchase-quota management and in-store sales restrictions.`,
-        express: `- **Project**: physical discount card → *Privilege Card* mobile app (Sep 2022 – Dec 2023).
+        express: `- **Project**: physical discount card → *Privilege Card* mobile app, from MVP to 40,000 users (Sep 2022 – Dec 2023).
+- **Users**: customers, in-store sales associates and administrators.
 - **Approach**: user research, workshops, UX mapping, Design System components, iterative testing.
 - **Impact**: ==40,000 active users==.
 - **Business**: purchase quotas and in-store sales restrictions made reliable.`,
