@@ -1,4 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import NewTabHint from './NewTabHint';
+import TableScroll from './TableScroll';
 
 /**
  * Rendu Markdown léger, tolérant au texte partiel (streaming) :
@@ -36,7 +39,11 @@ function inline(text: string): ReactNode[] {
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return (
         <code key={i} className="rounded-md bg-accent-tint px-1.5 py-0.5 font-mono text-[0.85em] text-accent-text">
-          {part.slice(1, -1)}
+          {/* Un nom de classe ou de token ne se coupe jamais (pas même à un tiret) ; la ligne peut passer entre deux noms. */}
+          {part
+            .slice(1, -1)
+            .split(/(\s+)/)
+            .map((word, w) => (w % 2 ? word : <span key={w} className="whitespace-nowrap">{word}</span>))}
         </code>
       );
     }
@@ -51,6 +58,16 @@ function inline(text: string): ReactNode[] {
           className="t-all break-words font-medium text-accent-text underline decoration-1 underline-offset-4 hover:decoration-2"
         >
           {link[1]}
+          {external && (
+            <>
+              {/* La flèche montre qu'on quitte la page ; elle reste collée au dernier mot */}
+              <span className="whitespace-nowrap">
+                {'\u2060' /* gluon invisible : la flèche ne passe jamais seule à la ligne */}
+                <ArrowUpRight size={13} className="ml-0.5 inline-block align-[-1px] text-vermillion" aria-hidden />
+              </span>
+              <NewTabHint />
+            </>
+          )}
         </a>
       );
     }
@@ -122,12 +139,13 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
       if (rows.length === 0) continue; // tableau encore incomplet pendant le streaming
       const [head, ...body] = rows;
       out.push(
-        <div key={key++} className="my-4 overflow-x-auto rounded-2xl border border-line bg-elevated">
-          <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+        <TableScroll key={key++}>
+          {/* Jusqu'à trois colonnes, le tableau s'adapte à l'écran ; au-delà, ou si un nom de code est trop long, il défile. */}
+          <table className={`w-full border-collapse text-left text-sm tabular-nums ${head.length > 3 ? 'min-w-[420px]' : ''}`}>
             <thead>
               <tr className="border-b border-rule">
                 {head.map((c, j) => (
-                  <th key={j} className="eyebrow px-4 py-3 font-semibold text-ink">
+                  <th key={j} className="eyebrow px-3 py-3 font-semibold text-ink sm:px-4">
                     {inline(c)}
                   </th>
                 ))}
@@ -137,7 +155,7 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
               {body.map((r, ri) => (
                 <tr key={ri} className="border-t border-line align-top first:border-t-0">
                   {r.map((c, j) => (
-                    <td key={j} className="px-4 py-2.5 leading-relaxed">
+                    <td key={j} className="px-3 py-2.5 leading-relaxed sm:px-4">
                       {inline(c)}
                     </td>
                   ))}
@@ -145,7 +163,7 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
               ))}
             </tbody>
           </table>
-        </div>,
+        </TableScroll>,
       );
       continue;
     }

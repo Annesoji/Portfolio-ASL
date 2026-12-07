@@ -1,4 +1,4 @@
-<!-- source-hash: b4bd94f1e332 -->
+<!-- source-hash: 24ca9c2fa5f2 -->
 ---
 name: asl-design-system
 description: Design System of Anne-Sophie Leroy's portfolio — colours through tokens, neutral and solid surfaces, reserved shadow, colour meanings, component structure (buttons, tags, cards, menus), action hierarchy, layout and typography without all caps. Use it whenever you create or modify a component, a screen, a style, a colour or a button in this project, even if the request does not mention a “design system” (for example “add a card”, “make this block more visible”, “create a banner”).
@@ -8,7 +8,7 @@ description: Design System of Anne-Sophie Leroy's portfolio — colours through 
 
 This portfolio has a precise direction: restrained, readable, with colour reserved for what matters.
 Your role is to build screens that blend into it, not to make them “prettier” in your own way.
-When in doubt, go simpler.
+When in doubt about how to do it, go simpler. If a value or a name is missing, ask: see “When a decision is missing”.
 
 ## Before writing code
 
@@ -77,6 +77,24 @@ Sometimes you are explicitly asked for what a rule forbids (“add a gradient”
 
 Build the compliant version that reaches the same goal, then say clearly what you did not do and why, and offer to do it anyway if they insist. Do not add it silently, and do not refuse without delivering anything.
 
+## When a decision is missing
+
+You never decide on Anne-Sophie's behalf. If a value, a name or a rule does not exist in the system, ask before writing it.
+
+This covers:
+
+- a colour, a size, a radius or a spacing, even one derived from an existing value: a lighter shade of a token is still a decision;
+- a variant, a state or a shape that does not exist yet;
+- a token or component name.
+
+Assembling a new component from the building blocks and tokens that already exist (pill, card, badge) is not a decision: build it, then say so when you deliver, as `references/composants.md` provides.
+
+To ask: say what is missing and why you need it now. Offer 2 or 3 options, each with its advantage in one line, and recommend one. Wait for an explicit answer: agreement given on something else does not count.
+
+You can act without asking when you apply a decision already made, exactly as it is written. If you find a value that does not come from the system: in the code you have just written, fix it; in the code that existed before you, flag it and suggest a fix, without changing it silently.
+
+Why: an invented value goes unnoticed in review, then gets copied elsewhere. The system drifts without anyone deciding it.
+
 ## Composing the screen
 
 A screen can follow the four rules and still fail: elements that overlap, lines that separate nothing. Before creating or reorganising a block, read “Layout” in `references/fondations.md`.
@@ -97,6 +115,8 @@ With no argument, it checks all of `src/`. It reports two levels:
 - `?` to check: the script cannot decide on its own (a shadow, a coloured surface). See whether the use is legitimate.
 
 The script does not see everything. It judges neither the meaning of a colour (rule 4), nor the structure of a component (icon on the right, suggestion card), nor the composition: a text that covers another escapes it. These points remain yours.
+
+If you changed a colour in `src/index.css`, also run `npm run check:a11y`: it recalculates the contrasts in both themes and blocks below the AA threshold.
 
 If you have to depart from a rule, write the reason just above the line, then say so clearly in your reply:
 

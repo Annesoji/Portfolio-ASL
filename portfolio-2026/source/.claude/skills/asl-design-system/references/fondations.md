@@ -14,25 +14,68 @@ Tout doit pouvoir se lire, s'atteindre au clavier et s'annoncer, dans les deux t
 - Un état (sélectionné, ouvert) est aussi annoncé : `aria-pressed`, `aria-expanded`, `aria-current`.
 - Un bouton qui ne contient qu'une icône porte un `aria-label`. Une icône décorative porte `aria-hidden`.
 - Les animations se coupent quand la personne a demandé moins de mouvement.
+- Un lien qui ouvre un nouvel onglet le montre par une petite flèche vermillon après son texte, et l'annonce aux lecteurs d'écran (`NewTabHint`).
+- Une zone qui défile horizontalement s'atteint au clavier et le dit : `tabIndex`, `role="region"` et un `aria-label`.
 
 ### Contrastes vérifiés
 
-Rapports calculés sur les valeurs de `src/index.css`. Seuil WCAG AA : 4,5 pour un texte, 3 pour une icône.
+Tous les couples texte et fond utilisés dans les composants, rangés par usage, avec leurs rapports calculés par `npm run check:a11y` sur les valeurs de `src/index.css`. Chaque en-tête donne le seuil WCAG AA du groupe : 4,5 pour un texte, 3 pour une icône, aucun pour un élément décoratif. Un fond semi-transparent est mesuré sur le fond de page ; le script vérifie aussi son seuil sur une carte, et dans la barre latérale quand il y est utilisé.
 
-| Couple | Clair | Sombre |
+| Texte courant · seuil 4,5 | Clair | Sombre |
 |---|---|---|
 | `text-ink` sur `bg-bg` | 14,8 | 14,4 |
+| `text-ink` sur `bg-elevated` | 16,2 | 12,8 |
+| `text-ink` sur `bg-sidebar` | 14,0 | 15,2 |
+| `text-ink` sur `bg-surface-2` | 13,0 | 11,4 |
 | `text-muted` sur `bg-bg` | 6,7 | 7,9 |
 | `text-muted` sur `bg-elevated` | 7,3 | 7,1 |
-| `text-olive-fg` sur `bg-olive` | 6,5 | 5,3 |
+| `text-muted` sur `bg-sidebar` | 6,3 | 8,4 |
+| `text-muted` sur `bg-surface-2` | 5,8 | 6,3 |
+| `text-accent-text` sur `bg-bg` (liens) | 12,3 | 8,7 |
+| `text-accent-text` sur `bg-elevated` | 13,5 | 7,8 |
+| `text-accent-text` sur `bg-accent-tint` | 10,5 | 7,1 |
+
+| Boutons et messages · seuil 4,5 | Clair | Sombre |
+|---|---|---|
 | `text-accent-fg` sur `bg-accent` | 12,8 | 7,0 |
-| Tag olive pâle | 7,5 | 7,7 |
-| Tag IA | 4,9 | 8,0 |
-| Tag friction | 6,3 | 6,8 |
+| `text-accent-fg` sur `bg-accent-hover` (survol) | 10,2 | 8,8 |
+| `text-accent` sur `bg-accent-fg` (numéro de la dernière étape) | 12,8 | 7,0 |
+| `text-olive-fg` sur `bg-olive` | 6,5 | 5,4 |
+| `text-bg` sur `bg-ink` | 14,8 | 14,4 |
+| `text-bubble-fg` sur `bg-bubble` (votre message) | 14,8 | 14,4 |
+
+| Tags · seuil 4,5 | Clair | Sombre |
+|---|---|---|
+| `text-olive-text` sur `bg-olive-tint` (positif) | 6,9 | 7,7 |
+| `--ai-text` sur `--ai-tint` (IA) | 4,5 | 8,0 |
+| `--warn-text` sur `--warn-tint` (friction) | 5,8 | 6,8 |
+
+| Bloc de code · seuil 4,5 | Clair | Sombre |
+|---|---|---|
+| `--code-ink` sur `--code-bg` | 13,8 | 16,0 |
+| `--code-muted` sur `--code-bg` | 6,8 | 7,4 |
+| `--code-heading` sur `--code-bg` | 8,3 | 9,6 |
+| `--code-key` sur `--code-bg` | 9,6 | 11,2 |
+| `--code-key` sur `--code-key-tint` | 6,7 | 8,0 |
+
+| Icônes · seuil 3 | Clair | Sombre |
+|---|---|---|
+| `text-olive` sur `bg-olive-fg` (pastille) | 6,5 | 5,4 |
+| `text-ink` sur `bg-line` (survol d'un bouton-icône) | 10,6 | 10,6 |
 | `text-vermillion` sur `bg-bg` | 3,3 | 5,6 |
+| `text-vermillion` sur `bg-elevated` | 3,6 | 5,0 |
+
+| Décoratif · sans seuil | Clair | Sombre |
+|---|---|---|
+| `--ai` sur `--bg` (point IA) | 2,9 | 7,2 |
 | `border-line` sur `bg-bg` | 1,4 | 1,4 |
 
-Tous les couples de texte passent AA dans les deux thèmes. Le vermillon ne passe pas pour du texte en thème clair : il reste une ponctuation. `border-line` est un trait décoratif : il ne doit jamais être le seul indice d'un état. Si tu crées un nouveau couple, calcule son contraste avant de l'utiliser.
+Tous les couples de texte passent AA dans les deux thèmes.
+
+- Le vermillon ne passe pas pour du texte en thème clair : il reste une ponctuation.
+- Un élément décoratif, comme `border-line`, ne porte jamais seul une information ni un état.
+- Un nouveau couple est une décision : demande avant de l'utiliser, puis ajoute sa ligne dans le tableau de son usage.
+- Le script bloque si un composant utilise un couple absent, si un rapport passe sous son seuil ou si un chiffre affiché n'est plus le vrai.
 
 ## Mise en page
 

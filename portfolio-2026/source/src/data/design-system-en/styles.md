@@ -1,4 +1,4 @@
-<!-- source-hash: 793e7e263f9c -->
+<!-- source-hash: 0b025d4ee12d -->
 # Styles
 
 Colour, typography, shapes, elevation, icons. The source of truth for values remains `src/index.css`:
@@ -24,7 +24,7 @@ Each colour has a single meaning. Everything goes through tokens, which change v
 | `border-line` | Standard outline of cards and fields |
 | `border-rule` | Strong line: heading rule, outlined button |
 
-Backgrounds are neutral and solid: no gradient, no texture, no translucent background, no large coloured surface.
+Backgrounds are neutral and solid: no gradient, no texture, no decorative transparency effect (frosted glass, blur), no large coloured surface. The light veils of the tokens (`surface-2`, tag backgrounds) are not an effect: they stay solid.
 
 ### Dark theme
 

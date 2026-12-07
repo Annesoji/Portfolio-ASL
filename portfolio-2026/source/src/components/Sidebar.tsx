@@ -4,6 +4,7 @@ import type { UIStrings } from '../data/i18n';
 import { contact, personalProjects, projects } from '../data/profile';
 import type { Lang, Theme } from '../types';
 import Monogram from './Monogram';
+import NewTabHint from './NewTabHint';
 
 interface Props {
   t: UIStrings;
@@ -223,6 +224,7 @@ export default function Sidebar(p: Props) {
               className="t-all inline-flex items-center gap-1.5 hover:text-ink"
             >
               <Linkedin size={13} className="text-accent-text" aria-hidden /> LinkedIn
+              <NewTabHint />
             </a>
             <a href={contact.phoneHref} className="t-all inline-flex items-center gap-1.5 hover:text-ink">
               <Phone size={13} className="text-accent-text" aria-hidden /> {contact.phone}

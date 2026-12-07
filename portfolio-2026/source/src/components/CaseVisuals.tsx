@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Bot, Check, ChevronsLeftRight, ClipboardList,
 import { GRDF_PROTOTYPE, GRDF_PROTOTYPE_LINK, GRDF_SITE, grdfStrings } from '../data/grdfFlow';
 import { VITALIZE_PROTOTYPE, VITALIZE_PROTOTYPE_LINK, vitalizDecisions, vitalizeStrings } from '../data/vitalize';
 import type { Lang, Localized } from '../types';
+import NewTabHint from './NewTabHint';
 
 /**
  * Blocs visuels insérés dans l'étude de cas « équipe UX augmentée » (lignes `[[nom]]` du texte).
@@ -380,6 +381,7 @@ export function GrdfGallery({ lang, set }: { lang: Lang; set: GrdfSet }) {
             {/* Une image seule s'affiche en entier ; une paire est recadrée à la même hauteur */}
             <img src={grdfImage(shot.file)} alt={shot.caption[lang]} loading="lazy" className={single ? 'block h-auto w-full' : 'block aspect-[16/10] w-full object-cover object-top'} />
             <span className="block flex-1 border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{shot.caption[lang]}</span>
+            <NewTabHint />
           </a>
         </li>
       ))}
@@ -413,6 +415,7 @@ function PhonePrototype({ id, eyebrow, title, text, embed, frameTitle, links, ta
             {links.map((link, i) => (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? 'btn-primary' : 'btn-secondary'}>
                 {link.label} <ArrowUpRight size={15} aria-hidden />
+                <NewTabHint />
               </a>
             ))}
           </div>
@@ -458,6 +461,7 @@ export function VitalizeShot({ lang, shot }: { lang: Lang; shot: VitalizeShotId 
     <a href={src} target="_blank" rel="noopener noreferrer" className="t-all my-4 block overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
       <img src={src} alt={caption} loading="lazy" className="block h-auto w-full" />
       <span className="block border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</span>
+      <NewTabHint />
     </a>
   );
 }

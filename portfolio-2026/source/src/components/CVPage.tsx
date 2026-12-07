@@ -2,6 +2,7 @@ import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import type { UIStrings } from '../data/i18n';
 import { contact, education, experiences, interests, languages, pitch, skillGroups, title } from '../data/profile';
 import type { Lang } from '../types';
+import NewTabHint from './NewTabHint';
 
 interface Props {
   t: UIStrings;
@@ -91,6 +92,7 @@ export default function CVPage({ t, lang }: Props) {
                 className="t-all inline-flex items-center gap-1.5 hover:text-ink"
               >
                 <Linkedin size={14} aria-hidden /> {contact.linkedin}
+                <NewTabHint />
               </a>
             </li>
           </ul>

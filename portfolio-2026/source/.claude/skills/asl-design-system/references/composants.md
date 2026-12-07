@@ -305,7 +305,7 @@ Pour comparer des éléments selon les mêmes critères.
 
 <!-- exemple: table -->
 
-Un tableau s'écrit toujours en Markdown dans la réponse : `src/components/Markdown.tsx` le met en forme (en-tête en petit libellé, filets fins, défilement horizontal sur mobile). Ne le construis pas à la main.
+Un tableau s'écrit toujours en Markdown dans la réponse : `src/components/Markdown.tsx` le met en forme (en-tête en petit libellé, filets fins, un nom de code jamais coupé ; jusqu'à trois colonnes il s'adapte à l'écran, au-delà ou si un nom de code est trop long, il défile horizontalement, et la mention « Faites défiler » l'indique jusqu'à la fin du tableau). Ne le construis pas à la main.
 
 ## Navigation
 

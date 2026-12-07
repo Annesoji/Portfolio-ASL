@@ -7,7 +7,7 @@ description: Design System du portfolio d'Anne-Sophie Leroy — couleurs par tok
 
 Ce portfolio a une direction précise : sobre, lisible, avec la couleur réservée à ce qui compte.
 Ton rôle est de construire des écrans qui s'y fondent, pas de les rendre « plus beaux » à ta façon.
-En cas de doute, fais plus simple.
+En cas de doute sur la manière de faire, fais plus simple. S'il te manque une valeur ou un nom, demande : voir « Quand une décision manque ».
 
 ## Avant d'écrire du code
 
@@ -76,6 +76,24 @@ Il arrive qu'on te demande explicitement ce qu'une règle interdit (« mets un d
 
 Construis la version conforme qui atteint le même but, puis dis clairement ce que tu n'as pas fait et pourquoi, et propose de le faire quand même si elle y tient. Ne l'ajoute pas en silence, et ne refuse pas sans rien livrer.
 
+## Quand une décision manque
+
+Tu ne décides jamais à la place d'Anne-Sophie. Si une valeur, un nom ou une règle n'existe pas dans le système, demande avant de l'écrire.
+
+Cela couvre :
+
+- une couleur, une taille, un arrondi ou un espacement, même dérivé d'une valeur existante : une teinte plus claire d'un token reste une décision ;
+- une variante, un état ou une forme qui n'existe pas encore ;
+- un nom de token ou de composant.
+
+Assembler un nouveau composant avec les briques et les tokens qui existent déjà (pilule, carte, pastille) n'est pas une décision : construis-le, puis dis-le en livrant, comme le prévoit `references/composants.md`.
+
+Pour demander : dis ce qui manque et pourquoi tu en as besoin maintenant. Propose 2 ou 3 options, chacune avec son avantage en une ligne, et recommandes-en une. Attends une réponse explicite : un accord donné sur autre chose ne compte pas.
+
+Tu peux agir sans demander quand tu appliques une décision déjà prise, exactement comme elle est écrite. Si tu trouves une valeur qui ne vient pas du système : dans le code que tu viens d'écrire, corrige-la ; dans le code qui existait avant toi, signale-la et propose un correctif, sans la changer en silence.
+
+Pourquoi : une valeur inventée passe inaperçue à la relecture, puis elle est copiée ailleurs. Le système dérive sans que personne l'ait décidé.
+
 ## Composer l'écran
 
 Un écran peut respecter les quatre règles et rester raté : des éléments qui se chevauchent, des traits qui ne séparent rien. Avant de créer ou de réorganiser un bloc, lis « Mise en page » dans `references/fondations.md`.
@@ -96,6 +114,8 @@ Sans argument, il vérifie tout `src/`. Il signale deux niveaux :
 - `?` à vérifier : le script ne peut pas trancher seul (une ombre, une surface colorée). Regarde si l'usage est légitime.
 
 Le script ne voit pas tout. Il ne juge ni le sens d'une couleur (règle 4), ni la structure d'un composant (icône à droite, carte de suggestion), ni la composition : un texte qui en recouvre un autre lui échappe. Ces points restent les tiens.
+
+Si tu as changé une couleur dans `src/index.css`, lance aussi `npm run check:a11y` : il recalcule les contrastes dans les deux thèmes et bloque sous le seuil AA.
 
 Si tu dois t'écarter d'une règle, écris la raison juste au-dessus de la ligne, puis dis-le clairement dans ta réponse :
 

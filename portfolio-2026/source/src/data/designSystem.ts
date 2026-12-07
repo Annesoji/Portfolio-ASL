@@ -46,7 +46,7 @@ export const dsStrings: Localized<{
     next: 'Suivant',
     source: 'Cette page affiche le fichier que l’agent IA lit',
     openTitle: 'Le Design System de ce portfolio',
-    openText: 'Fondations, styles et composants : la page lit directement les fichiers du skill.',
+    openText: 'Fondations, styles et composants : la page lit directement les fichiers du skill.',
     open: 'Voir le Design System',
     link: 'Design System',
   },
@@ -72,7 +72,7 @@ export const dsGroups: { id: DsGroupId; title: Localized }[] = [
 ];
 
 /** Du SKILL.md, la page ne montre que ce qui parle à un lecteur humain. */
-const SKILL_PAGES = ['Les quatre règles non négociables', 'Quand la demande contredit une règle', 'Avant de livrer'];
+const SKILL_PAGES = ['Les quatre règles non négociables', 'Quand la demande contredit une règle', 'Quand une décision manque', 'Avant de livrer'];
 
 const SOURCES: { file: string; path: string; fr: string; group: DsGroupId; level: 2 | 3; only?: string[] }[] = [
   { file: 'SKILL.md', path: 'SKILL.md', fr: skillFr, group: 'start', level: 2, only: SKILL_PAGES },
@@ -88,12 +88,25 @@ function sameShape(a: DsRawPage[], b: DsRawPage[]) {
   return a.length === b.length && a.every((p, i) => p.sections.length === b[i].sections.length);
 }
 
+/**
+ * Typographie française à l'affichage : une espace insécable avant « : ; ? ! » et après « « ».
+ * Les fichiers du skill gardent des espaces normales, plus simples à écrire et à lire pour l'IA ;
+ * la page, elle, ne coupe jamais une ligne juste avant la ponctuation. Le code n'est pas touché.
+ */
+function frenchSpacing(md: string) {
+  return md
+    .split(/(```[\s\S]*?```|`[^`\n]*`)/g)
+    .map((part, i) => (i % 2 ? part : part.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')))
+    .join('');
+}
+
 function build(lang: Lang): (DsPage & { path: string })[] {
   return SOURCES.flatMap((src) => {
     const fr = parseDs(src.fr, src.level);
     const enText = english[`./design-system-en/${src.file}`];
     const en = lang === 'en' && enText ? parseDs(enText, src.level) : null;
     const shown = en && sameShape(fr, en) ? en : fr;
+    const type = shown === fr ? frenchSpacing : (text: string) => text;
     return fr
       .map((p, i) => ({ p, i }))
       .filter(({ p }) => !src.only || src.only.includes(p.title))
@@ -102,11 +115,11 @@ function build(lang: Lang): (DsPage & { path: string })[] {
         group: src.group,
         path: src.path,
         category: shown[i].family,
-        title: shown[i].title,
-        lead: shown[i].lead,
+        title: type(shown[i].title),
+        lead: shown[i].lead && type(shown[i].lead),
         sections: p.sections.map((s, j) => ({
-          title: shown[i].sections[j].title,
-          body: shown[i].sections[j].body,
+          title: shown[i].sections[j].title && type(shown[i].sections[j].title),
+          body: type(shown[i].sections[j].body),
           kind: KINDS[s.title] ?? 'text',
         })),
       }));

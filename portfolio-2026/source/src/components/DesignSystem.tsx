@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { covenantBoard } from '../data/covenantFlow';
 import { dsGroups, dsStrings, getDsPages, type DsPage as DsPageBase } from '../data/designSystem';
-import { SKILL_FOLDER } from '../data/skillExample';
+import { SKILL_FOLDER, SKILL_SOURCE_URL } from '../data/skillExample';
 import { splitList } from '../lib/dsParser';
 import type { UIStrings } from '../data/i18n';
 import type { Lang, Localized } from '../types';
@@ -703,8 +703,18 @@ export default function DesignSystem({ lang, t }: Props) {
             </div>
 
             <p className="mt-12 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-light text-muted">
-              <FileText size={13} className="shrink-0 text-accent-text" aria-hidden /> {s.source} :
-              <code className="font-mono text-[11.5px] text-ink">{SKILL_FOLDER}{page.path}</code>
+              <FileText size={13} className="shrink-0 text-accent-text" aria-hidden /> {s.source}
+              {lang === 'fr' ? '\u00a0:' : ':'}
+              <a
+                href={SKILL_SOURCE_URL + page.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="t-all font-mono text-[11.5px] font-medium text-accent-text underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                {SKILL_FOLDER}{page.path}
+                <ArrowUpRight size={13} className="ml-0.5 inline-block align-[-1px] text-vermillion" aria-hidden />
+                <span className="sr-only">{lang === 'fr' ? ' (sur GitHub, nouvel onglet)' : ' (on GitHub, new tab)'}</span>
+              </a>
             </p>
 
             <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">

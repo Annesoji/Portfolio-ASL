@@ -1,4 +1,4 @@
-<!-- source-hash: da9feafc9322 -->
+<!-- source-hash: 06cb474bce4f -->
 # Components
 
 All the portfolio's components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don't. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
@@ -306,7 +306,7 @@ For comparing elements against the same criteria.
 
 <!-- exemple: table -->
 
-A table is always written in Markdown in the answer: `src/components/Markdown.tsx` formats it (header as a small label, thin rules, horizontal scrolling on mobile). Do not build it by hand.
+A table is always written in Markdown in the answer: `src/components/Markdown.tsx` formats it (header as a small label, thin rules, a code name never split; up to three columns it adapts to the screen, beyond that or if a code name is too long, it scrolls horizontally, and a “Scroll” note says so until the end of the table). Do not build it by hand.
 
 ## Navigation
 

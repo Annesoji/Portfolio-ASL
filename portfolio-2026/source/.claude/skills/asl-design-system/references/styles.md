@@ -23,7 +23,7 @@ Chaque couleur a un seul sens. Tout passe par des tokens, qui changent de valeur
 | `border-line` | Contour courant des cartes et des champs |
 | `border-rule` | Trait marqué : filet de titre, bouton en contour |
 
-Les fonds sont neutres et unis : pas de dégradé, pas de texture, pas de fond translucide, pas de grande surface colorée.
+Les fonds sont neutres et unis : pas de dégradé, pas de texture, pas d'effet de transparence décoratif (verre dépoli, flou), pas de grande surface colorée. Les voiles légers des tokens (`surface-2`, fonds des tags) ne sont pas un effet : ils restent unis.
 
 ### Thème sombre
 

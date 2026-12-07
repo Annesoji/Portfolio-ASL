@@ -1,4 +1,4 @@
-<!-- source-hash: 84ab3c194b63 -->
+<!-- source-hash: 6a8b65b3ba44 -->
 # Foundations
 
 What applies to every screen, whatever the component: accessibility, layout, content.
@@ -15,25 +15,68 @@ Everything must be readable, reachable by keyboard and announced, in both themes
 - A state (selected, open) is also announced: `aria-pressed`, `aria-expanded`, `aria-current`.
 - A button that contains only an icon carries an `aria-label`. A decorative icon carries `aria-hidden`.
 - Animations stop when the person has asked for reduced motion.
+- A link that opens a new tab shows it with a small vermilion arrow after its text, and announces it to screen readers (`NewTabHint`).
+- An area that scrolls horizontally can be reached with the keyboard and says so: `tabIndex`, `role="region"` and an `aria-label`.
 
 ### Verified contrasts
 
-Ratios calculated from the values in `src/index.css`. WCAG AA threshold: 4.5 for text, 3 for an icon.
+Every text and background pair used in the components, grouped by use, with its ratios calculated by `npm run check:a11y` from the values in `src/index.css`. Each header gives the group's WCAG AA threshold: 4.5 for text, 3 for an icon, none for a decorative element. A semi-transparent background is measured on the page background; the script also checks its threshold on a card, and in the sidebar when it is used there.
 
-| Pair | Light | Dark |
+| Body text · threshold 4.5 | Light | Dark |
 |---|---|---|
 | `text-ink` on `bg-bg` | 14.8 | 14.4 |
+| `text-ink` on `bg-elevated` | 16.2 | 12.8 |
+| `text-ink` on `bg-sidebar` | 14.0 | 15.2 |
+| `text-ink` on `bg-surface-2` | 13.0 | 11.4 |
 | `text-muted` on `bg-bg` | 6.7 | 7.9 |
 | `text-muted` on `bg-elevated` | 7.3 | 7.1 |
-| `text-olive-fg` on `bg-olive` | 6.5 | 5.3 |
+| `text-muted` on `bg-sidebar` | 6.3 | 8.4 |
+| `text-muted` on `bg-surface-2` | 5.8 | 6.3 |
+| `text-accent-text` on `bg-bg` (links) | 12.3 | 8.7 |
+| `text-accent-text` on `bg-elevated` | 13.5 | 7.8 |
+| `text-accent-text` on `bg-accent-tint` | 10.5 | 7.1 |
+
+| Buttons and messages · threshold 4.5 | Light | Dark |
+|---|---|---|
 | `text-accent-fg` on `bg-accent` | 12.8 | 7.0 |
-| Pale olive tag | 7.5 | 7.7 |
-| AI tag | 4.9 | 8.0 |
-| Friction tag | 6.3 | 6.8 |
+| `text-accent-fg` on `bg-accent-hover` (hover) | 10.2 | 8.8 |
+| `text-accent` on `bg-accent-fg` (last step number) | 12.8 | 7.0 |
+| `text-olive-fg` on `bg-olive` | 6.5 | 5.4 |
+| `text-bg` on `bg-ink` | 14.8 | 14.4 |
+| `text-bubble-fg` on `bg-bubble` (your message) | 14.8 | 14.4 |
+
+| Tags · threshold 4.5 | Light | Dark |
+|---|---|---|
+| `text-olive-text` on `bg-olive-tint` (positive) | 6.9 | 7.7 |
+| `--ai-text` on `--ai-tint` (AI) | 4.5 | 8.0 |
+| `--warn-text` on `--warn-tint` (friction) | 5.8 | 6.8 |
+
+| Code block · threshold 4.5 | Light | Dark |
+|---|---|---|
+| `--code-ink` on `--code-bg` | 13.8 | 16.0 |
+| `--code-muted` on `--code-bg` | 6.8 | 7.4 |
+| `--code-heading` on `--code-bg` | 8.3 | 9.6 |
+| `--code-key` on `--code-bg` | 9.6 | 11.2 |
+| `--code-key` on `--code-key-tint` | 6.7 | 8.0 |
+
+| Icons · threshold 3 | Light | Dark |
+|---|---|---|
+| `text-olive` on `bg-olive-fg` (badge) | 6.5 | 5.4 |
+| `text-ink` on `bg-line` (icon button hover) | 10.6 | 10.6 |
 | `text-vermillion` on `bg-bg` | 3.3 | 5.6 |
+| `text-vermillion` on `bg-elevated` | 3.6 | 5.0 |
+
+| Decorative · no threshold | Light | Dark |
+|---|---|---|
+| `--ai` on `--bg` (AI dot) | 2.9 | 7.2 |
 | `border-line` on `bg-bg` | 1.4 | 1.4 |
 
-All text pairs pass AA in both themes. Vermilion does not pass for text in the light theme: it remains punctuation. `border-line` is a decorative line: it must never be the only cue for a state. If you create a new pair, calculate its contrast before using it.
+All text pairs pass AA in both themes.
+
+- Vermilion does not pass for text in the light theme: it remains punctuation.
+- A decorative element, such as `border-line`, never carries information or a state on its own.
+- A new pair is a decision: ask before using it, then add its row to the table for its use.
+- The script blocks if a component uses a missing pair, if a ratio falls below its threshold or if a displayed figure is no longer true.
 
 ## Layout
 

@@ -1641,10 +1641,10 @@ Un Design System classique documente pour des personnes. Un skill rend ces même
 ### Ses choix de conception
 - **Chaque règle donne sa raison** : l'IA, comme un nouveau designer, comprend la règle au lieu de l'appliquer à l'aveugle, et sait quoi faire face à un cas imprévu.
 - **Des fichiers ouverts seulement au besoin** : l'agent lit l'essentiel, puis la seule référence utile à sa tâche.
-- **Des contrastes vérifiés** : chaque couple de couleurs est calculé dans les deux thèmes, et tous les textes passent le niveau AA des WCAG.
+- **Des contrastes vérifiés** : chaque couple de couleurs est recalculé par un script avant chaque publication, dans les deux thèmes, et tous les textes passent le niveau AA des WCAG.
 
 ### Gouvernance : une seule source
-La page n'a pas de contenu à elle : elle affiche directement les fichiers du skill. Un script vérifie que la version anglaise suit chaque modification de la version française. Ce que vous lisez est ce que l'IA applique.
+La page n'a pas de contenu à elle : elle affiche directement les fichiers du skill. Un script vérifie que la version anglaise suit chaque modification de la version française. Ce que vous lisez est ce que l'IA applique : [voir le skill sur GitHub](https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/SKILL.md).
 
 ### Ce que ça change
 Même demande confiée à deux agents, sur un projet vide : ==7 critères sur 7== respectés avec le skill, ==3 sur 7== sans. Anne-Sophie l'a conçu et testé avec Claude Code, en corrigeant la règle après chaque test.`,
@@ -1673,10 +1673,10 @@ A classic Design System documents for people. A skill makes those same rules **a
 ### Her design choices
 - **Every rule gives its reason**: the AI, like a new designer, understands the rule instead of applying it blindly, and knows what to do in an unforeseen case.
 - **Files opened only when needed**: the agent reads the essentials, then only the reference its task needs.
-- **Checked contrasts**: every colour pair is calculated in both themes, and all text passes WCAG level AA.
+- **Checked contrasts**: a script recalculates every colour pair before each release, in both themes, and all text passes WCAG level AA.
 
 ### Governance: a single source
-The page has no content of its own: it displays the skill files directly. A script checks that the English version follows every change to the French one. What you read is what the AI applies.
+The page has no content of its own: it displays the skill files directly. A script checks that the English version follows every change to the French one. What you read is what the AI applies: [see the skill on GitHub](https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/SKILL.md).
 
 ### What it changes
 The same request given to two agents, on an empty project: ==7 criteria out of 7== met with the skill, ==3 out of 7== without. Anne-Sophie designed and tested it with Claude Code, fixing the rule after each test.`,

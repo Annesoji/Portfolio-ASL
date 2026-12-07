@@ -1,0 +1,203 @@
+# Formulations de test : une question par ligne, au format « réponse attendue|question ».
+# Plusieurs réponses acceptées : séparées par une virgule (ex. « bnp,ai|… »).
+# Ajoute ici toute question qu'un recruteur a posée et qui est mal tombée.
+
+profile|Qui est Anne-Sophie ?
+profile|Présente-toi
+profile|Résume son profil
+profile|Pourquoi la recruter ?
+profile|Qu'est-ce qu'elle apporte de plus ?
+profile|What makes her different?
+profile|Tell me about her
+profile|Pourquoi elle et pas une autre ?
+impact|Quels résultats a-t-elle obtenus ?
+impact|Quel impact a eu son travail ?
+impact|Des chiffres ?
+impact|What results has she achieved?
+success|Comment sait-elle qu'un design fonctionne ?
+success|Quels KPI suit-elle pour un design ?
+success|How does she know a design works?
+search|Que recherche-t-elle ?
+search|Quel poste vise-t-elle ?
+search|What job is she looking for?
+search|Quel type de poste ?
+search|Est-elle ouverte à d'autres secteurs ?
+availability|Est-elle disponible ?
+availability|Quand peut-elle commencer ?
+availability|CDI ou freelance ?
+availability|Travaille-t-elle en télétravail ?
+availability|Peut-elle bouger à Nice ?
+availability|Where is she based?
+salary|Quel salaire demande-t-elle ?
+salary|Combien gagne-t-elle ?
+salary|What are her salary expectations?
+contact|Comment la joindre ?
+contact|Son email ?
+contact|Son LinkedIn ?
+contact|How can I contact her?
+cv|Télécharger son CV
+cv|Can I get her resume?
+portfoliods|Montre-moi le Design System
+portfoliods|C'est quoi le Design System de ce site ?
+portfoliobuild|Comment ce site a été codé ?
+portfoliobuild|Est-ce que c'est une vraie IA qui répond ?
+portfoliobuild|Tu es ChatGPT ?
+portfoliobuild|Comment marche ce chat ?
+portfoliobuild|Is this a real AI?
+ai|Comment utilise-t-elle l'IA ?
+ai|Quel est son usage de Claude Code ?
+ai|What is vibecoding?
+ai|Comment son équipe travaille avec l'IA ?
+responsibleai|Est-ce que l'IA pose des problèmes éthiques pour elle ?
+responsibleai|Comment évite-t-elle les biais de l'IA ?
+responsibleai|Does she worry about AI ethics?
+designsystem|A-t-elle de l'expérience en Design System ?
+designsystem|Sait-elle construire un Design System ?
+designsystem|Design System experience?
+method|Comment travaille-t-elle ?
+method|Quel est son process ?
+method|Fait-elle de l'UX research ?
+method|Fait-elle des ateliers ?
+method|Travaille-t-elle en agile ?
+method|Comment se passe un projet avec elle ?
+method|What is her process?
+method|Does she do user testing?
+collab|Comment collabore-t-elle avec les devs ?
+collab|Comment gère-t-elle les désaccords ?
+collab|Comment convainc-t-elle un PO ?
+collab|Travaille-t-elle bien en équipe ?
+collab|How does she handle disagreements?
+collab|How does she work with product managers?
+seniority|Est-elle senior ?
+seniority|Combien d'années d'expérience ?
+seniority|A-t-elle déjà encadré quelqu'un ?
+seniority|How many years of experience does she have?
+seniority|Is she a senior designer?
+future|Quels sont ses objectifs de carrière ?
+future|Que veut-elle faire plus tard ?
+future|What are her career goals?
+whyleave|Pourquoi changer de poste ?
+whyleave|Pourquoi veut-elle partir de mc2i ?
+whyleave|Why is she leaving her current job?
+environment|Qu'attend-elle d'une entreprise ?
+environment|Qu'est-ce qui la motive dans une équipe ?
+environment|What does she expect from a company?
+weaknesses|Quels sont ses défauts ?
+weaknesses|Ses points faibles ?
+weaknesses|What is her biggest weakness?
+failure|A-t-elle déjà échoué ?
+failure|Quelle erreur a-t-elle faite ?
+failure|What was her biggest mistake?
+vision|Qu'est-ce que le design pour elle ?
+vision|Pourquoi aime-t-elle le design ?
+vision|What does good design mean to her?
+proudest|Quel est son meilleur projet ?
+proudest|Son projet préféré ?
+proudest|What is she most proud of?
+veille|Comment se tient-elle informée ?
+veille|Quelles newsletters lit-elle ?
+veille|How does she stay current?
+confidential|Peut-elle montrer ses projets clients ?
+confidential|Pourquoi certains projets ne sont pas montrés ?
+confidential|Can we see her real work?
+softskills|Quelles sont ses qualités ?
+softskills|Est-elle curieuse ?
+softskills|Que fait-elle en dehors du travail ?
+softskills|What are her soft skills?
+skills|Quelles sont ses compétences ?
+skills|What are her skills?
+stack|Quels outils maîtrise-t-elle ?
+stack|Est-elle bonne sur Figma ?
+stack|What tools does she use?
+stack|Sait-elle coder en HTML ?
+education|Où a-t-elle étudié ?
+education|Quels diplômes a-t-elle ?
+education|Est-elle certifiée ?
+education|What is her education?
+languages|Parle-t-elle anglais ?
+languages|Quelles langues parle-t-elle ?
+languages|Does she speak English?
+background|Quel est son parcours ?
+background|Elle vient de la mode ?
+background|What is her background?
+projects|Quels sont ses projets ?
+projects|Montre-moi ses projets
+projects|Show me her work
+bnp|Parle-moi de sa mission chez BNP
+bnp|L'équipe UX augmentée par l'IA
+covenant|Le projet de clauses de crédit
+covenant|C'est quoi un covenant ?
+grdf|Le projet GRDF
+grdf|A-t-elle fait de l'accessibilité ?
+grdf|Éco-conception ?
+kering|Le projet Kering
+kering|L'application Privilege Card
+cdc|Le projet Caisse des Dépôts
+vitalize|Le projet Vitaliz
+vitalize|Une application de santé ?
+bloombar|Le projet Bloom Bar
+bloombar|Fait-elle de la 3D ?
+rebrand|Le rebranding McDonald's
+rebrand|Fait-elle de l'identité visuelle ?
+greeting|Bonjour
+greeting|Hello
+thanks|Merci
+thanks|Thanks!
+collab|Comment travaille-t-elle avec les développeurs ?
+method|Quelle est sa méthodologie de design ?
+weaknesses|Quels sont ses axes d'amélioration ?
+seniority|A-t-elle déjà managé une équipe ?
+collab|Comment gère-t-elle un désaccord avec un PO ?
+collab|Comment priorise-t-elle les demandes ?
+stack|Quels outils utilise-t-elle ?
+ai|C'est quoi le vibecoding ?
+grdf|Connaît-elle le RGAA ?
+designsystem|A-t-elle déjà construit un Design System ?
+method|Fait-elle des tests utilisateurs ?
+proudest|Quel est son projet le plus réussi ?
+proudest|De quel projet est-elle la plus fière ?
+failure|Parle-moi d'un échec dont elle a appris
+kering|Montre-moi un projet mobile
+background|A-t-elle de l'expérience en e-commerce ?
+seniority|Est-elle junior ou senior ?
+education|Quelle formation a-t-elle suivie ?
+availability|Est-elle ouverte au télétravail ?
+availability|Peut-elle travailler à Marseille ?
+salary|Quelles sont ses prétentions salariales ?
+whyleave|Pourquoi veut-elle quitter son poste actuel ?
+availability|Est-elle freelance ?
+contact|Comment la contacter ?
+cv|Je peux voir son CV ?
+portfoliobuild|Comment ce portfolio a-t-il été fait ?
+portfoliobuild|Qui a codé ce site ?
+method|Anime-t-elle des ateliers ?
+collab|Comment présente-t-elle son travail aux parties prenantes ?
+collab|Comment se passe son handoff avec les devs ?
+method|Fait-elle du design thinking ?
+method|Fait-elle des benchmarks ?
+bloombar|Quel est son style graphique ?
+vision|Quelle est sa vision du design ?
+vision|Pourquoi le Product Design ?
+search|Quel type d'entreprise cherche-t-elle ?
+collab|Est-ce qu'elle travaille avec des Product Managers ?
+collab|Comment gère-t-elle les contraintes techniques ?
+bnp|Quel est son rôle chez mc2i ?
+profile|Why should we hire her?
+collab|How does she work with developers?
+weaknesses|What are her weaknesses?
+seniority|Does she have leadership experience?
+failure|Tell me about a failure
+method|What is her design process?
+portfoliobuild|How was this site built?
+kering|Parle-moi du projet Kering
+grdf|Montre-moi le projet GRDF
+projects|What are her projects?
+search,seniority|Est-elle prête pour un poste de lead ?
+environment|Quel type de manager lui convient ?
+success|Comment mesure-t-elle le succès d'un design ?
+impact|Quels sont ses résultats ?
+responsibleai|Comment utilise-t-elle l'IA de façon responsable ?
+confidential|Peut-on voir ses projets sous NDA ?
+education|Connaît-elle le numérique responsable ?
+covenant|Qu'est-ce qu'un covenant ?
+softskills|Quels sont ses soft skills ?
