@@ -11,8 +11,9 @@ export interface SectionLink {
 export default function SectionNav({ links, label }: { links: SectionLink[]; label: string }) {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
-    <nav aria-label={label} className="sticky top-0 z-10 -mx-1 mb-5 bg-bg px-1 py-2.5">
-      <ul className="flex gap-1.5 overflow-x-auto">
+    <nav aria-label={label} className="sticky top-0 z-10 -mx-1 mb-5 bg-bg pb-0.5 pt-1.5">
+      {/* La marge intérieure laisse la place à la barre de défilement sous les puces, et au contour du focus autour */}
+      <ul className="flex gap-1.5 overflow-x-auto px-1 pb-2 pt-1">
         {links.map((l, i) => (
           <li key={l.id} className="shrink-0">
             <button
