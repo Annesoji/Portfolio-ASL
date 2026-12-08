@@ -1,5 +1,6 @@
+import { lazy, Suspense } from 'react';
 import { ArrowUpRight, FileText, LayoutGrid, Mail, Play, Square } from 'lucide-react';
-import { dsStrings } from '../data/designSystem';
+import { dsStrings } from '../data/dsStrings';
 import { covenantBoard, flowStrings } from '../data/covenantFlow';
 import { grdfBoard, grdfStrings } from '../data/grdfFlow';
 import { uxBoard } from '../data/uxFlow';
@@ -13,7 +14,9 @@ import Avatar from './Avatar';
 import RepoMap from './RepoMap';
 import { BloomScreens, BloomShot, FigureTiles, PrincipleCards, GrdfCompare, GrdfGallery, GrdfPrototype, RebrandScreens, RebrandShot, RelaySteps, RoleCards, SkillLessons, SkillTest, VitalizDecision, VitalizePrototype, VitalizeShot } from './CaseVisuals';
 import SectionNav, { type SectionLink } from './SectionNav';
-import SkillPreview from './SkillPreview';
+
+// L'aperçu du skill embarque ses fichiers : il ne se charge que dans la réponse qui le montre.
+const SkillPreview = lazy(() => import('./SkillPreview'));
 
 interface Props {
   message: Message;
@@ -143,7 +146,11 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
           </p>
         )}
 
-        {complete && intent.attachment === 'skill' && message.model !== 'express' && <SkillPreview t={t} />}
+        {complete && intent.attachment === 'skill' && message.model !== 'express' && (
+          <Suspense fallback={null}>
+            <SkillPreview t={t} />
+          </Suspense>
+        )}
 
         {complete && (intent.attachment === 'skill' || intent.attachment === 'ds') && (
           <div className="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-3xl border border-line bg-elevated p-5">

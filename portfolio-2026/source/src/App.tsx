@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import ChatMessage from './components/ChatMessage';
-import CVPage, { downloadCV } from './components/CVPage';
-import DesignSystem from './components/DesignSystem';
 import PromptInput from './components/PromptInput';
 import PrototypeViewer from './components/PrototypeViewer';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
+import { downloadCV } from './lib/downloadCV';
+
+// Le CV et le Design System ne se chargent qu'à l'ouverture : l'accueil reste léger.
+const CVPage = lazy(() => import('./components/CVPage'));
+const DesignSystem = lazy(() => import('./components/DesignSystem'));
 import WelcomeScreen from './components/WelcomeScreen';
 import { COVENANT_PROTOTYPE, flowStrings } from './data/covenantFlow';
-import { dsStrings } from './data/designSystem';
+import { dsStrings } from './data/dsStrings';
 import { ui } from './data/i18n';
 import { getIntent } from './data/knowledgeBase';
 import { contact, personalProjects, projects } from './data/profile';
@@ -177,11 +180,15 @@ export default function App() {
         />
 
         {view === 'ds' ? (
-          <DesignSystem lang={lang} t={t} />
+          <Suspense fallback={null}>
+            <DesignSystem lang={lang} t={t} />
+          </Suspense>
         ) : (
           <div ref={scroller} onScroll={onScroll} className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
             {view === 'cv' ? (
-              <CVPage t={t} lang={lang} />
+              <Suspense fallback={null}>
+                <CVPage t={t} lang={lang} />
+              </Suspense>
             ) : chat.messages.length === 0 ? (
               <WelcomeScreen lang={lang} t={t} onPick={askIntent} />
             ) : (

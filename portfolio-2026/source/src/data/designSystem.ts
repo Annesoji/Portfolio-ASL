@@ -26,43 +26,7 @@ export interface DsPage {
   sections: { title: string; body: string; kind: DsSectionKind }[];
 }
 
-export const dsStrings: Localized<{
-  title: string;
-  subtitle: string;
-  pages: string;
-  previous: string;
-  next: string;
-  source: string;
-  openTitle: string;
-  openText: string;
-  open: string;
-  link: string;
-}> = {
-  fr: {
-    title: 'Design System',
-    subtitle: 'Les règles et les composants de ce portfolio',
-    pages: 'Pages',
-    previous: 'Précédent',
-    next: 'Suivant',
-    source: 'Cette page affiche le fichier que l’agent IA lit',
-    openTitle: 'Le Design System de ce portfolio',
-    openText: 'Fondations, styles et composants : la page lit directement les fichiers du skill.',
-    open: 'Voir le Design System',
-    link: 'Design System',
-  },
-  en: {
-    title: 'Design System',
-    subtitle: 'The rules and components of this portfolio',
-    pages: 'Pages',
-    previous: 'Previous',
-    next: 'Next',
-    source: 'This page displays the file the AI agent reads',
-    openTitle: 'This portfolio’s Design System',
-    openText: 'Foundations, styles and components: the page reads the skill files directly.',
-    open: 'View the Design System',
-    link: 'Design System',
-  },
-};
+export { dsStrings } from './dsStrings';
 
 export const dsGroups: { id: DsGroupId; title: Localized }[] = [
   { id: 'start', title: { fr: 'Démarrer', en: 'Get started' } },

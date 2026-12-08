@@ -125,7 +125,7 @@ export const ui: Record<Lang, UIStrings> = {
       copy: 'Copier',
       copied: 'Copié !',
     },
-    assistantName: 'Assistant ASL',
+    assistantName: 'L’assistant d’Anne-Sophie',
     you: 'Vous',
   },
   en: {
@@ -201,7 +201,7 @@ export const ui: Record<Lang, UIStrings> = {
       copy: 'Copy',
       copied: 'Copied!',
     },
-    assistantName: 'ASL Assistant',
+    assistantName: 'Anne-Sophie’s assistant',
     you: 'You',
   },
 };

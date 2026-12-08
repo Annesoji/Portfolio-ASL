@@ -39,26 +39,6 @@ function Section({ label, children }: { label: string; children: React.ReactNode
   );
 }
 
-/** Télécharge le PDF s'il existe dans /public, sinon ouvre l'impression (fallback propre). */
-export async function downloadCV() {
-  const url = `${import.meta.env.BASE_URL}${contact.cvFile}`;
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    if (res.ok && (res.headers.get('content-type') ?? '').includes('pdf')) {
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = contact.cvFile;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      return;
-    }
-  } catch {
-    /* hors-ligne ou fichier absent → impression */
-  }
-  window.print();
-}
-
 /**
  * Le CV, affiché comme une page dans la zone principale (et non dans une fenêtre) :
  * il s'ouvre dans un onglet de la barre du haut, que l'on referme avec sa croix.

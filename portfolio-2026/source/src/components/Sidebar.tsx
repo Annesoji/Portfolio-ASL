@@ -175,7 +175,7 @@ export default function Sidebar(p: Props) {
             <Avatar size={46} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{contact.name}</p>
-              <p className="tag mt-1 !inline-block max-w-full truncate bg-olive-tint text-olive-text">
+              <p className="tag mt-1 !inline-block max-w-full !rounded-xl !whitespace-normal leading-snug bg-olive-tint text-olive-text">
                 {t.role}
               </p>
             </div>
