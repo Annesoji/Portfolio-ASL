@@ -12,8 +12,9 @@ export default function SectionNav({ links, label }: { links: SectionLink[]; lab
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
     <nav aria-label={label} className="sticky top-0 z-10 -mx-1 mb-5 bg-bg pb-0.5 pt-1.5">
-      {/* La marge intérieure laisse la place à la barre de défilement sous les puces, et au contour du focus autour */}
-      <ul className="flex gap-1.5 overflow-x-auto px-1 pb-2 pt-1">
+      {/* La marge du bas place la barre de défilement sous le socle des puces (4,5 px), sans les toucher ;
+          les autres marges laissent la place au contour du focus */}
+      <ul className="flex gap-1.5 overflow-x-auto px-1 pb-5 pt-1">
         {links.map((l, i) => (
           <li key={l.id} className="shrink-0">
             <button
