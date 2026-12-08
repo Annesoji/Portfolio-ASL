@@ -38,20 +38,26 @@ Conséquence : n'utilise pas le préfixe `dark:` de Tailwind. Le thème est port
 
 ### 2. Des surfaces neutres et unies
 
-Un fond est une couleur pleine et neutre : `bg-bg`, `bg-elevated` ou `bg-sidebar`. Pas de dégradé, pas de texture, pas de forme décorative, et pas de grande surface colorée (un bandeau olive, une carte bordeaux).
+Un fond est une couleur pleine et neutre : `bg-bg`, `bg-elevated` ou `bg-sidebar`. Une seule texture existe : le quadrillage très léger de la page (`--grid`), posé par `.app-page`, comme du papier millimétré. Pas d'autre texture, pas de dégradé décoratif, pas de forme décorative, et pas de grande surface colorée (un bandeau olive, une carte bordeaux).
 
-La couleur vit dans les petits éléments qui portent une action ou une information : boutons, tags, pastilles d'icône.
+La couleur vit dans les petits éléments qui portent une action ou une information : boutons, tags, pastilles d'icône, et les calques décalés sous les cartes.
 
-Pourquoi : les effets de fond ont été essayés puis retirés, parce qu'ils gênaient la lecture sans rien apporter. Et une grande surface colorée écrase tout ce qui l'entoure. Pour qu'un bloc ressorte, joue sur la taille du texte, l'espace et une seule action colorée : voir `references/fondations.md`, « Mise en page ».
+Pourquoi : les effets de fond ont été essayés puis retirés, parce qu'ils gênaient la lecture sans rien apporter. Le quadrillage reste assez discret pour ne jamais concurrencer le texte. Et une grande surface colorée écrase tout ce qui l'entoure. Pour qu'un bloc ressorte, joue sur la taille du texte, l'espace et une seule action colorée : voir `references/fondations.md`, « Mise en page ».
 
 - Oui : `className="rounded-3xl border border-line bg-elevated p-5"` avec un `btn-primary` à l'intérieur
 - Non : `className="bg-olive text-olive-fg"` sur toute la largeur
 
-### 3. L'ombre est réservée
+### 3. Le relief est un calque plein, jamais une ombre floue
 
-Une seule ombre existe, `shadow-signature`, et elle sert à deux choses : la zone de saisie du prompt (avec son bouton d'envoi) et l'action principale d'un écran (`btn-primary`). Une carte, un tag, un menu secondaire ou une image n'ont pas d'ombre : ils se détachent par un aplat et une bordure fine (`border border-line`).
+Aucune ombre floue. Le relief vient d'un calque plein décalé, entouré du contour adouci (`--outline`, 1,5 px), comme les fenêtres d'un vieil ordinateur. Il existe en trois intensités, et chacune a sa place :
 
-Pourquoi : si tout a une ombre, plus rien ne ressort. L'ombre dit « c'est ici qu'on agit ».
+- **Double calque** : seulement les cartes de l'écran d'accueil (`.card-window`).
+- **Simple calque** : les cartes dans les réponses et les pages (posé automatiquement par `.app-page`).
+- **Socle** : ce qui se clique, posé dessous : boutons (`btn-primary`, `btn-secondary`), zone de saisie (`.prompt-bar`), relances et ancres. Le socle s'enfonce au clic.
+
+Un tag, un menu ou une image n'ont ni calque ni socle : ils se détachent par un aplat et un contour.
+
+Pourquoi : le calque donne au portfolio sa signature rétro sans flouter ni salir l'écran. Doser les trois intensités garde la hiérarchie : l'accueil attire, les réponses se lisent, les actions se cliquent.
 
 ### 4. Une couleur, un seul sens
 
@@ -59,10 +65,10 @@ Pourquoi : si tout a une ombre, plus rien ne ressort. L'ombre dit « c'est ici q
 |---|---|---|
 | Olive plein | Action principale | `olive`, `olive-fg` |
 | Olive pâle | Élément positif (tag, pastille) | `olive-tint`, `olive-text` |
-| Bordeaux | Action secondaire en bouton-icône, numéro d'étape, pastille d'icône, lien, monogramme | `accent`, `accent-fg`, `accent-text`, `accent-tint` |
-| Turquoise | Ce qui vient de l'IA | `--ai`, `--ai-text`, `--ai-tint` |
+| Bordeaux | Action secondaire en bouton-icône, numéro d'étape, pastille d'icône, lien, titre d'une réponse, calque de carte | `accent`, `accent-fg`, `accent-text`, `accent-tint`, `--title-accent` |
+| Turquoise | Ce qui vient de l'IA, et seulement ça : jamais en décoration (calque, socle, bulle, fond) | `--ai`, `--ai-text`, `--ai-tint` |
 | Orange | Point de friction, alerte | `--warn-text`, `--warn-tint` |
-| Vermillon | Ponctuation seulement : puce de liste, curseur, petite flèche. Jamais un texte, jamais un fond | `vermillion` |
+| Vermillon | Ponctuation et petits éléments : puce, curseur, petite flèche, bouton d'envoi, calque de carte ou de l'avatar. Jamais un texte, jamais une grande surface | `vermillion` |
 
 L'olive existe en deux intensités, et la différence compte : plein pour un bouton, pâle pour une information. Un tag n'est jamais en olive plein, un bouton jamais en olive pâle : un bouton qui n'est pas l'action principale reste neutre (contour ou `bg-surface-2`).
 

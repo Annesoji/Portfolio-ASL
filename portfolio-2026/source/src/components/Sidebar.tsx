@@ -3,7 +3,7 @@ import { ArrowDownToLine, ChevronDown, Folder, FolderOpen, Linkedin, Mail, Moon,
 import type { UIStrings } from '../data/i18n';
 import { contact, personalProjects, projects } from '../data/profile';
 import type { Lang, Theme } from '../types';
-import Monogram from './Monogram';
+import Avatar from './Avatar';
 import NewTabHint from './NewTabHint';
 
 interface Props {
@@ -164,14 +164,15 @@ export default function Sidebar(p: Props) {
       />
       <aside
         aria-label="Navigation"
-        className={`t-all fixed inset-y-0 left-0 z-40 flex w-[304px] max-w-[88vw] shrink-0 flex-col border-r border-line bg-sidebar md:relative md:z-10 md:max-w-none ${
+        data-collapsed={p.collapsed ? 'true' : undefined}
+        className={`app-sidebar t-all fixed inset-y-0 left-0 z-40 flex w-[304px] max-w-[88vw] shrink-0 flex-col border-r border-line bg-sidebar md:relative md:z-10 md:max-w-none ${
           p.open ? 'translate-x-0' : '-translate-x-full'
         } md:translate-x-0 ${p.collapsed ? 'md:-ml-[304px]' : 'md:ml-0'}`}
       >
         {/* Header */}
         <div className="px-5 pb-4 pt-5">
           <div className="flex items-center gap-3">
-            <Monogram size={46} />
+            <Avatar size={46} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{contact.name}</p>
               <p className="tag mt-1 !inline-block max-w-full truncate bg-olive-tint text-olive-text">

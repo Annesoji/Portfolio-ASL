@@ -104,7 +104,7 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
           </ul>
         )}
 
-        <div className="t-all flex items-end gap-2 rounded-[28px] border border-line bg-elevated p-2 pl-2.5 shadow-signature focus-within:border-rule">
+        <div className="prompt-bar t-all flex items-end gap-2 rounded-[28px] border border-line bg-elevated p-2 pl-2.5 focus-within:border-rule">
           <button
             type="button"
             onClick={toggleSlash}
@@ -133,7 +133,7 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
               onClick={onStop}
               aria-label={t.stop}
               title={t.stop}
-              className="t-all flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-bg shadow-signature hover:opacity-85 active:scale-95"
+              className="t-all flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-bg hover:opacity-85 active:scale-95"
             >
               <Square size={14} className="fill-current" aria-hidden />
             </button>
@@ -144,7 +144,7 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
               disabled={!value.trim()}
               aria-label={t.send}
               title={t.send}
-              className="t-all flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-fg shadow-signature hover:bg-accent-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+              className="t-all flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--send-bg)] text-[var(--send-fg)] hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowUp size={18} strokeWidth={2.5} aria-hidden />
             </button>

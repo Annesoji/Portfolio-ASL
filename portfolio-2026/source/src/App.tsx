@@ -128,7 +128,7 @@ export default function App() {
   const docLabel: Record<DocId, string> = { cv: t.cv.tab, ds: dsStrings[lang].title };
 
   return (
-    <div className="relative flex h-dvh overflow-hidden bg-bg text-ink">
+    <div className="app-frame relative flex h-dvh overflow-hidden bg-bg text-ink">
       <Sidebar
         t={t}
         lang={lang}
@@ -147,7 +147,7 @@ export default function App() {
         setTheme={setTheme}
       />
 
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col">
+      <main className="app-page relative z-10 flex min-w-0 flex-1 flex-col">
         <TopBar
           t={t}
           title={sessionTitle}

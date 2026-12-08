@@ -6,7 +6,9 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Titres courts et textes d'interface : Outfit. Grands titres seulement (nom, titres de page) : Gloock.
+        display: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        title: ['Gloock', 'Georgia', 'serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {

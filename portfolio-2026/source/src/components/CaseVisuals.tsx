@@ -409,7 +409,7 @@ function PhonePrototype({ id, eyebrow, title, text, embed, frameTitle, links, ta
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_auto]">
         <div className="min-w-0">
           <p className="eyebrow text-muted">{eyebrow}</p>
-          <h3 className="mt-1 font-display text-[1.2rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{title}</h3>
+          <h3 className="mt-1 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] text-ink">{title}</h3>
           <p className="mt-2 text-[13.5px] font-light leading-relaxed text-muted">{text}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             {links.map((link, i) => (

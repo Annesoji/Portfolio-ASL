@@ -68,7 +68,7 @@ export default function CVPage({ t, lang }: Props) {
     <div className="cv-print rise mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
       <article>
         <header>
-          <h1 className="font-display text-[clamp(2rem,6vw,3rem)] font-semibold leading-none tracking-[-0.035em] text-ink">{contact.name}</h1>
+          <h1 className="font-title text-[clamp(2rem,6vw,3rem)] font-normal leading-none tracking-[-0.01em] text-ink">{contact.name}</h1>
           <p className="eyebrow mt-4 font-semibold text-accent-text">{title[lang]}</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted">
             <li className="inline-flex items-center gap-1.5">

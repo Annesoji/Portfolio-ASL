@@ -6,8 +6,8 @@ Classes prêtes à l'emploi, définies dans `src/index.css` :
 
 | Classe | Ce que c'est |
 |---|---|
-| `btn-primary` | Bouton plein vert olive, avec ombre |
-| `btn-secondary` | Bouton en contour, sans ombre |
+| `btn-primary` | Bouton plein vert olive, sur un socle plein |
+| `btn-secondary` | Bouton en contour, sur un socle olive |
 | `icon-btn` | Bouton rond bordeaux pâle contenant une seule icône |
 | `icon-chip` | Petite pastille ronde placée dans un bouton |
 | `tag` | Tag : pilule d'information, à une seule taille ; on y ajoute les classes de couleur |
@@ -16,7 +16,7 @@ Classes prêtes à l'emploi, définies dans `src/index.css` :
 | `t-all` | Transition standard, sur tout élément qui change au survol |
 | `rise` | Apparition douce d'un bloc |
 
-Fichiers à réutiliser tels quels : `Markdown.tsx` (réponses, tableaux), `Monogram.tsx`, `SectionNav.tsx`, `FlowBoard.tsx`, `CaseVisuals.tsx` (cartes de chiffres et de principes), `PromptInput.tsx`, `TopBar.tsx`, `Sidebar.tsx`, tous dans `src/components/`.
+Fichiers à réutiliser tels quels : `Markdown.tsx` (réponses, tableaux), `Avatar.tsx`, `SectionNav.tsx`, `FlowBoard.tsx`, `CaseVisuals.tsx` (cartes de chiffres et de principes), `PromptInput.tsx`, `TopBar.tsx`, `Sidebar.tsx`, tous dans `src/components/`.
 
 ## Actions
 
@@ -66,7 +66,8 @@ Deux boutons en contour sont le même composant, même si leur pastille n'a pas 
 
 - Survol : un changement léger, jamais une inversion de couleur. Le bouton plein s'éclaircit (`hover:opacity-90`) ; le bouton en contour reçoit un voile neutre (`hover:bg-surface-2`), son texte et son trait ne changent pas.
 - Appui : `active:scale-[0.98]`.
-- Désactivé : `disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none`.
+- Désactivé : `disabled:opacity-40 disabled:cursor-not-allowed`.
+- Pressé : le bouton descend sur son socle (géré par `btn-primary` et `btn-secondary`).
 - Après une action réussie : le libellé et l'icône changent (« Copié » et une coche), sans changer de couleur.
 
 #### À faire
@@ -91,7 +92,7 @@ Une action secondaire ou d'appoint, portée par une seule icône.
 | Variante | Aspect | Quand |
 |---|---|---|
 | Standard | `icon-btn` : rond bordeaux pâle | Fermer, ouvrir le menu, replier |
-| Envoi | Rond `bg-accent text-accent-fg`, avec ombre | Uniquement l'envoi du message |
+| Envoi | Rond vermillon `bg-[var(--send-bg)] text-[var(--send-fg)]`, à contour, identique dans les deux thèmes | Uniquement l'envoi du message |
 | Stop | Rond `bg-ink text-bg` | Pendant une réponse |
 
 #### Accessibilité
@@ -230,14 +231,14 @@ La conversation : la question dans une bulle, la réponse sur la page.
 #### Anatomie
 
 1. Bulle de la question, à droite : `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Monogramme, masqué sur mobile
+2. Avatar (`Avatar.tsx`), masqué sur mobile
 3. Nom de l'assistant et modèle
 4. Réponse, sans bulle
 5. Boutons d'action, puis puces de relance
 
 #### États
 
-- En attente : trois points animés (`thinking-dot`).
+- En attente : trois carrés aux couleurs de la palette qui sautent (`thinking-dot`), et l'avatar qui se penche doucement.
 - En cours : un curseur (`caret`) après le dernier mot.
 - Interrompue : un tag neutre le signale.
 
@@ -245,7 +246,7 @@ La conversation : la question dans une bulle, la réponse sur la page.
 
 ### Cartes
 
-Une carte regroupe un contenu : coin très arrondi, contour fin, fond neutre, pas d'ombre.
+Une carte regroupe un contenu : coin arrondi, contour adouci, fond neutre. Dans la page, elle repose sur un simple calque de couleur, posé automatiquement : tu n'as rien à ajouter. Seules les cartes d'accueil (`card-window`) ont un double calque.
 
 ```tsx
 <div className="rounded-3xl border border-line bg-elevated p-5">…</div>
@@ -260,15 +261,15 @@ Dans une réponse, les petites cartes d'une grille utilisent `rounded-2xl` et `p
 Une carte cliquable qui propose une question. Sa structure est fixe, ne la réinvente pas. Toute la carte est cliquable : la flèche montre qu'elle s'ouvre, elle n'est pas un second bouton. Les cartes se rangent sur deux colonnes ; une carte seule sur sa dernière ligne prend toute la largeur (`sm:col-span-2`).
 
 ```tsx
-<button className="t-all group flex flex-col gap-3 rounded-3xl border border-line bg-elevated p-5 text-left hover:-translate-y-0.5 hover:border-rule">
-  <span className="flex items-center gap-3">
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-text">
+<button className="card-window t-all group flex flex-col text-left">
+  <span className="card-window-bar flex items-center gap-3">
+    <span className="card-window-chip flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
       <UserRound size={15} aria-hidden />
     </span>
-    <span className="eyebrow flex-1 font-semibold text-ink">Titre</span>
+    <span className="eyebrow flex-1 font-bold text-ink">Titre</span>
     <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
   </span>
-  <span className="text-[14.5px] font-light leading-relaxed text-ink">Texte de la carte</span>
+  <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">Texte de la carte</span>
 </button>
 ```
 
@@ -293,7 +294,8 @@ Un titre et une phrase à gauche, un seul `btn-primary` à droite ; sur mobile l
 
 #### À éviter
 
-- Une carte colorée ou avec une ombre.
+- Une carte colorée, ou une ombre floue.
+- Un double calque ailleurs que sur l'accueil.
 - Un numéro sur des cartes sans ordre entre elles.
 - Un bouton plein dans une carte de suggestion.
 
@@ -322,7 +324,7 @@ Le bouton qui replie ou ouvre le menu fait partie du composant : un menu latéra
 #### Anatomie
 
 1. Bouton de repli : un `icon-btn` au début de la barre du haut, à gauche du titre
-2. Identité : monogramme, nom, métier
+2. Identité : avatar, nom, métier
 3. Bouton « Nouvelle conversation », neutre
 4. Deux dossiers repliables, « Projets professionnels » puis « Projets personnels ». Chacun a un titre (icône de dossier, nom, nombre de projets, chevron à droite) et ses projets numérotés dans leur ordre de présentation, avec leur année et leur contexte. Un seul dossier est ouvert à la fois : les projets professionnels par défaut ; le dossier du projet affiché s'ouvre de lui-même, et reste repliable à la main
 5. Accès rapides : contact par email en `btn-primary`, CV en `btn-secondary`
@@ -406,7 +408,7 @@ Un document à lire (le CV, le Design System) s'ouvre comme une page à côté d
 
 ### Zone de saisie
 
-Le point d'entrée de la conversation, et le seul champ qui porte l'ombre. Voir `src/components/PromptInput.tsx`.
+Le point d'entrée de la conversation : une barre en pilule posée sur un socle olive. Voir `src/components/PromptInput.tsx`.
 
 #### Exemple
 
@@ -414,10 +416,10 @@ Le point d'entrée de la conversation, et le seul champ qui porte l'ombre. Voir 
 
 #### Anatomie
 
-1. Conteneur `rounded-[28px] border border-line bg-elevated shadow-signature`
+1. Conteneur `prompt-bar rounded-[28px] border border-line bg-elevated`
 2. Bouton des commandes, neutre (`bg-surface-2 text-ink`)
 3. Champ de texte, sans contour
-4. Bouton d'envoi, rond bordeaux plein
+4. Bouton d'envoi, rond vermillon plein
 
 #### États
 

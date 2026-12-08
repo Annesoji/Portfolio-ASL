@@ -23,7 +23,13 @@ Chaque couleur a un seul sens. Tout passe par des tokens, qui changent de valeur
 | `border-line` | Contour courant des cartes et des champs |
 | `border-rule` | Trait marqué : filet de titre, bouton en contour |
 
-Les fonds sont neutres et unis : pas de dégradé, pas de texture, pas d'effet de transparence décoratif (verre dépoli, flou), pas de grande surface colorée. Les voiles légers des tokens (`surface-2`, fonds des tags) ne sont pas un effet : ils restent unis.
+Les fonds sont neutres et unis : pas de dégradé décoratif, pas d'effet de transparence (verre dépoli, flou), pas de grande surface colorée. Seule texture : le quadrillage léger de la page (`--grid`). Les voiles légers des tokens (`surface-2`, fonds des tags) ne sont pas un effet : ils restent unis.
+
+Trois tokens portent la direction rétro :
+
+- `--outline` (avec `--outline-w`, 1,5 px) : le contour adouci des fenêtres, cartes, pilules et de l'avatar. Il est décoratif : jamais le seul indice d'un état.
+- `--grid` : le quadrillage de la page.
+- `--chip-1` à `--chip-4` et `--chip-fg` : les pastilles d'icône des cartes d'accueil, assez foncées pour une icône claire.
 
 ### Thème sombre
 
@@ -48,10 +54,10 @@ Le thème sombre suit les mêmes tokens, avec des valeurs à part dans `src/inde
 
 ### Tokens réservés
 
-- `bg-bubble` + `text-bubble-fg` : la bulle du message envoyé.
+- `bg-bubble` + `text-bubble-fg` : la bulle du message envoyé, olive pâle à contour.
 - `bg-[var(--overlay)]` : le voile derrière le tiroir du menu, sur petit écran.
 - `code-*` : uniquement les blocs de code et l'aperçu de fichiers. Ils restent sombres dans les deux thèmes.
-- `hover:bg-accent-hover` : le survol du bouton d'envoi.
+- `--avatar-bg` : le fond de l'avatar, fixe dans les deux thèmes.
 
 ### À faire
 
@@ -66,7 +72,7 @@ Le thème sombre suit les mêmes tokens, avec des valeurs à part dans `src/inde
 
 ## Typographie
 
-Deux polices, pas une de plus : Poppins pour les titres, Outfit pour tout le reste.
+Deux polices, pas une de plus : Gloock pour les grands titres, Outfit pour tout le reste.
 
 ### Échelle
 
@@ -74,16 +80,17 @@ Deux polices, pas une de plus : Poppins pour les titres, Outfit pour tout le res
 
 | Usage | Classes |
 |---|---|
-| Titre d'accueil | réservé à l'écran d'accueil |
+| Grand titre (nom, titre de page) | `font-title font-normal`, 30 px et plus |
 | Chiffre clé | `font-display text-[1.7rem] font-semibold` |
-| Titre de section | `font-display text-[1.2rem] font-semibold` |
+| Titre de section, titre de réponse | `font-display text-[1.2rem] font-bold` |
 | Texte courant | `text-[15px]` ou `text-sm` |
 | Petit libellé | `eyebrow` |
 | Légende, détail | `text-xs`, `text-[12.5px]` |
 
 ### Règles
 
-- Titres : classe `font-display`, en `font-semibold`.
+- Gloock (`font-title`) seulement en grand, à partir d'environ 30 px : le nom, le titre d'une page. En petit, ses traits fins se lisent mal.
+- Tous les autres titres : `font-display` (Outfit), en `font-bold` pour les titres de section et de réponse.
 - Texte long en `font-light` ; ce qui doit ressortir en `font-medium` ou `font-semibold`.
 - Hiérarchiser par la graisse, la taille et la couleur, jamais par des capitales (voir `fondations.md`, « Contenu »).
 
@@ -96,26 +103,30 @@ Des formes arrondies partout, sans angle vif.
 <!-- exemple: shapes -->
 
 - Boutons, tags, pastilles : `rounded-full`.
-- Cartes, zone de saisie : `rounded-3xl`.
+- Cartes, zone de saisie : `rounded-3xl` (les cartes posées sur un calque passent à 16-18 px, la page en cadre à 20 px).
 - Éléments internes plus petits : `rounded-2xl`.
 
 ## Élévation
 
-Une seule ombre existe, `shadow-signature`. Elle dit « c'est ici qu'on agit ».
+Pas d'ombre floue : le relief est un calque plein décalé, avec son contour adouci. `shadow-signature` est devenue un socle plein (`--shadow`).
 
-### Où elle sert
+### Trois intensités
 
 <!-- exemple: elevation -->
 
-Deux endroits seulement : la zone de saisie (avec son bouton d'envoi) et l'action principale d'un écran (`btn-primary`).
+- **Double calque** : les cartes de l'écran d'accueil.
+- **Simple calque** : les cartes des réponses et des pages.
+- **Socle** : les boutons, la zone de saisie, les relances et les ancres. Il s'enfonce au clic.
 
 ### À faire
 
-- Détacher une carte, un tag ou un menu par un aplat et un contour fin.
+- Doser : un seul double calque par écran (l'accueil), un simple calque ailleurs.
+- Détacher un tag ou un menu par un aplat et un contour, sans calque.
 
 ### À éviter
 
-- Ajouter une ombre pour « faire ressortir ». Si tout a une ombre, plus rien ne ressort.
+- Une ombre floue, quelle qu'elle soit.
+- Un calque en turquoise : cette couleur est réservée à l'IA.
 
 ## Icônes
 

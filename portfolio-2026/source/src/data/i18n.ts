@@ -75,9 +75,9 @@ export const ui: Record<Lang, UIStrings> = {
       express: { name: 'ASL Court', hint: 'L’essentiel', desc: 'Quelques points et les chiffres clés.' },
       deepdive: { name: 'ASL Détaillé', hint: 'Avec la méthode', desc: 'La réponse complète, plus la méthode de travail.' },
     },
-    heroTitle: "Bonjour, je suis l'assistant portfolio d'Anne-Sophie Leroy.",
+    heroTitle: 'Hello, moi c’est Anne-Sophie Leroy.',
     heroSubtitle:
-      'Product Designer spécialisée en UX/UI, Design Ops et workflows IA. Posez-moi une question sur son parcours, ses projets chez BNP Paribas ou sa façon d’industrialiser le design.',
+      'Product Designer depuis 5 ans, je rends simples des produits qui ne le sont pas, et je fais de l’IA une alliée du design. Mon assistant connaît mon parcours : posez-lui vos questions.',
     suggestions: [
       { title: 'Profil et valeur ajoutée', intentId: 'profile' },
       { title: 'Un Design System lisible par l’IA', intentId: 'portfoliods' },
@@ -151,9 +151,9 @@ export const ui: Record<Lang, UIStrings> = {
       express: { name: 'ASL Short', hint: 'The essentials', desc: 'A few points and the key figures.' },
       deepdive: { name: 'ASL In-depth', hint: 'With the method', desc: 'The full answer, plus the working method.' },
     },
-    heroTitle: "Hello, I'm Anne-Sophie Leroy's portfolio assistant.",
+    heroTitle: 'Hello, I’m Anne-Sophie Leroy.',
     heroSubtitle:
-      'Product Designer specialising in UX/UI, Design Ops and AI workflows. Ask me about her background, her projects at BNP Paribas or how she industrialises design.',
+      'A Product Designer for 5 years, I make complex products simple, and I make AI an ally of design. My assistant knows my background: ask away.',
     suggestions: [
       { title: 'Profile and added value', intentId: 'profile' },
       { title: 'An AI-readable Design System', intentId: 'portfoliods' },

@@ -37,11 +37,11 @@ const CHECKS = [
     re: /\b(?:w-full|w-screen|inset-x-0)\b[^"'`]*\bbg-(?:accent|olive|vermillion)\b(?!-)|\bbg-(?:accent|olive|vermillion)\b(?!-)[^"'`]*\b(?:w-full|w-screen|inset-x-0)\b/g,
     msg: 'grande surface colorée ? Un bouton pleine largeur est permis, pas un bandeau ou une carte',
   },
-  { rule: 3, level: 'erreur', re: /\b(?:drop-)?shadow-(?!signature\b|none\b)[\w[\]().,%#/-]+/g, msg: 'ombre non prévue : seule shadow-signature existe' },
+  { rule: 3, level: 'erreur', re: /\b(?:drop-)?shadow-(?!signature\b|none\b)[\w[\]().,%#/-]+/g, msg: 'ombre floue : le relief passe par un calque plein (card-window, socle des boutons, shadow-signature)' },
   // le mot « shadow » seul n'est une classe que dans un attribut de classes, pas dans un texte
-  { rule: 3, level: 'erreur', onlyIn: /class(?:Name)?=|cls:/, re: /(?<![\w-])shadow(?![\w-])/g, msg: 'ombre non prévue : seule shadow-signature existe' },
+  { rule: 3, level: 'erreur', onlyIn: /class(?:Name)?=|cls:/, re: /(?<![\w-])shadow(?![\w-])/g, msg: 'ombre floue : le relief passe par un calque plein (card-window, socle des boutons, shadow-signature)' },
   { rule: 'typo', level: 'erreur', onlyIn: /class(?:Name)?=|cls:|`/, re: /(?<![\w-])uppercase(?![\w-])/g, msg: 'texte tout en majuscules : casse normale partout (fondations.md)' },
-  { rule: 3, level: 'à vérifier', re: /\bshadow-signature\b/g, msg: 'ombre : réservée à la zone de saisie et à l’action principale' },
+  { rule: 3, level: 'à vérifier', re: /\bshadow-signature\b/g, msg: 'socle plein : réservé à ce qui se clique (boutons, zone de saisie, relances)' },
 ];
 
 function listFiles(target) {

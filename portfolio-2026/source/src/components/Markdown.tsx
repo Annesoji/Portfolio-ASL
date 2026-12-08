@@ -175,7 +175,7 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
         <h3
           key={key++}
           id={anchorPrefix ? `${anchorPrefix}-s${heading++}` : undefined}
-          className="scroll-mt-16 mb-2 mt-7 font-display text-[1.2rem] font-semibold leading-tight tracking-[-0.02em] text-ink first:mt-0"
+          className="answer-title scroll-mt-16 mb-2 mt-7 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] first:mt-0"
         >
           {inline(h[2])}
         </h3>,

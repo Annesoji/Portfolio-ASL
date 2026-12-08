@@ -34,6 +34,8 @@ Tous les couples texte et fond utilisés dans les composants, rangés par usage,
 | `text-accent-text` sur `bg-bg` (liens) | 12,3 | 8,7 |
 | `text-accent-text` sur `bg-elevated` | 13,5 | 7,8 |
 | `text-accent-text` sur `bg-accent-tint` | 10,5 | 7,1 |
+| `text-olive` sur `bg-bg` (« Hello » de l'accueil) | 6,3 | 5,1 |
+| `--title-accent` sur `--bg` (titres des réponses) | 12,3 | 10,5 |
 
 | Boutons et messages · seuil 4,5 | Clair | Sombre |
 |---|---|---|
@@ -42,7 +44,7 @@ Tous les couples texte et fond utilisés dans les composants, rangés par usage,
 | `text-accent` sur `bg-accent-fg` (numéro de la dernière étape) | 12,8 | 7,0 |
 | `text-olive-fg` sur `bg-olive` | 6,5 | 5,4 |
 | `text-bg` sur `bg-ink` | 14,8 | 14,4 |
-| `text-bubble-fg` sur `bg-bubble` (votre message) | 14,8 | 14,4 |
+| `text-bubble-fg` sur `bg-bubble` (votre message) | 12,2 | 10,5 |
 
 | Tags · seuil 4,5 | Clair | Sombre |
 |---|---|---|
@@ -64,11 +66,18 @@ Tous les couples texte et fond utilisés dans les composants, rangés par usage,
 | `text-ink` sur `bg-line` (survol d'un bouton-icône) | 10,6 | 10,6 |
 | `text-vermillion` sur `bg-bg` | 3,3 | 5,6 |
 | `text-vermillion` sur `bg-elevated` | 3,6 | 5,0 |
+| `--send-fg` sur `--send-bg` (bouton d'envoi) | 3,4 | 3,4 |
+| `--chip-fg` sur `--chip-1` (pastille d'accueil) | 6,5 | 6,5 |
+| `--chip-fg` sur `--chip-2` (pastille IA) | 5,4 | 5,4 |
+| `--chip-fg` sur `--chip-3` | 3,4 | 3,4 |
+| `--chip-fg` sur `--chip-4` | 12,8 | 7,0 |
 
 | Décoratif · sans seuil | Clair | Sombre |
 |---|---|---|
 | `--ai` sur `--bg` (point IA) | 2,9 | 7,2 |
 | `border-line` sur `bg-bg` | 1,4 | 1,4 |
+| `--outline` sur `--bg` (contour adouci) | 3,2 | 3,6 |
+| `--grid` sur `--bg` (quadrillage) | 1,1 | 1,1 |
 
 Tous les couples de texte passent AA dans les deux thèmes.
 
@@ -85,11 +94,11 @@ Un écran peut respecter toutes les couleurs et rester raté. La mise en page di
 
 Quand on te demande qu'un élément « se voie », utilise la hiérarchie, dans cet ordre :
 
-1. **La taille et la graisse du texte** : un titre en `font-display font-semibold`, plus grand que ce qui l'entoure.
+1. **La taille et la graisse du texte** : un titre en `font-display font-bold`, plus grand que ce qui l'entoure.
 2. **L'espace** : de l'air autour du bloc le détache mieux qu'un cadre.
 3. **Une seule action pleine** : un `btn-primary` attire l'œil là où il faut agir.
 
-N'ajoute ni fond coloré, ni ombre, ni trait pour « marquer » un bloc.
+N'ajoute ni fond coloré, ni ombre floue, ni calque supplémentaire pour « marquer » un bloc.
 
 ### Hiérarchie des actions
 
@@ -97,7 +106,7 @@ N'ajoute ni fond coloré, ni ombre, ni trait pour « marquer » un bloc.
 
 | Importance | Bouton | Aspect |
 |---|---|---|
-| L'action principale de l'écran | `btn-primary` | Plein, vert olive, avec ombre |
+| L'action principale de l'écran | `btn-primary` | Plein, vert olive, sur un socle |
 | Une action voisine, moins importante | `btn-secondary` | Contour |
 | Une action secondaire ou d'appoint | `icon-btn` | Bouton-icône bordeaux |
 
@@ -142,7 +151,7 @@ Aucun texte n'est affiché tout en majuscules : ni bouton, ni tag, ni libellé, 
 
 - Pas de classe `uppercase`, pas de `text-transform`, pas d'espacement de lettres pour imiter des capitales.
 - Les libellés s'écrivent en casse normale dans les données.
-- Seules exceptions : les sigles (FR, EN, CV, PDF, IA) et le monogramme « ASL ».
+- Seules exceptions : les sigles (FR, EN, CV, PDF, IA).
 
 Pour hiérarchiser sans capitales, joue sur la graisse, la taille et la couleur.
 

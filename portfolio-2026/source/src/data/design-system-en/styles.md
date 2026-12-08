@@ -1,4 +1,4 @@
-<!-- source-hash: 0b025d4ee12d -->
+<!-- source-hash: 79c9cb63a302 -->
 # Styles
 
 Colour, typography, shapes, elevation, icons. The source of truth for values remains `src/index.css`:
@@ -24,7 +24,13 @@ Each colour has a single meaning. Everything goes through tokens, which change v
 | `border-line` | Standard outline of cards and fields |
 | `border-rule` | Strong line: heading rule, outlined button |
 
-Backgrounds are neutral and solid: no gradient, no texture, no decorative transparency effect (frosted glass, blur), no large coloured surface. The light veils of the tokens (`surface-2`, tag backgrounds) are not an effect: they stay solid.
+Backgrounds are neutral and solid: no decorative gradient, no transparency effect (frosted glass, blur), no large coloured surface. Only texture: the light grid of the page (`--grid`). The light veils of the tokens (`surface-2`, tag backgrounds) are not an effect: they stay solid.
+
+Three tokens carry the retro direction:
+
+- `--outline` (with `--outline-w`, 1.5 px): the softened outline of windows, cards, pills and the avatar. It is decorative: never the only cue for a state.
+- `--grid`: the page grid.
+- `--chip-1` to `--chip-4` and `--chip-fg`: the icon badges of the home cards, dark enough for a light icon.
 
 ### Dark theme
 
@@ -49,10 +55,10 @@ The dark theme uses the same tokens, with its own values in `src/index.css`.
 
 ### Reserved tokens
 
-- `bg-bubble` + `text-bubble-fg`: the bubble of the sent message.
+- `bg-bubble` + `text-bubble-fg`: the bubble of the sent message, pale olive with an outline.
 - `bg-[var(--overlay)]`: the scrim behind the navigation drawer, on small screens.
 - `code-*`: only code blocks and the file preview. They stay dark in both themes.
-- `hover:bg-accent-hover`: the hover of the send button.
+- `--avatar-bg`: the avatar background, fixed in both themes.
 
 ### Do
 
@@ -67,7 +73,7 @@ The dark theme uses the same tokens, with its own values in `src/index.css`.
 
 ## Typography
 
-Two typefaces, not one more: Poppins for headings, Outfit for everything else.
+Two typefaces, not one more: Gloock for large titles, Outfit for everything else.
 
 ### Scale
 
@@ -75,16 +81,17 @@ Two typefaces, not one more: Poppins for headings, Outfit for everything else.
 
 | Use | Classes |
 |---|---|
-| Home heading | reserved for the home screen |
+| Large title (name, page title) | `font-title font-normal`, 30 px and above |
 | Key figure | `font-display text-[1.7rem] font-semibold` |
-| Section heading | `font-display text-[1.2rem] font-semibold` |
+| Section heading, answer heading | `font-display text-[1.2rem] font-bold` |
 | Body text | `text-[15px]` or `text-sm` |
 | Small label | `eyebrow` |
 | Caption, detail | `text-xs`, `text-[12.5px]` |
 
 ### Rules
 
-- Headings: `font-display` class, in `font-semibold`.
+- Gloock (`font-title`) only in large sizes, from about 30 px: the name, a page title. Small, its thin strokes read poorly.
+- All other headings: `font-display` (Outfit), in `font-bold` for section and answer headings.
 - Long text in `font-light`; what must stand out in `font-medium` or `font-semibold`.
 - Build hierarchy through weight, size and colour, never through capitals (see `fondations.md`, “Content”).
 
@@ -97,26 +104,30 @@ Rounded shapes everywhere, with no sharp corner.
 <!-- exemple: shapes -->
 
 - Buttons, tags, badges: `rounded-full`.
-- Cards, prompt input: `rounded-3xl`.
+- Cards, prompt input: `rounded-3xl` (cards resting on a layer go to 16-18 px, the framed page to 20 px).
 - Smaller inner elements: `rounded-2xl`.
 
 ## Elevation
 
-Only one shadow exists, `shadow-signature`. It says “this is where you act”.
+No blurred shadow: depth is a solid offset layer with its softened outline. `shadow-signature` has become a solid base (`--shadow`).
 
-### Where it is used
+### Three intensities
 
 <!-- exemple: elevation -->
 
-Two places only: the prompt input (with its send button) and the main action of a screen (`btn-primary`).
+- **Double layer**: the home screen cards.
+- **Single layer**: the cards of answers and pages.
+- **Base**: buttons, the prompt input, follow-ups and anchors. It sinks on click.
 
 ### Do
 
-- Set a card, a tag or a menu apart with a flat fill and a thin outline.
+- Dose it: one double layer per screen (the home screen), a single layer elsewhere.
+- Set a tag or a menu apart with a flat fill and an outline, without a layer.
 
 ### Don't
 
-- Add a shadow to “make it stand out”. If everything has a shadow, nothing stands out any more.
+- Any blurred shadow.
+- A turquoise layer: that colour is reserved for the AI.
 
 ## Icons
 

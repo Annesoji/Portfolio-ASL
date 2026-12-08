@@ -1,4 +1,4 @@
-<!-- source-hash: 06cb474bce4f -->
+<!-- source-hash: 80ca2c7ee0a8 -->
 # Components
 
 All the portfolio's components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don't. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
@@ -7,8 +7,8 @@ Ready-to-use classes, defined in `src/index.css`:
 
 | Class | What it is |
 |---|---|
-| `btn-primary` | Solid olive green button, with shadow |
-| `btn-secondary` | Outlined button, without shadow |
+| `btn-primary` | Solid olive green button, on a solid base |
+| `btn-secondary` | Outlined button, on an olive base |
 | `icon-btn` | Round pale burgundy button containing a single icon |
 | `icon-chip` | Small round badge placed inside a button |
 | `tag` | Tag: information pill, in a single size; add the colour classes to it |
@@ -17,7 +17,7 @@ Ready-to-use classes, defined in `src/index.css`:
 | `t-all` | Standard transition, on any element that changes on hover |
 | `rise` | Gentle appearance of a block |
 
-Files to reuse as they are: `Markdown.tsx` (answers, tables), `Monogram.tsx`, `SectionNav.tsx`, `FlowBoard.tsx`, `CaseVisuals.tsx` (figure and principle cards), `PromptInput.tsx`, `TopBar.tsx`, `Sidebar.tsx`, all in `src/components/`.
+Files to reuse as they are: `Markdown.tsx` (answers, tables), `Avatar.tsx`, `SectionNav.tsx`, `FlowBoard.tsx`, `CaseVisuals.tsx` (figure and principle cards), `PromptInput.tsx`, `TopBar.tsx`, `Sidebar.tsx`, all in `src/components/`.
 
 ## Actions
 
@@ -67,7 +67,8 @@ Two outlined buttons are the same component, even when their badge is a differen
 
 - Hover: a slight change, never a colour inversion. The solid button lightens (`hover:opacity-90`); the outlined button gets a neutral veil (`hover:bg-surface-2`), its text and outline do not change.
 - Pressed: `active:scale-[0.98]`.
-- Disabled: `disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none`.
+- Disabled: `disabled:opacity-40 disabled:cursor-not-allowed`.
+- Pressed: the button sinks onto its base (handled by `btn-primary` and `btn-secondary`).
 - After a successful action: the label and the icon change (“Copied” and a check mark), without changing colour.
 
 #### Do
@@ -92,7 +93,7 @@ A secondary or supporting action, carried by a single icon.
 | Variant | Appearance | When |
 |---|---|---|
 | Standard | `icon-btn`: round, pale burgundy | Close, open the menu, collapse |
-| Send | Round `bg-accent text-accent-fg`, with shadow | Only for sending the message |
+| Send | Round vermilion `bg-[var(--send-bg)] text-[var(--send-fg)]`, with an outline, identical in both themes | Only for sending the message |
 | Stop | Round `bg-ink text-bg` | During an answer |
 
 #### Accessibility
@@ -231,14 +232,14 @@ The conversation: the question in a bubble, the answer on the page.
 #### Anatomy
 
 1. Question bubble, on the right: `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Monogram, hidden on mobile
+2. Avatar (`Avatar.tsx`), hidden on mobile
 3. Assistant name and model
 4. Answer, without a bubble
 5. Action buttons, then follow-up chips
 
 #### States
 
-- Waiting: three animated dots (`thinking-dot`).
+- Waiting: three squares in the palette colours that hop (`thinking-dot`), and the avatar gently tilting.
 - In progress: a caret (`caret`) after the last word.
 - Interrupted: a neutral tag indicates it.
 
@@ -246,7 +247,7 @@ The conversation: the question in a bubble, the answer on the page.
 
 ### Cards
 
-A card groups content: very rounded corner, thin outline, neutral background, no shadow.
+A card groups content: rounded corner, softened outline, neutral background. In the page, it rests on a single coloured layer, added automatically: you have nothing to add. Only the home cards (`card-window`) have a double layer.
 
 ```tsx
 <div className="rounded-3xl border border-line bg-elevated p-5">…</div>
@@ -261,15 +262,15 @@ In an answer, the small cards of a grid use `rounded-2xl` and `p-4`. A card insi
 A clickable card that suggests a question. Its structure is fixed, do not reinvent it. The whole card is clickable: the arrow shows that it opens, it is not a second button. Cards are laid out in two columns; a card alone on its last row takes the full width (`sm:col-span-2`).
 
 ```tsx
-<button className="t-all group flex flex-col gap-3 rounded-3xl border border-line bg-elevated p-5 text-left hover:-translate-y-0.5 hover:border-rule">
-  <span className="flex items-center gap-3">
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-text">
+<button className="card-window t-all group flex flex-col text-left">
+  <span className="card-window-bar flex items-center gap-3">
+    <span className="card-window-chip flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
       <UserRound size={15} aria-hidden />
     </span>
-    <span className="eyebrow flex-1 font-semibold text-ink">Titre</span>
+    <span className="eyebrow flex-1 font-bold text-ink">Titre</span>
     <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
   </span>
-  <span className="text-[14.5px] font-light leading-relaxed text-ink">Texte de la carte</span>
+  <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">Texte de la carte</span>
 </button>
 ```
 
@@ -294,7 +295,8 @@ A title and a sentence on the left, a single `btn-primary` on the right; on mobi
 
 #### Don't
 
-- A coloured card or one with a shadow.
+- A coloured card, or a blurred shadow.
+- A double layer anywhere other than the home screen.
 - A number on cards with no order between them.
 - A solid button in a suggestion card.
 
@@ -323,7 +325,7 @@ The button that collapses or opens the menu is part of the component: a navigati
 #### Anatomy
 
 1. Collapse button: an `icon-btn` at the start of the top bar, to the left of the title
-2. Identity: monogram, name, job title
+2. Identity: avatar, name, job title
 3. “New conversation” button, neutral
 4. Two collapsible folders, “Work projects” then “Personal projects”. Each has a title (folder icon, name, number of projects, chevron on the right) and its projects, numbered in their order of presentation, with their year and context. Only one folder is open at a time: work projects by default; the folder of the displayed project opens by itself, and can still be collapsed by hand
 5. Shortcuts: contact by email as `btn-primary`, CV as `btn-secondary`
@@ -407,7 +409,7 @@ A document to read (the CV, the Design System) opens as a page next to the conve
 
 ### Prompt input
 
-The entry point of the conversation, and the only field that carries the shadow. See `src/components/PromptInput.tsx`.
+The entry point of the conversation: a pill-shaped bar resting on an olive base. See `src/components/PromptInput.tsx`.
 
 #### Example
 
@@ -415,10 +417,10 @@ The entry point of the conversation, and the only field that carries the shadow.
 
 #### Anatomy
 
-1. Container `rounded-[28px] border border-line bg-elevated shadow-signature`
+1. Container `prompt-bar rounded-[28px] border border-line bg-elevated`
 2. Commands button, neutral (`bg-surface-2 text-ink`)
 3. Text field, without outline
-4. Send button, round, solid burgundy
+4. Send button, round, solid vermilion
 
 #### States
 

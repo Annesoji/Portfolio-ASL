@@ -1,4 +1,4 @@
-<!-- source-hash: 6a8b65b3ba44 -->
+<!-- source-hash: 61d2d795cd7d -->
 # Foundations
 
 What applies to every screen, whatever the component: accessibility, layout, content.
@@ -35,6 +35,8 @@ Every text and background pair used in the components, grouped by use, with its 
 | `text-accent-text` on `bg-bg` (links) | 12.3 | 8.7 |
 | `text-accent-text` on `bg-elevated` | 13.5 | 7.8 |
 | `text-accent-text` on `bg-accent-tint` | 10.5 | 7.1 |
+| `text-olive` on `bg-bg` (home “Hello”) | 6.3 | 5.1 |
+| `--title-accent` on `--bg` (answer headings) | 12.3 | 10.5 |
 
 | Buttons and messages · threshold 4.5 | Light | Dark |
 |---|---|---|
@@ -43,7 +45,7 @@ Every text and background pair used in the components, grouped by use, with its 
 | `text-accent` on `bg-accent-fg` (last step number) | 12.8 | 7.0 |
 | `text-olive-fg` on `bg-olive` | 6.5 | 5.4 |
 | `text-bg` on `bg-ink` | 14.8 | 14.4 |
-| `text-bubble-fg` on `bg-bubble` (your message) | 14.8 | 14.4 |
+| `text-bubble-fg` on `bg-bubble` (your message) | 12.2 | 10.5 |
 
 | Tags · threshold 4.5 | Light | Dark |
 |---|---|---|
@@ -65,11 +67,18 @@ Every text and background pair used in the components, grouped by use, with its 
 | `text-ink` on `bg-line` (icon button hover) | 10.6 | 10.6 |
 | `text-vermillion` on `bg-bg` | 3.3 | 5.6 |
 | `text-vermillion` on `bg-elevated` | 3.6 | 5.0 |
+| `--send-fg` on `--send-bg` (send button) | 3.4 | 3.4 |
+| `--chip-fg` on `--chip-1` (home badge) | 6.5 | 6.5 |
+| `--chip-fg` on `--chip-2` (AI badge) | 5.4 | 5.4 |
+| `--chip-fg` on `--chip-3` | 3.4 | 3.4 |
+| `--chip-fg` on `--chip-4` | 12.8 | 7.0 |
 
 | Decorative · no threshold | Light | Dark |
 |---|---|---|
 | `--ai` on `--bg` (AI dot) | 2.9 | 7.2 |
 | `border-line` on `bg-bg` | 1.4 | 1.4 |
+| `--outline` on `--bg` (softened outline) | 3.2 | 3.6 |
+| `--grid` on `--bg` (grid) | 1.1 | 1.1 |
 
 All text pairs pass AA in both themes.
 
@@ -86,11 +95,11 @@ A screen can respect every colour and still fail. Layout says how to rank, space
 
 When you are asked to make an element “visible”, use hierarchy, in this order:
 
-1. **Text size and weight**: a heading in `font-display font-semibold`, larger than what surrounds it.
+1. **Text size and weight**: a heading in `font-display font-bold`, larger than what surrounds it.
 2. **Space**: air around the block sets it apart better than a frame.
 3. **A single solid action**: a `btn-primary` draws the eye to where action is needed.
 
-Do not add a coloured background, a shadow or a line to “mark” a block.
+Do not add a coloured background, a blurred shadow or an extra layer to “mark” a block.
 
 ### Action hierarchy
 
@@ -98,7 +107,7 @@ Do not add a coloured background, a shadow or a line to “mark” a block.
 
 | Importance | Button | Appearance |
 |---|---|---|
-| The main action of the screen | `btn-primary` | Solid, olive green, with shadow |
+| The main action of the screen | `btn-primary` | Solid, olive green, on a base |
 | A neighbouring, less important action | `btn-secondary` | Outlined |
 | A secondary or supporting action | `icon-btn` | Burgundy icon button |
 
@@ -143,7 +152,7 @@ No text is displayed in all caps: neither button, nor tag, nor label, nor select
 
 - No `uppercase` class, no `text-transform`, no letter spacing to imitate capitals.
 - Labels are written in sentence case in the data.
-- The only exceptions: acronyms (FR, EN, CV, PDF, IA) and the “ASL” monogram.
+- The only exceptions: acronyms (FR, EN, CV, PDF, IA).
 
 To build hierarchy without capitals, work with weight, size and colour.
 

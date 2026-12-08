@@ -42,7 +42,7 @@ export default function TopBar({ t, title, model, setModel, onMenu, onToggleSide
   }, [open]);
 
   return (
-    <header className="relative z-20 flex h-14 shrink-0 items-center gap-2 border-b border-line px-2 sm:px-4">
+    <header className="app-topbar relative z-20 flex h-14 shrink-0 items-center gap-2 border-b border-line px-2 sm:px-4">
       <button onClick={onMenu} aria-label={t.openMenu} className="icon-btn md:hidden">
         <Menu size={19} aria-hidden />
       </button>
@@ -71,7 +71,7 @@ export default function TopBar({ t, title, model, setModel, onMenu, onToggleSide
           ))}
         </div>
       ) : (
-        <h2 className="eyebrow min-w-0 flex-1 truncate text-ink">{title}</h2>
+        <h2 className="window-title eyebrow min-w-0 flex-1 truncate text-ink">{title}</h2>
       )}
 
       {docAction ?? (!chatActive ? null : (

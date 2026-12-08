@@ -9,7 +9,7 @@ import { splitWords } from '../lib/matcher';
 import type { ActionId, Lang, Message } from '../types';
 import FlowBoard from './FlowBoard';
 import Markdown from './Markdown';
-import Monogram from './Monogram';
+import Avatar from './Avatar';
 import RepoMap from './RepoMap';
 import { BloomScreens, BloomShot, FigureTiles, PrincipleCards, GrdfCompare, GrdfGallery, GrdfPrototype, RebrandScreens, RebrandShot, RelaySteps, RoleCards, SkillLessons, SkillTest, VitalizDecision, VitalizePrototype, VitalizeShot } from './CaseVisuals';
 import SectionNav, { type SectionLink } from './SectionNav';
@@ -78,9 +78,9 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
     : [];
 
   return (
-    <div className="rise flex gap-3 sm:gap-4">
+    <div className="assistant-row rise flex gap-3 sm:gap-4">
       <div className="mt-0.5 hidden sm:block">
-        <Monogram size={34} />
+        <Avatar size={34} />
       </div>
       <div className="min-w-0 flex-1">
         <div className="eyebrow mb-2.5 flex items-center gap-2.5">

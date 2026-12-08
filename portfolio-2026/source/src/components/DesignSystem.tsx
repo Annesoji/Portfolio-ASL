@@ -14,7 +14,7 @@ type DsPage = DsPageBase & { path: string };
 import { FigureTiles, GrdfCompare, PrincipleCards } from './CaseVisuals';
 import FlowBoard from './FlowBoard';
 import Markdown from './Markdown';
-import Monogram from './Monogram';
+import Avatar from './Avatar';
 import PromptInput from './PromptInput';
 import SectionNav from './SectionNav';
 
@@ -43,8 +43,8 @@ const SAMPLE: Localized<Record<string, string>> = {
     dialogTitle: 'Écrire à Anne-Sophie', dialogBody: 'Le contenu de la fenêtre.', mailApp: 'Ouvrir ma messagerie',
     placeholder: 'Votre message…', title: 'Titre de section', body: 'Texte courant, pour lire sans effort.',
     caption: 'Légende ou détail', label: 'Petit libellé', figure: 'Chiffre clé', display: 'Titre d’accueil',
-    card: 'Carte', control: 'Bouton, tag, pastille', inner: 'Élément interne', promptZone: 'Zone de saisie',
-    noShadow: 'Carte : pas d’ombre', yes: 'Oui', no: 'Non', ordered: 'Des étapes : numéros', unordered: 'Des sujets : icônes',
+    card: 'Carte', control: 'Bouton, tag, pastille', inner: 'Élément interne', promptZone: 'Double calque : carte d’accueil',
+    noShadow: 'Simple calque : carte de réponse', yes: 'Oui', no: 'Non', ordered: 'Des étapes : numéros', unordered: 'Des sujets : icônes',
     step1: 'Comprendre', step2: 'Concevoir', topic1: 'Profil', topic2: 'Impact', projects: 'Projets professionnels', personal: 'Projets personnels',
     p1: 'Cadrer une équipe UX augmentée', p2: 'Clauses de crédit', ctx: 'Contexte', approach: 'Démarche', outcome: 'Résultat',
     tableMd: '| Cas | Ce que fait l’outil |\n|---|---|\n| Document reçu | Extraction par l’IA |\n| Valeur douteuse | Signalée à l’analyste |\n| Seuil dépassé | Alerte |',
@@ -66,8 +66,8 @@ const SAMPLE: Localized<Record<string, string>> = {
     dialogTitle: 'Write to Anne-Sophie', dialogBody: 'The dialog content.', mailApp: 'Open my mail app',
     placeholder: 'Your message…', title: 'Section title', body: 'Body text, effortless to read.',
     caption: 'Caption or detail', label: 'Small label', figure: 'Key figure', display: 'Welcome title',
-    card: 'Card', control: 'Button, tag, badge', inner: 'Inner element', promptZone: 'Prompt area',
-    noShadow: 'Card: no shadow', yes: 'Do', no: 'Don’t', ordered: 'Steps: numbers', unordered: 'Topics: icons',
+    card: 'Card', control: 'Button, tag, badge', inner: 'Inner element', promptZone: 'Double layer: home card',
+    noShadow: 'Single layer: answer card', yes: 'Do', no: 'Don’t', ordered: 'Steps: numbers', unordered: 'Topics: icons',
     step1: 'Understand', step2: 'Design', topic1: 'Profile', topic2: 'Impact', projects: 'Work projects', personal: 'Personal projects',
     p1: 'Framing an AI-augmented UX team', p2: 'Loan clauses', ctx: 'Context', approach: 'Approach', outcome: 'Outcome',
     tableMd: '| Case | What the tool does |\n|---|---|\n| Document received | AI extraction |\n| Doubtful value | Flagged to the analyst |\n| Threshold exceeded | Alert |',
@@ -198,9 +198,9 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
       return (
         <ul className="space-y-4">
           {[
-            { cls: 'font-display text-[2rem] font-semibold leading-none tracking-[-0.035em]', label: s.display, spec: 'Poppins · semibold' },
-            { cls: 'font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em]', label: s.figure, spec: 'Poppins · 1.7rem' },
-            { cls: 'font-display text-[1.2rem] font-semibold leading-tight tracking-[-0.02em]', label: s.title, spec: 'Poppins · 1.2rem' },
+            { cls: 'font-title text-[2rem] font-normal leading-none tracking-[-0.01em]', label: s.display, spec: 'Gloock · 2rem' },
+            { cls: 'font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em]', label: s.figure, spec: 'Outfit · 1.7rem · semibold' },
+            { cls: 'font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em]', label: s.title, spec: 'Outfit · 1.2rem · bold' },
             { cls: 'text-[15px] font-light leading-relaxed', label: s.body, spec: 'Outfit · 15px · light' },
             { cls: 'eyebrow', label: s.label, spec: 'Outfit · 12.5px · medium' },
             { cls: 'text-xs font-light text-muted', label: s.caption, spec: 'Outfit · 12px · light' },
@@ -233,7 +233,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
     case 'elevation':
       return (
         <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-3">
-          <div className="flex h-12 items-center rounded-[28px] border border-line bg-elevated px-4 text-[13px] font-light text-muted shadow-signature">{s.promptZone}</div>
+          <div className="card-window flex h-12 items-center px-4 text-[13px] font-light text-muted">{s.promptZone}</div>
           <div className="flex justify-center"><button className="btn-primary">{s.contact}</button></div>
           <div className="flex h-12 items-center rounded-2xl border border-line bg-elevated px-4 text-[13px] font-light text-muted">{s.noShadow}</div>
         </div>
@@ -298,10 +298,10 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
           <button className="icon-btn" aria-label={s.menu}><Menu size={19} aria-hidden /></button>
           <button className="icon-btn" aria-label={s.collapse}><PanelLeft size={18} aria-hidden /></button>
           <span className="mx-1 h-6 w-px bg-line" aria-hidden />
-          <button aria-label={s.send} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-fg shadow-signature hover:bg-accent-hover">
+          <button aria-label={s.send} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-[var(--send-bg)] text-[var(--send-fg)] hover:opacity-90">
             <ArrowUp size={18} strokeWidth={2.5} aria-hidden />
           </button>
-          <button aria-label={s.stop} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-ink text-bg shadow-signature hover:opacity-85">
+          <button aria-label={s.stop} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-ink text-bg hover:opacity-85">
             <Square size={14} className="fill-current" aria-hidden />
           </button>
         </Row>
@@ -351,7 +351,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-tint text-accent-text"><Compass size={15} aria-hidden /></span>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-fg">1</span>
           <span className="icon-chip bg-olive text-olive-fg"><Mail size={13} aria-hidden /></span>
-          <Monogram size={40} />
+          <Avatar size={40} />
         </Row>
       );
 
@@ -362,7 +362,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             <div className="max-w-[85%] rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-[15px] leading-relaxed text-bubble-fg">{s.question}</div>
           </div>
           <div className="flex gap-4">
-            <div className="mt-0.5 hidden sm:block"><Monogram size={34} /></div>
+            <div className="mt-0.5 hidden sm:block"><Avatar size={34} /></div>
             <div className="min-w-0 flex-1">
               <div className="eyebrow mb-2.5 flex items-center gap-2.5">
                 <span className="font-semibold text-ink">{t.assistantName}</span>
@@ -381,15 +381,15 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
 
     case 'card-suggestion':
       return (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="card-window-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
           {[{ I: UserRound, a: s.s1, b: s.s1t }, { I: BarChart3, a: s.s2, b: s.s2t }].map(({ I, a, b }) => (
-            <button key={a} className="t-all group flex flex-col gap-3 rounded-3xl border border-line bg-elevated p-5 text-left hover:-translate-y-0.5 hover:border-rule">
-              <span className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-text"><I size={15} aria-hidden /></span>
-                <span className="eyebrow flex-1 font-semibold text-ink">{a}</span>
+            <button key={a} className="card-window t-all group flex flex-col text-left">
+              <span className="card-window-bar flex items-center gap-3">
+                <span className="card-window-chip flex h-8 w-8 shrink-0 items-center justify-center rounded-full"><I size={15} aria-hidden /></span>
+                <span className="eyebrow flex-1 font-bold text-ink">{a}</span>
                 <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
               </span>
-              <span className="text-[14.5px] font-light leading-relaxed text-ink">{b}</span>
+              <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">{b}</span>
             </button>
           ))}
         </div>
@@ -417,7 +417,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
         <div className="relative flex h-72 overflow-hidden rounded-3xl border border-line bg-bg">
           <div className={`t-all flex shrink-0 flex-col overflow-hidden bg-sidebar ${drawer ? 'w-[62%] max-w-[250px] border-r border-line p-4' : 'w-0 p-0'}`}>
             <div className="flex items-center gap-2.5">
-              <Monogram size={32} />
+              <Avatar size={32} />
               <p className="min-w-0 flex-1 truncate font-display text-[14px] font-semibold text-ink">Anne-Sophie Leroy</p>
             </div>
             <p className="mt-5 flex items-center gap-2 text-[12.5px] font-medium text-ink">
@@ -533,7 +533,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
 type Section = DsPage['sections'][number];
 
 function SectionTitle({ children }: { children: ReactNode }) {
-  return <h3 className="mb-3 font-display text-[1.2rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{children}</h3>;
+  return <h3 className="mb-3 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] text-ink">{children}</h3>;
 }
 
 /** Texte d'une section : le Markdown du skill, avec ses exemples vivants à la place des repères. */
@@ -691,7 +691,7 @@ export default function DesignSystem({ lang, t }: Props) {
               {groupTitle}
               {page.category ? ` · ${page.category}` : ''}
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,2.4rem)] font-semibold leading-none tracking-[-0.035em] text-ink">{page.title}</h2>
+            <h2 className="mt-2 font-title text-[clamp(1.8rem,5vw,2.4rem)] font-normal leading-none tracking-[-0.01em] text-ink">{page.title}</h2>
             {page.lead && (
               <div className="mt-4 text-muted [&>div]:text-[16px] [&>div]:font-light [&>div]:text-muted">
                 <Markdown text={page.lead} />
