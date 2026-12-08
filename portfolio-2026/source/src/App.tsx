@@ -22,6 +22,7 @@ const allProjects = [...projects, ...personalProjects];
 import { useChat } from './hooks/useChat';
 import { useLang } from './hooks/useLang';
 import { useTheme } from './hooks/useTheme';
+import { openBooking } from './lib/booking';
 import type { ActionId, ModelId } from './types';
 
 /** Documents qui s'ouvrent dans un onglet, à côté de la conversation. */
@@ -87,6 +88,12 @@ export default function App() {
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(t.emailSubject)}`;
   };
 
+  /** Prendre rendez-vous ouvre le calendrier Cal.com d'Anne-Sophie par-dessus le portfolio. */
+  const openBookingModal = () => {
+    setDrawerOpen(false);
+    openBooking({ lang, theme });
+  };
+
   const newChat = () => {
     chat.reset();
     setView('chat');
@@ -119,7 +126,7 @@ export default function App() {
     chat.askIntent(id);
   };
 
-  const onAction = (a: ActionId) => (a === 'cv' ? openCV() : openEmail());
+  const onAction = (a: ActionId) => (a === 'cv' ? openCV() : a === 'booking' ? openBookingModal() : openEmail());
 
   const first = chat.messages[0];
   const sessionTitle = activeProject
@@ -146,6 +153,7 @@ export default function App() {
         designSystemActive={view === 'ds'}
         onCV={openCV}
         onEmail={openEmail}
+        onBooking={openBookingModal}
         setLang={setLang}
         setTheme={setTheme}
       />

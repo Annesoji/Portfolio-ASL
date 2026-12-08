@@ -1,4 +1,4 @@
-<!-- source-hash: f096ef6eb18b -->
+<!-- source-hash: fc9c01906fd5 -->
 # Components
 
 All the portfolio's components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don't. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
@@ -95,6 +95,7 @@ A secondary or supporting action, carried by a single icon.
 | Standard | `icon-btn`: round, pale burgundy | Close, open the menu, collapse |
 | Send | Round vermilion `bg-[var(--send-bg)] text-[var(--send-fg)]`, with an outline, identical in both themes | Only for sending the message |
 | Stop | Round `bg-ink text-bg` | During an answer |
+| Contact | `btn-secondary !h-11 !w-11 !p-0`: round and outlined, on its base, 44 px | Next to a main action it offers an alternative to, with a universal icon (email) and a hover label (`title`) |
 
 #### Accessibility
 
@@ -328,7 +329,7 @@ The button that collapses or opens the menu is part of the component: a navigati
 2. Identity: avatar, name, job title
 3. “New conversation” button, neutral
 4. Two collapsible folders, “Work projects” then “Personal projects”. Each has a title (folder icon, name, number of projects, chevron on the right) and its projects, numbered in their order of presentation, with their year and context. Only one folder is open at a time: work projects by default; the folder of the displayed project opens by itself, and can still be collapsed by hand
-5. Shortcuts: contact by email as `btn-primary`, CV as `btn-secondary`
+5. Shortcuts: on one line, booking a call as `btn-primary` and email as a contact icon button; below, the CV as `btn-secondary`. Booking opens the Cal.com calendar over the portfolio (`src/lib/booking.ts`), in the theme's colours; its script only loads on the first click.
 6. Settings: two segmented controls side by side, language (FR / EN, without icon) and theme (Light / Dark, with icon). Always both.
 
 #### Behaviour

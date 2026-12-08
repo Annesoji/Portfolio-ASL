@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownToLine, ChevronDown, Folder, FolderOpen, Linkedin, Mail, Moon, Phone, Plus, Sun, X } from 'lucide-react';
+import { ArrowDownToLine, CalendarDays, ChevronDown, Folder, FolderOpen, Linkedin, Mail, Moon, Phone, Plus, Sun, X } from 'lucide-react';
 import type { UIStrings } from '../data/i18n';
 import { contact, personalProjects, projects } from '../data/profile';
 import type { Lang, Theme } from '../types';
@@ -23,6 +23,7 @@ interface Props {
   designSystemActive: boolean;
   onCV: () => void;
   onEmail: () => void;
+  onBooking: () => void;
   setLang: (l: Lang) => void;
   setTheme: (t: Theme) => void;
 }
@@ -210,12 +211,23 @@ export default function Sidebar(p: Props) {
         <div className="px-5 pb-5">
           <SectionLabel>{t.quickAccess}</SectionLabel>
           <div className="mt-3 space-y-2">
-            <button onClick={p.onEmail} className="btn-primary w-full !justify-between !py-2 !pl-4 !pr-2">
-              {t.contactEmail}
-              <span className="icon-chip bg-olive-fg text-olive">
-                <Mail size={13} strokeWidth={2.25} aria-hidden />
-              </span>
-            </button>
+            {/* Rendez-vous, l'action principale, et l'email en bouton-icône sur la même ligne */}
+            <div className="flex gap-2">
+              <button onClick={p.onBooking} className="btn-primary min-w-0 flex-1 !justify-between !py-2 !pl-4 !pr-2">
+                {t.bookCall}
+                <span className="icon-chip bg-olive-fg text-olive">
+                  <CalendarDays size={13} strokeWidth={2.25} aria-hidden />
+                </span>
+              </button>
+              <button
+                onClick={p.onEmail}
+                aria-label={t.contactEmail}
+                title={t.contactEmail}
+                className="btn-secondary !h-11 !w-11 shrink-0 !p-0"
+              >
+                <Mail size={17} strokeWidth={2} aria-hidden />
+              </button>
+            </div>
             <button onClick={p.onCV} className="btn-secondary btn-socle-accent w-full !justify-between !py-2 !pl-4 !pr-2">
               {t.viewCV}
               <span className="icon-chip bg-accent text-accent-fg">

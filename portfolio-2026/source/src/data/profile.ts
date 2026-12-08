@@ -10,6 +10,9 @@ export const contact = {
   linkedinHref: 'https://www.linkedin.com/in/anne-sophie-leroy',
   location: 'Paris, France',
   cvFile: 'CV-Anne-Sophie-Leroy.pdf',
+  /** Prise de rendez-vous (Cal.com) : lien relatif pour la fenêtre intégrée, adresse complète en repli */
+  booking: 'anne-sophie-leroy/30min',
+  bookingHref: 'https://cal.com/anne-sophie-leroy/30min',
 };
 
 export const title: Localized = {

@@ -35,6 +35,9 @@ contact|Comment la joindre ?
 contact|Son email ?
 contact|Son LinkedIn ?
 contact|How can I contact her?
+contact|Comment prendre rendez-vous avec elle ?
+contact|Je peux réserver un créneau ?
+contact|Can I book a call with her?
 cv|Télécharger son CV
 cv|Can I get her resume?
 portfoliods|Montre-moi le Design System

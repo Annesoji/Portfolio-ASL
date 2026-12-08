@@ -1,4 +1,4 @@
-import{c as e}from"./index-BLMlK2QX.js";/**
+import{c as e}from"./index-C6IFE8HI.js";/**
  * @license lucide-react v0.460.0 - ISC
  *
  * This source code is licensed under the ISC license.
@@ -231,6 +231,7 @@ Une action secondaire ou d'appoint, portée par une seule icône.
 | Standard | \`icon-btn\` : rond bordeaux pâle | Fermer, ouvrir le menu, replier |
 | Envoi | Rond vermillon \`bg-[var(--send-bg)] text-[var(--send-fg)]\`, à contour, identique dans les deux thèmes | Uniquement l'envoi du message |
 | Stop | Rond \`bg-ink text-bg\` | Pendant une réponse |
+| Contact | \`btn-secondary !h-11 !w-11 !p-0\` : rond à contour, sur son socle, 44 px | À côté d'une action principale à laquelle il offre une alternative, avec une icône universelle (l'email) et un libellé au survol (\`title\`) |
 
 #### Accessibilité
 
@@ -464,7 +465,7 @@ Le bouton qui replie ou ouvre le menu fait partie du composant : un menu latéra
 2. Identité : avatar, nom, métier
 3. Bouton « Nouvelle conversation », neutre
 4. Deux dossiers repliables, « Projets professionnels » puis « Projets personnels ». Chacun a un titre (icône de dossier, nom, nombre de projets, chevron à droite) et ses projets numérotés dans leur ordre de présentation, avec leur année et leur contexte. Un seul dossier est ouvert à la fois : les projets professionnels par défaut ; le dossier du projet affiché s'ouvre de lui-même, et reste repliable à la main
-5. Accès rapides : contact par email en \`btn-primary\`, CV en \`btn-secondary\`
+5. Accès rapides : sur une ligne, la prise de rendez-vous en \`btn-primary\` et l'email en bouton-icône de contact ; dessous, le CV en \`btn-secondary\`. Le rendez-vous ouvre le calendrier Cal.com par-dessus le portfolio (\`src/lib/booking.ts\`), aux couleurs du thème ; son script ne se charge qu'au premier clic.
 6. Réglages : deux sélecteurs segmentés côte à côte, la langue (FR / EN, sans icône) et le thème (Light / Dark, avec icône). Toujours les deux.
 
 #### Comportement

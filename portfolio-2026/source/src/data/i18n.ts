@@ -32,6 +32,8 @@ export interface UIStrings {
   followUps: string;
   actionCV: string;
   actionEmail: string;
+  actionBooking: string;
+  bookCall: string;
   close: string;
   cv: {
     title: string;
@@ -105,6 +107,8 @@ export const ui: Record<Lang, UIStrings> = {
     followUps: 'Pour aller plus loin',
     actionCV: 'Voir le CV',
     actionEmail: 'Envoyer un email',
+    actionBooking: 'Prendre rendez-vous',
+    bookCall: 'Prendre rendez-vous',
     close: 'Fermer',
     cv: {
       title: 'Curriculum Vitae',
@@ -181,6 +185,8 @@ export const ui: Record<Lang, UIStrings> = {
     followUps: 'Go further',
     actionCV: 'View CV',
     actionEmail: 'Send an email',
+    actionBooking: 'Book a call',
+    bookCall: 'Book a call',
     close: 'Close',
     cv: {
       title: 'Curriculum Vitae',

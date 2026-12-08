@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import {
+import { CalendarDays,
   ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, BarChart3, Bot, Check, ChevronDown, Compass, Copy,
   FileText, Folder, FolderOpen, Mail, Menu, Moon, PanelLeft, Play, Repeat, Square, Sun, TriangleAlert, UserRound, X,
 } from 'lucide-react';
@@ -35,7 +35,7 @@ interface Props {
 const SAMPLE: Localized<Record<string, string>> = {
   fr: {
     contact: 'Me contacter', cv: 'Voir le CV', open: 'Ouvrir le prototype', cancel: 'Annuler', send: 'Envoyer',
-    copy: 'Copier l’adresse', copied: 'Copié', newChat: 'Nouvelle conversation', email: 'Contacter par email',
+    copy: 'Copier l’adresse', copied: 'Copié', newChat: 'Nouvelle conversation', email: 'Contacter par email', booking: 'Prendre rendez-vous',
     result: 'Résultat', friction: 'Relances répétées', repeat: 'Pour chaque période', close: 'Fermer', menu: 'Menu',
     collapse: 'Replier', stop: 'Arrêter', q1: 'Quel a été son rôle ?', q2: 'Voir le projet Covenant',
     question: 'Quel est son parcours ?', answer: 'Anne-Sophie est Product Designer, spécialisée en **UX/UI**, Design Ops et workflows IA.',
@@ -58,7 +58,7 @@ const SAMPLE: Localized<Record<string, string>> = {
   },
   en: {
     contact: 'Contact me', cv: 'View the CV', open: 'Open the prototype', cancel: 'Cancel', send: 'Send',
-    copy: 'Copy the address', copied: 'Copied', newChat: 'New conversation', email: 'Contact by email',
+    copy: 'Copy the address', copied: 'Copied', newChat: 'New conversation', email: 'Contact by email', booking: 'Book a call',
     result: 'Outcome', friction: 'Repeated reminders', repeat: 'For each period', close: 'Close', menu: 'Menu',
     collapse: 'Collapse', stop: 'Stop', q1: 'What was her role?', q2: 'See the Covenant project',
     question: 'What is her background?', answer: 'Anne-Sophie is a Product Designer, specialised in **UX/UI**, Design Ops and AI workflows.',
@@ -264,10 +264,13 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             {s.newChat}
             <span className="icon-chip bg-olive text-base leading-none text-olive-fg">+</span>
           </button>
-          <button className="btn-primary w-full !justify-between !py-2 !pl-4 !pr-2">
-            {s.email}
-            <span className="icon-chip bg-olive-fg text-olive"><Mail size={13} strokeWidth={2.25} aria-hidden /></span>
-          </button>
+          <div className="flex gap-2">
+            <button className="btn-primary min-w-0 flex-1 !justify-between !py-2 !pl-4 !pr-2">
+              {s.booking}
+              <span className="icon-chip bg-olive-fg text-olive"><CalendarDays size={13} strokeWidth={2.25} aria-hidden /></span>
+            </button>
+            <button aria-label={s.email} title={s.email} className="btn-secondary !h-11 !w-11 shrink-0 !p-0"><Mail size={17} strokeWidth={2} aria-hidden /></button>
+          </div>
           <button className="btn-secondary btn-socle-accent w-full !justify-between !py-2 !pl-4 !pr-2">
             {s.cv}
             <span className="icon-chip bg-accent text-accent-fg"><ArrowDownToLine size={14} strokeWidth={2.25} aria-hidden /></span>

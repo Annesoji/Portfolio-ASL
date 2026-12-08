@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { ArrowUpRight, FileText, LayoutGrid, Mail, Play, Square } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, FileText, LayoutGrid, Mail, Play, Square } from 'lucide-react';
 import { dsStrings } from '../data/dsStrings';
 import { covenantBoard, flowStrings } from '../data/covenantFlow';
 import { grdfBoard, grdfStrings } from '../data/grdfFlow';
@@ -51,7 +51,8 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
   const complete = !streaming && message.stoppedAt === undefined;
   const thinking = streaming && streamCount === 0;
 
-  const mainAction = intent.actions?.includes('email') ? 'email' : intent.actions?.[0];
+  // Une seule action pleine : le rendez-vous s'il est proposé, sinon l'email, sinon la première
+  const mainAction = (['booking', 'email'] as const).find((x) => intent.actions?.includes(x)) ?? intent.actions?.[0];
 
   // Le parcours est inséré dans le texte (ligne [[flow]]) ; à défaut, il ouvre la réponse
   const flowInText = full.includes('[[flow]]');
@@ -185,14 +186,13 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
 
         {complete && intent.actions && (
           <div className="rise mt-5 flex flex-wrap gap-3">
-            {/* Une seule action pleine : le contact par email s'il est proposé, sinon la première */}
             {[...intent.actions]
               .sort((x, y) => Number(y === mainAction) - Number(x === mainAction))
               .map((a) => {
-                const Icon = a === 'cv' ? FileText : Mail;
+                const Icon = a === 'cv' ? FileText : a === 'booking' ? CalendarDays : Mail;
                 return (
                   <button key={a} onClick={() => onAction(a)} className={a === mainAction ? 'btn-primary' : 'btn-secondary'}>
-                    {a === 'cv' ? t.actionCV : t.actionEmail} <Icon size={16} aria-hidden />
+                    {a === 'cv' ? t.actionCV : a === 'booking' ? t.actionBooking : t.actionEmail} <Icon size={16} aria-hidden />
                   </button>
                 );
               })}

@@ -314,7 +314,7 @@ Adaptable, she is open to discussing any opportunity. The simplest way is to wri
       },
     },
     followUps: ['whyleave', 'future', 'availability'],
-    actions: ['email', 'cv'],
+    actions: ['email', 'booking', 'cv'],
   },
 
   /* ------------------------------------------------------------------ */
@@ -1927,7 +1927,7 @@ She is looking for a **permanent contract (CDI)**. For her start date, the simpl
       },
     },
     followUps: ['search', 'languages', 'profile'],
-    actions: ['email'],
+    actions: ['email', 'booking'],
   },
 
   /* ------------------------------------------------------------------ */
@@ -1939,6 +1939,7 @@ She is looking for a **permanent contract (CDI)**. For her start date, the simpl
       ['contact', 6], ['email', 5], ['mail', 5], ['joindre', 5], ['telephone', 5], ['phone', 5], ['linkedin', 5],
       ['appeler', 5], ['call', 3], ['reach', 4], ['ecrire', 4], ['rendez vous', 5], ['meeting', 4], ['entretien', 4],
       ['interview', 4], ['rencontrer', 5], ['meet', 4], ['numero', 4], ['coordonnees', 6], ['get in touch', 6],
+      ['creneau', 5], ['reserver', 4], ['rdv', 5], ['book a call', 6], ['slot', 4],
     ],
     answer: {
       fr: {
@@ -1950,7 +1951,7 @@ She is looking for a **permanent contract (CDI)**. For her start date, the simpl
 | **Téléphone** | [06 30 47 84 39](tel:+33630478439) |
 | **LinkedIn** | [linkedin.com/in/anne-sophie-leroy](https://www.linkedin.com/in/anne-sophie-leroy) |
 
-Le bouton ci-dessous ouvre un email pré-rempli avec l'objet de votre choix.`,
+Réservez directement un créneau de 30 min, ou écrivez-lui\u00a0: l'email s'ouvre pré-rempli.`,
         express: `- **Email** : [leroy.annesophie02@gmail.com](mailto:leroy.annesophie02@gmail.com)
 - **Téléphone** : [06 30 47 84 39](tel:+33630478439)
 - **LinkedIn** : [linkedin.com/in/anne-sophie-leroy](https://www.linkedin.com/in/anne-sophie-leroy)`,
@@ -1964,14 +1965,14 @@ Le bouton ci-dessous ouvre un email pré-rempli avec l'objet de votre choix.`,
 | **Phone** | [+33 6 30 47 84 39](tel:+33630478439) |
 | **LinkedIn** | [linkedin.com/in/anne-sophie-leroy](https://www.linkedin.com/in/anne-sophie-leroy) |
 
-The button below opens a pre-filled email with the subject of your choice.`,
+Book a 30-minute slot directly, or write to her: the email opens pre-filled.`,
         express: `- **Email**: [leroy.annesophie02@gmail.com](mailto:leroy.annesophie02@gmail.com)
 - **Phone**: [+33 6 30 47 84 39](tel:+33630478439)
 - **LinkedIn**: [linkedin.com/in/anne-sophie-leroy](https://www.linkedin.com/in/anne-sophie-leroy)`,
       },
     },
     followUps: ['search', 'profile', 'projects'],
-    actions: ['email', 'cv'],
+    actions: ['email', 'booking', 'cv'],
   },
 
   /* ------------------------------------------------------------------ */
@@ -2117,7 +2118,7 @@ I can tell you about her background, her projects (BNP Paribas CIB, Kering, GRDF
         express: `You're welcome! To go further, write to Anne-Sophie directly.`,
       },
     },
-    actions: ['email', 'cv'],
+    actions: ['email', 'booking', 'cv'],
   },
 
   /* ------------------------------------------------------------------ */
