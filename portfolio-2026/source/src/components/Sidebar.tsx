@@ -176,7 +176,13 @@ export default function Sidebar(p: Props) {
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{contact.name}</p>
               <p className="tag mt-1 !inline-block max-w-full !rounded-xl !whitespace-normal leading-snug bg-olive-tint text-olive-text">
-                {t.role}
+                {/* Une spécialité par ligne ; la virgule masquée garde la pause pour les lecteurs d'écran */}
+                {t.role.split(' · ').map((part, i) => (
+                  <span key={part} className="block">
+                    {i > 0 && <span className="sr-only">, </span>}
+                    {part}
+                  </span>
+                ))}
               </p>
             </div>
             <button onClick={p.onClose} aria-label={t.closeMenu} className="icon-btn md:hidden">
