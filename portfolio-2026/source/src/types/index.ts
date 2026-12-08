@@ -10,11 +10,11 @@ export type Localized<T = string> = Record<Lang, T>;
 export type Keyword = [string, number];
 
 export interface AnswerVariants {
-  /** Réponse équilibrée (ASL Complet) */
+  /** Réponse équilibrée (Réponse complète) */
   standard: string;
-  /** Synthèse en bullet points (ASL Court) */
+  /** Synthèse en bullet points (Réponse courte) */
   express: string;
-  /** Complément méthodologique ajouté à la réponse standard (ASL Détaillé) */
+  /** Complément méthodologique ajouté à la réponse standard (Réponse détaillée) */
   deep?: string;
 }
 

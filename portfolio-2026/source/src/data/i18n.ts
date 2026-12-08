@@ -76,7 +76,7 @@ export const ui: Record<Lang, UIStrings> = {
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     toggleSidebar: 'Afficher / masquer la barre latérale',
-    newSession: 'Nouvelle conversation',
+    newSession: 'Accueil',
     model: 'Niveau de détail',
     openDocs: 'Onglets ouverts',
     answerReady: 'Réponse de l’assistant terminée.',
@@ -84,9 +84,9 @@ export const ui: Record<Lang, UIStrings> = {
     chatHeading: 'Conversation avec l’assistant d’Anne-Sophie',
     placeholderShort: 'Posez votre question…',
     models: {
-      standard: { name: 'ASL Complet', hint: 'La réponse structurée', desc: 'Contexte, rôle, solution et résultats.' },
-      express: { name: 'ASL Court', hint: 'L’essentiel', desc: 'Quelques points et les chiffres clés.' },
-      deepdive: { name: 'ASL Détaillé', hint: 'Avec la méthode', desc: 'La réponse complète, plus la méthode de travail.' },
+      standard: { name: 'Réponse complète', hint: 'Structurée', desc: 'Contexte, rôle, solution et résultats.' },
+      express: { name: 'Réponse courte', hint: 'L’essentiel', desc: 'Quelques points et les chiffres clés.' },
+      deepdive: { name: 'Réponse détaillée', hint: 'Avec la méthode', desc: 'La réponse complète, plus la méthode de travail.' },
     },
     heroTitle: 'Hello, moi c’est Anne-Sophie Leroy.',
     heroSubtitle:
@@ -158,7 +158,7 @@ export const ui: Record<Lang, UIStrings> = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     toggleSidebar: 'Show / hide sidebar',
-    newSession: 'New conversation',
+    newSession: 'Home',
     model: 'Level of detail',
     openDocs: 'Open tabs',
     answerReady: 'The assistant’s answer is complete.',
@@ -166,9 +166,9 @@ export const ui: Record<Lang, UIStrings> = {
     chatHeading: 'Conversation with Anne-Sophie’s assistant',
     placeholderShort: 'Ask your question…',
     models: {
-      standard: { name: 'ASL Full', hint: 'The structured answer', desc: 'Context, role, solution and results.' },
-      express: { name: 'ASL Short', hint: 'The essentials', desc: 'A few points and the key figures.' },
-      deepdive: { name: 'ASL In-depth', hint: 'With the method', desc: 'The full answer, plus the working method.' },
+      standard: { name: 'Full answer', hint: 'Structured', desc: 'Context, role, solution and results.' },
+      express: { name: 'Short answer', hint: 'The essentials', desc: 'A few points and the key figures.' },
+      deepdive: { name: 'Detailed answer', hint: 'With the method', desc: 'The full answer, plus the working method.' },
     },
     heroTitle: 'Hello, I’m Anne-Sophie Leroy.',
     heroSubtitle:

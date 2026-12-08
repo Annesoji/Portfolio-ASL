@@ -4,6 +4,7 @@ import { GRDF_PROTOTYPE, GRDF_PROTOTYPE_LINK, GRDF_SITE, grdfStrings } from '../
 import { VITALIZE_PROTOTYPE, VITALIZE_PROTOTYPE_LINK, vitalizDecisions, vitalizeStrings } from '../data/vitalize';
 import type { Lang, Localized } from '../types';
 import NewTabHint from './NewTabHint';
+import { imageSize } from '../data/imageSizes';
 
 /**
  * Blocs visuels insérés dans l’étude de cas « équipe UX augmentée » (lignes `[[nom]]` du texte).
@@ -380,7 +381,7 @@ export function GrdfGallery({ lang, set }: { lang: Lang; set: GrdfSet }) {
           {/* La carte prend toute la hauteur de sa ligne : les légendes ont ainsi la même hauteur, celle de la plus longue */}
           <a href={grdfImage(shot.file)} target="_blank" rel="noopener noreferrer" className="t-all flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
             {/* Une image seule s’affiche en entier ; une paire est recadrée à la même hauteur */}
-            <img src={grdfImage(shot.file)} alt={shot.caption[lang]} loading="lazy" className={single ? 'block h-auto w-full' : 'block aspect-[16/10] w-full object-cover object-top'} />
+            <img src={grdfImage(shot.file)} {...imageSize(grdfImage(shot.file))} alt={shot.caption[lang]} loading="lazy" className={single ? 'block h-auto w-full' : 'block aspect-[16/10] w-full object-cover object-top'} />
             <span className="block flex-1 border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{shot.caption[lang]}</span>
             <NewTabHint />
           </a>
@@ -460,7 +461,7 @@ export function VitalizeShot({ lang, shot }: { lang: Lang; shot: VitalizeShotId 
   const src = `${import.meta.env.BASE_URL}vitalize/${VITALIZE_FILES[shot]}.jpg`;
   return (
     <a href={src} target="_blank" rel="noopener noreferrer" className="t-all my-4 block overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
-      <img src={src} alt={caption} loading="lazy" className="block h-auto w-full" />
+      <img src={src} {...imageSize(src)} alt={caption} loading="lazy" className="block h-auto w-full" />
       <span className="block border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</span>
       <NewTabHint />
     </a>
@@ -488,6 +489,7 @@ export function VitalizDecision({ lang, n }: { lang: Lang; n: number }) {
           <li key={screen.file} className="min-w-0 max-w-[180px] flex-1">
             <img
               src={`${import.meta.env.BASE_URL}vitalize/${screen.file}.jpg`}
+              {...imageSize(`vitalize/${screen.file}.jpg`)}
               alt={screen.caption[lang]}
               loading="lazy"
               className="block h-auto w-full rounded-xl border border-rule"
@@ -541,7 +543,7 @@ export function RebrandShot({ lang, shot }: { lang: Lang; shot: 'logo' | 'hero' 
   const caption = REBRAND[lang][shot];
   return (
     <figure className={`my-4 overflow-hidden rounded-2xl border border-line bg-elevated ${shot === 'logo' ? 'max-w-[420px]' : ''}`}>
-      <img src={rebrandImage(shot)} alt={caption} loading="lazy" className="block h-auto w-full" />
+      <img src={rebrandImage(shot)} {...imageSize(rebrandImage(shot))} alt={caption} loading="lazy" className="block h-auto w-full" />
       <figcaption className="border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
@@ -557,7 +559,7 @@ function ScrollFrame({ file, caption, label, phone, src }: { file: string; capti
         aria-label={`${label} — ${caption}`}
         className={`h-[460px] overflow-y-auto border bg-elevated ${phone ? 'rounded-xl border-rule' : 'rounded-2xl border-line'}`}
       >
-        <img src={src ?? rebrandImage(file)} alt={caption} loading="lazy" className="block h-auto w-full" />
+        <img src={src ?? rebrandImage(file)} {...imageSize(src ?? rebrandImage(file))} alt={caption} loading="lazy" className="block h-auto w-full" />
       </div>
       <figcaption className="mt-2 text-[12.5px] font-light leading-snug text-muted">{caption}</figcaption>
     </figure>
@@ -599,7 +601,7 @@ export function BloomShot({ lang, shot }: { lang: Lang; shot: 'hero' | 'box' }) 
   const caption = BLOOM[lang][shot];
   return (
     <figure className="my-4 overflow-hidden rounded-2xl border border-line bg-elevated">
-      <img src={bloomImage(shot)} alt={caption} loading="lazy" className="block h-auto w-full" />
+      <img src={bloomImage(shot)} {...imageSize(bloomImage(shot))} alt={caption} loading="lazy" className="block h-auto w-full" />
       <figcaption className="border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
