@@ -20,6 +20,10 @@ const NS = 'rdv';
 const BRAND = { light: '#5a5e27', dark: '#8a913c' };
 
 let loading: Promise<void> | null = null;
+// Un clic à la fois : les clics répétés pendant le chargement sont ignorés
+let opening = false;
+// Au-delà, on considère que Cal.com ne répondra pas et on ouvre sa page directement
+const TIMEOUT_MS = 8000;
 
 /** Charge le script de Cal.com une seule fois, et prépare l'espace de noms du portfolio. */
 function loadCal(): Promise<void> {
@@ -64,10 +68,12 @@ export function openBooking({ lang, theme }: { lang: 'fr' | 'en'; theme: 'light'
   const fallback = () => {
     window.location.href = contact.bookingHref;
   };
-  loadCal()
+  if (opening) return;
+  opening = true;
+  const timeout = new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('timeout')), TIMEOUT_MS));
+  Promise.race([loadCal(), timeout])
     .then(() => {
-      const cal = window.Cal?.ns?.[NS];
-      if (!cal) return fallback();
+      const cal = window.Cal!.ns![NS];
       // Une fenêtre déjà fermée n'est pas rouverte par Cal.com : on la retire pour ne pas les empiler
       document.querySelectorAll('cal-modal-box').forEach((box) => box.remove());
       cal('ui', {
@@ -82,5 +88,8 @@ export function openBooking({ lang, theme }: { lang: 'fr' | 'en'; theme: 'light'
       });
       cal('modal', { calLink: contact.booking, config: { layout: 'month_view', theme, locale: lang } });
     })
-    .catch(fallback);
+    .catch(fallback)
+    .finally(() => {
+      opening = false;
+    });
 }

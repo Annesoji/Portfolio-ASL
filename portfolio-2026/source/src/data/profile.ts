@@ -90,8 +90,8 @@ export const experiences: Experience[] = [
   {
     company: 'mc2i',
     role: {
-      fr: 'Product Designer UX/UI pour solutions IA',
-      en: 'UX/UI Product Designer for AI solutions',
+      fr: 'Product Designer UX/UI Senior pour solutions IA',
+      en: 'Senior UX/UI Product Designer for AI solutions',
     },
     period: { fr: 'Janv. 2024 – Aujourd’hui', en: 'Jan 2024 – Present' },
     location: 'Paris',
@@ -108,7 +108,7 @@ export const experiences: Experience[] = [
           fr: [
             'Refonte complète de la chaîne de crédit pour grandes entreprises : automatisation de processus complexes par l’IA pour réduire significativement la charge cognitive des utilisateurs.',
             'Optimisation du workflow design par l’IA : utilisation du vibecoding pour générer des prototypes haute fidélité en cohérence avec le Design System. Génération des spécifications (.md) UX UI.',
-            'Design Ops : co-construction de processus transverses entre les pôles Technique, UX et Produit pour fluidifier et accélérer le cycle de conception. Création de skills pour standardiser et accélérer le travail des équipes.',
+            'Design Ops : co-construction de processus transverses entre les pôles Technique, IA, UX et Produit pour fluidifier et accélérer le cycle de conception. Création de skills pour standardiser et accélérer le travail des équipes.',
             'Gouvernance du Design System : des composants UI pensés pour l’IA.',
             'Stratégie UX & recherche : conduite d’entretiens, cartographie de parcours et analyse de données pour traduire les exigences métier en solutions intuitives.',
             'Collaboration agile : alignement continu entre Product Managers, équipes Tech et utilisateurs finaux.',
@@ -117,7 +117,7 @@ export const experiences: Experience[] = [
           en: [
             'Full redesign of the credit chain for large corporates: AI automation of complex processes to significantly reduce users’ cognitive load.',
             'AI-optimised design workflow: vibecoding to generate high-fidelity prototypes consistent with the Design System. Generation of UX/UI specifications (.md).',
-            'Design Ops: co-built cross-functional processes between the Tech, UX and Product teams to streamline and speed up the design cycle. Created skills to standardise and speed up the teams’ work.',
+            'Design Ops: co-built cross-functional processes between the Tech, AI, UX and Product teams to streamline and speed up the design cycle. Created skills to standardise and speed up the teams’ work.',
             'Design System governance: UI components designed for AI.',
             'UX strategy & research: interviews, journey mapping and data analysis to translate business requirements into intuitive solutions.',
             'Agile collaboration: continuous alignment between Product Managers, Tech teams and end users.',
@@ -156,14 +156,14 @@ export const experiences: Experience[] = [
             'Audits UX & ergonomie : audits approfondis d’accessibilité et d’utilisabilité pour identifier les points de friction et garantir la conformité aux normes de durabilité numérique (RGAA).',
             'Identité visuelle & Design System : nouvelle identité graphique et bibliothèque de Design System dédiée, accessible et éco-responsable.',
             'Prototypage haute fidélité : maquettes responsives mobile first et prototypes interactifs pour valider les parcours utilisateurs sur tous les appareils.',
-            'Résultats : amélioration de la performance environnementale, avec la note C EcoIndex pour le nouveau site, tout en garantissant la conformité RGAA.',
+            'Résultats : amélioration de la performance environnementale, avec une note EcoIndex C contre F avant la refonte, tout en garantissant la conformité RGAA.',
           ],
           en: [
             'Redesign and rebranding of the Act4Gaz platform into justdecarb.grdf.fr, for a fast, accessible and eco-designed digital experience.',
             'UX & usability audits: in-depth accessibility and usability audits to identify pain points and ensure compliance with digital sustainability standards (RGAA).',
             'Visual identity & Design System: new visual identity and a dedicated, accessible and eco-responsible Design System library.',
             'High-fidelity prototyping: responsive mobile-first mockups and interactive prototypes to validate user journeys on every device.',
-            'Results: better environmental performance, with an EcoIndex grade C for the new site, while ensuring RGAA compliance.',
+            'Results: better environmental performance, with an EcoIndex grade C, up from F before the redesign, while ensuring RGAA compliance.',
           ],
         },
       },
@@ -292,24 +292,11 @@ export const education: { title: Localized; school: string; period: string }[] =
   {
     title: { fr: 'Année préparatoire en Arts Appliqués (MANAA)', en: 'Applied Arts foundation year (MANAA)' },
     school: 'IMAD, Caen',
-    period: '2018 – 2019',
+    period: '2015 – 2016',
   },
 ];
 
 export const languages: Localized<string[]> = {
   fr: ['Français — Langue maternelle', 'Anglais — Courant', 'Espagnol — Compétences professionnelles limitées (B1)'],
   en: ['French — Native', 'English — Fluent', 'Spanish — Limited working proficiency (B1)'],
-};
-
-export const interests: Localized<string[]> = {
-  fr: [
-    'Bénévolat : inclusion sociale et orientation administrative des jeunes de l’Aide Sociale à l’Enfance',
-    'Piano classique (+5 ans)',
-    'Course à pied',
-  ],
-  en: [
-    'Volunteering: social inclusion and administrative guidance for young people in child welfare care (ASE)',
-    'Classical piano (5+ years)',
-    'Running',
-  ],
 };

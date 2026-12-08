@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { RotateCcw, X } from 'lucide-react';
+import { setInert } from '../lib/a11y';
 
 interface Props {
   /** Chemin relatif à /public */
@@ -37,10 +38,14 @@ export default function PrototypeViewer({ src, title, note, restartLabel, closeL
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
+    // Tant que la visionneuse est ouverte, le portfolio derrière elle est inerte : le focus reste dedans
+    const root = document.getElementById('root');
+    setInert(root, true);
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
+      setInert(root, false);
       previous?.focus?.();
     };
   }, [onClose]);
@@ -55,7 +60,7 @@ export default function PrototypeViewer({ src, title, note, restartLabel, closeL
           <p className="eyebrow truncate font-semibold text-ink">{title}</p>
           <p className="mt-0.5 truncate text-xs font-light text-muted">{scaled ? desktopHint : note}</p>
         </div>
-        <button onClick={() => setRun((r) => r + 1)} className="btn-secondary !px-3.5 !py-2" title={restartLabel}>
+        <button onClick={() => setRun((r) => r + 1)} className="btn-secondary !px-3.5 !py-2" aria-label={restartLabel} title={restartLabel}>
           <span className="hidden sm:inline">{restartLabel}</span> <RotateCcw size={14} aria-hidden />
         </button>
         <button onClick={onClose} aria-label={closeLabel} autoFocus className="icon-btn">

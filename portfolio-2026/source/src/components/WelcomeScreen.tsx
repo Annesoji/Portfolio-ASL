@@ -30,7 +30,17 @@ export default function WelcomeScreen({ lang, t, onPick }: Props) {
     <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center px-5 py-8 sm:px-10 sm:py-12">
       <div className="rise">
         <h1 className="text-ink">
-          <span className="block text-[clamp(1.2rem,2.5vw,1.7rem)] font-medium leading-snug text-olive">{lead.trim()}</span>
+          <span className="block text-[clamp(1.2rem,2.5vw,1.7rem)] font-medium leading-snug text-olive">
+            {/* « Hello » reste en anglais dans la version française : on le signale aux lecteurs d'écran */}
+            {lang === 'fr' && lead.startsWith('Hello') ? (
+              <>
+                <span lang="en">Hello</span>
+                {lead.trim().slice('Hello'.length)}
+              </>
+            ) : (
+              lead.trim()
+            )}
+          </span>
           <span className="mt-2 block font-title text-[clamp(2.3rem,6vw,4rem)] font-normal leading-[1.08] tracking-[-0.02em]">
             {elision && <span className="font-light">{elision}</span>}
             {contact.name}

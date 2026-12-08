@@ -127,8 +127,38 @@ body {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
+/* La zone de saisie porte son focus sur toute la barre : le contour entoure la pilule, pas le texte */
 textarea:focus-visible {
   outline: none;
+}
+.prompt-bar:focus-within {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* Comparaison avant / après : le champ est invisible, c'est la poignée qui montre le focus clavier */
+.compare:has(input:focus-visible) .compare-handle {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+/* Lien d'évitement : invisible jusqu'à ce qu'on l'atteigne au clavier */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 60;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.skip-link:focus {
+  transform: none;
 }
 textarea::placeholder {
   white-space: nowrap;
@@ -381,6 +411,7 @@ textarea::placeholder {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -416,4 +447,14 @@ textarea::placeholder {
   #root, #root div, #root main { overflow: visible !important; height: auto !important; }
   .cv-section { break-inside: avoid; }
   @page { margin: 14mm; }
+}
+
+/* Bouton flottant de rendez-vous (mobile) : un bouton plein rond, sur son socle, au-dessus de la zone de question */
+.fab-booking {
+  position: absolute;
+  right: 16px;
+  z-index: 20;
+  width: 52px;
+  height: 52px;
+  padding: 0;
 }

@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CalendarDays,
   ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, BarChart3, Bot, Check, ChevronDown, Compass, Copy,
   FileText, Folder, FolderOpen, Mail, Menu, Moon, PanelLeft, Play, Repeat, Square, Sun, TriangleAlert, UserRound, X,
@@ -37,18 +37,18 @@ const SAMPLE: Localized<Record<string, string>> = {
     contact: 'Me contacter', cv: 'Voir le CV', open: 'Ouvrir le prototype', cancel: 'Annuler', send: 'Envoyer',
     copy: 'Copier l’adresse', copied: 'Copié', newChat: 'Nouvelle conversation', email: 'Contacter par email', booking: 'Prendre rendez-vous',
     result: 'Résultat', friction: 'Relances répétées', repeat: 'Pour chaque période', close: 'Fermer', menu: 'Menu',
-    collapse: 'Replier', stop: 'Arrêter', q1: 'Quel a été son rôle ?', q2: 'Voir le projet Covenant',
-    question: 'Quel est son parcours ?', answer: 'Anne-Sophie est Product Designer, spécialisée en **UX/UI**, Design Ops et workflows IA.',
+    collapse: 'Replier', stop: 'Arrêter', q1: 'Quel a été son rôle\u00a0?', q2: 'Voir le projet Covenant',
+    question: 'Quel est son parcours\u00a0?', answer: 'Anne-Sophie est Product Designer, spécialisée en **UX/UI**, Design Ops et workflows IA.',
     ctaTitle: 'Essayez le parcours vous-même', ctaText: 'Le prototype s’ouvre ici, sans quitter le portfolio.',
     dialogTitle: 'Écrire à Anne-Sophie', dialogBody: 'Le contenu de la fenêtre.', mailApp: 'Ouvrir ma messagerie',
     placeholder: 'Votre message…', title: 'Titre de section', body: 'Texte courant, pour lire sans effort.',
     caption: 'Légende ou détail', label: 'Petit libellé', figure: 'Chiffre clé', display: 'Titre d’accueil',
-    card: 'Carte', control: 'Bouton, tag, pastille', inner: 'Élément interne', promptZone: 'Double calque : carte d’accueil',
-    noShadow: 'Simple calque : carte de réponse', yes: 'Oui', no: 'Non', ordered: 'Des étapes : numéros', unordered: 'Des sujets : icônes',
+    card: 'Carte', control: 'Bouton, tag, pastille', inner: 'Élément interne', promptZone: 'Double calque\u00a0: carte d’accueil',
+    noShadow: 'Simple calque\u00a0: carte de réponse', yes: 'Oui', no: 'Non', ordered: 'Des étapes\u00a0: numéros', unordered: 'Des sujets\u00a0: icônes',
     step1: 'Comprendre', step2: 'Concevoir', topic1: 'Profil', topic2: 'Impact', projects: 'Projets professionnels', personal: 'Projets personnels',
     p1: 'Cadrer une équipe UX augmentée', p2: 'Clauses de crédit', ctx: 'Contexte', approach: 'Démarche', outcome: 'Résultat',
     tableMd: '| Cas | Ce que fait l’outil |\n|---|---|\n| Document reçu | Extraction par l’IA |\n| Valeur douteuse | Signalée à l’analyste |\n| Seuil dépassé | Alerte |',
-    s1: 'Profil & valeur ajoutée', s1t: 'Résume le profil d’Anne-Sophie en quelques lignes.', s2: 'Impact & chiffres clés', s2t: 'Quels sont ses résultats mesurables ?',
+    s1: 'Profil & valeur ajoutée', s1t: 'Résume le profil d’Anne-Sophie en quelques lignes.', s2: 'Impact & chiffres clés', s2t: 'Quels sont ses résultats mesurables\u00a0?',
     cPrimary: 'Action principale', cPositive: 'Élément positif', cSecondary: 'Action secondaire, étape, lien', cAi: 'Ce qui vient de l’IA', cWarn: 'Friction, alerte', cPunct: 'Ponctuation',
     bg: 'Fond de page', sidebar: 'Menu latéral', elevated: 'Carte, champ', surface2: 'Survol, neutre', ink: 'Texte principal', muted: 'Texte secondaire', inverse: 'Neutre inversé',
     pair: 'Couple', thLight: 'Clair', thDark: 'Sombre', pInk: 'Texte principal sur fond', pMuted: 'Texte secondaire sur fond', pBtn: 'Bouton principal', pTagOk: 'Tag olive pâle', pTagAi: 'Tag IA', pTagWarn: 'Tag friction', pVerm: 'Vermillon (ponctuation)',
@@ -81,7 +81,7 @@ const SAMPLE: Localized<Record<string, string>> = {
   },
 };
 
-/* ------------------------------------------------------------------ Briques d'exemple */
+/* ------------------------------------------------------------------ Briques d’exemple */
 
 const TAG = 'tag';
 const SEG = 't-all flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold';
@@ -531,15 +531,15 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
   }
 }
 
-/* ------------------------------------------------------------------ Sections d'une page */
+/* ------------------------------------------------------------------ Sections d’une page */
 
 type Section = DsPage['sections'][number];
 
 function SectionTitle({ children }: { children: ReactNode }) {
-  return <h3 className="mb-3 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] text-ink">{children}</h3>;
+  return <h2 className="mb-3 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] text-ink">{children}</h2>;
 }
 
-/** Texte d'une section : le Markdown du skill, avec ses exemples vivants à la place des repères. */
+/** Texte d’une section : le Markdown du skill, avec ses exemples vivants à la place des repères. */
 function Body({ body, lang, t }: { body: string; lang: Lang; t: UIStrings }) {
   const embeds: Record<string, ReactNode> = {};
   const text = body.replace(/^<!--\s*exemple:\s*([a-z-]+)\s*-->$/gm, (_, id: string) => {
@@ -627,6 +627,10 @@ export default function DesignSystem({ lang, t }: Props) {
   const previous = pages[index - 1];
   const next = pages[index + 1];
 
+  // Le focus suit la page affichée : à l’ouverture, puis à chaque changement de page
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [pageId]);
+
   const go = (id: string) => {
     setPageId(id);
     scroller.current?.scrollTo({ top: 0 });
@@ -694,7 +698,7 @@ export default function DesignSystem({ lang, t }: Props) {
               {groupTitle}
               {page.category ? ` · ${page.category}` : ''}
             </p>
-            <h2 className="mt-2 font-title text-[clamp(1.8rem,5vw,2.4rem)] font-normal leading-none tracking-[-0.01em] text-ink">{page.title}</h2>
+            <h1 ref={heading} tabIndex={-1} className="mt-2 font-title text-[clamp(1.8rem,5vw,2.4rem)] font-normal leading-none tracking-[-0.01em] text-ink outline-none">{page.title}</h1>
             {page.lead && (
               <div className="mt-4 text-muted [&>div]:text-[16px] [&>div]:font-light [&>div]:text-muted">
                 <Markdown text={page.lead} />

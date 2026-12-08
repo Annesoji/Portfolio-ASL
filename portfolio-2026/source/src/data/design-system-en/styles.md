@@ -1,4 +1,4 @@
-<!-- source-hash: dfcf94d28601 -->
+<!-- source-hash: 61af084d2979 -->
 # Styles
 
 Colour, typography, shapes, elevation, icons. The source of truth for values remains `src/index.css`:
@@ -36,7 +36,7 @@ Three tokens carry the retro direction:
 The dark theme uses the same tokens, with its own values in `src/index.css`.
 
 - Backgrounds are almost neutral greys, barely warm: never brown or burgundy over a large surface. Colour stays on the elements that carry a meaning (olive, burgundy, turquoise, orange, vermilion).
-- Text is an off-white with a hint of cream, not the palette's cream: on a dark background, overly coloured text reads less well and adds one more colour.
+- Text is an off-white with a hint of cream, not the palette’s cream: on a dark background, overly coloured text reads less well and adds one more colour.
 - Meaningful colours get lighter to keep their contrast; they keep the same meaning.
 
 ### Colours that carry meaning
@@ -64,7 +64,7 @@ The dark theme uses the same tokens, with its own values in `src/index.css`.
 - Use a token for every colour.
 - Stay neutral if no meaning matches. Figures stay neutral.
 
-### Don't
+### Don’t
 
 - Hard-code a colour, or use the `dark:` prefix.
 - Repurpose a colour because it “would look good”.
@@ -123,7 +123,7 @@ No blurred shadow: depth is a solid offset layer with its softened outline. `sha
 - Dose it: one double layer per screen (the home screen), a single layer elsewhere.
 - Set a tag or a menu apart with a flat fill and an outline, without a layer.
 
-### Don't
+### Don’t
 
 - Any blurred shadow.
 - A turquoise layer: that colour is reserved for the AI.

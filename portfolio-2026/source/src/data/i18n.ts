@@ -18,6 +18,13 @@ export interface UIStrings {
   toggleSidebar: string;
   newSession: string;
   model: string;
+  /** Accessibilité : onglets, annonce de fin de réponse, lien d’évitement, titre caché de la conversation */
+  openDocs: string;
+  answerReady: string;
+  skipToContent: string;
+  chatHeading: string;
+  /** Exemple de question raccourci, pour les petits écrans */
+  placeholderShort: string;
   models: Record<ModelId, { name: string; hint: string; desc: string }>;
   heroTitle: string;
   heroSubtitle: string;
@@ -45,7 +52,6 @@ export interface UIStrings {
     skills: string;
     education: string;
     languages: string;
-    interests: string;
   };
   emailSubject: string;
   skill: { badge: string; caption: string; copy: string; copied: string };
@@ -72,6 +78,11 @@ export const ui: Record<Lang, UIStrings> = {
     toggleSidebar: 'Afficher / masquer la barre latérale',
     newSession: 'Nouvelle conversation',
     model: 'Niveau de détail',
+    openDocs: 'Onglets ouverts',
+    answerReady: 'Réponse de l’assistant terminée.',
+    skipToContent: 'Aller au contenu',
+    chatHeading: 'Conversation avec l’assistant d’Anne-Sophie',
+    placeholderShort: 'Posez votre question…',
     models: {
       standard: { name: 'ASL Complet', hint: 'La réponse structurée', desc: 'Contexte, rôle, solution et résultats.' },
       express: { name: 'ASL Court', hint: 'L’essentiel', desc: 'Quelques points et les chiffres clés.' },
@@ -79,7 +90,7 @@ export const ui: Record<Lang, UIStrings> = {
     },
     heroTitle: 'Hello, moi c’est Anne-Sophie Leroy.',
     heroSubtitle:
-      'Product Designer depuis 5 ans, je rends simples des produits qui ne le sont pas, et je fais de l’IA une alliée du design. Mon assistant connaît mon parcours : posez-lui vos questions.',
+      'Product Designer depuis 4 ans, je rends simples des produits qui ne le sont pas, et je fais de l’IA une alliée du design. Mon assistant connaît mon parcours : posez-lui vos questions.',
     suggestions: [
       { title: 'Profil et valeur ajoutée', intentId: 'profile' },
       { title: 'Un Design System lisible par l’IA', intentId: 'portfoliods' },
@@ -120,7 +131,6 @@ export const ui: Record<Lang, UIStrings> = {
       skills: 'Compétences et outils',
       education: 'Formations et certifications',
       languages: 'Langues',
-      interests: 'Engagements et intérêts',
     },
     emailSubject: 'Opportunité Product Designer',
     skill: {
@@ -150,6 +160,11 @@ export const ui: Record<Lang, UIStrings> = {
     toggleSidebar: 'Show / hide sidebar',
     newSession: 'New conversation',
     model: 'Level of detail',
+    openDocs: 'Open tabs',
+    answerReady: 'The assistant’s answer is complete.',
+    skipToContent: 'Skip to content',
+    chatHeading: 'Conversation with Anne-Sophie’s assistant',
+    placeholderShort: 'Ask your question…',
     models: {
       standard: { name: 'ASL Full', hint: 'The structured answer', desc: 'Context, role, solution and results.' },
       express: { name: 'ASL Short', hint: 'The essentials', desc: 'A few points and the key figures.' },
@@ -157,7 +172,7 @@ export const ui: Record<Lang, UIStrings> = {
     },
     heroTitle: 'Hello, I’m Anne-Sophie Leroy.',
     heroSubtitle:
-      'A Product Designer for 5 years, I make complex products simple, and I make AI an ally of design. My assistant knows my background: ask away.',
+      'A Product Designer for 4 years, I make complex products simple, and I make AI an ally of design. My assistant knows my background: ask away.',
     suggestions: [
       { title: 'Profile and added value', intentId: 'profile' },
       { title: 'An AI-readable Design System', intentId: 'portfoliods' },
@@ -198,7 +213,6 @@ export const ui: Record<Lang, UIStrings> = {
       skills: 'Skills and tools',
       education: 'Education and certifications',
       languages: 'Languages',
-      interests: 'Commitments and interests',
     },
     emailSubject: 'Product Designer opportunity',
     skill: {

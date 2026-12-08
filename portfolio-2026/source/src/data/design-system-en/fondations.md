@@ -1,8 +1,8 @@
-<!-- source-hash: dcb16b39a907 -->
+<!-- source-hash: 9b3fc7ce8f38 -->
 # Foundations
 
 What applies to every screen, whatever the component: accessibility, layout, content.
-This file is also the source of the portfolio's “Design System” page: what you read here is what is displayed there.
+This file is also the source of the portfolio’s “Design System” page: what you read here is what is displayed there.
 
 ## Accessibility
 
@@ -11,16 +11,23 @@ Everything must be readable, reachable by keyboard and announced, in both themes
 ### Rules
 
 - Every clickable element is a `<button>` or an `<a>`, never a `<div>`.
-- Keyboard focus stays visible: it is handled globally, do not remove it.
+- Keyboard focus stays visible: it is handled globally, do not remove it. An invisible input (before/after slider) shows its focus on the handle; the prompt field, on the whole pill.
 - A state (selected, open) is also announced: `aria-pressed`, `aria-expanded`, `aria-current`.
 - A button that contains only an icon carries an `aria-label`. A decorative icon carries `aria-hidden`.
-- Animations stop when the person has asked for reduced motion.
+- Animations stop when the person has asked for reduced motion: the answer then appears at once, and scrolling is immediate (`scrollBehavior()`).
 - A link that opens a new tab shows it with a small vermilion arrow after its text, and announces it to screen readers (`NewTabHint`).
 - An area that scrolls horizontally can be reached with the keyboard and says so: `tabIndex`, `role="region"` and an `aria-label`.
+- A skip link, “Skip to content”, is the first keyboard stop.
+- What is hidden leaves the keyboard path and screen readers (`inert`): collapsed sidebar or closed drawer. An open drawer or window makes the rest of the page inert, closes with Escape and gives focus back to the button that opened it.
+- When the view changes (CV, Design System, next page), focus moves to its heading.
+- Each view has a single `h1`, and heading levels follow each other without skipping.
+- What arrives without the person acting is announced in a `role="status"` area (end of an answer, the assistant thinking). Text written word by word is not read word by word.
+- An English word in the French interface (“Hello”, “Light”, “Dark”) carries `lang="en"`.
+- A choice menu is a button that opens a list of buttons (`aria-expanded`, `aria-pressed`), navigable with the arrow keys. An input suggestion follows the `combobox` pattern.
 
 ### Verified contrasts
 
-Every text and background pair used in the components, grouped by use, with its ratios calculated by `npm run check:a11y` from the values in `src/index.css`. Each header gives the group's WCAG AA threshold: 4.5 for text, 3 for an icon, none for a decorative element. A semi-transparent background is measured on the page background; the script also checks its threshold on a card, and in the sidebar when it is used there.
+Every text and background pair used in the components, grouped by use, with its ratios calculated by `npm run check:a11y` from the values in `src/index.css`. Each header gives the group’s WCAG AA threshold: 4.5 for text, 3 for an icon, none for a decorative element. A semi-transparent background is measured on the page background; the script also checks its threshold on a card, and in the sidebar when it is used there.
 
 | Body text · threshold 4.5 | Light | Dark |
 |---|---|---|

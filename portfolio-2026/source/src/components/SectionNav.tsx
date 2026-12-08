@@ -1,3 +1,5 @@
+import { scrollBehavior } from '../lib/a11y';
+
 export interface SectionLink {
   /** id de l'élément cible dans la page */
   id: string;
@@ -9,7 +11,7 @@ export interface SectionLink {
  * et fait défiler jusqu'à la section choisie.
  */
 export default function SectionNav({ links, label }: { links: SectionLink[]; label: string }) {
-  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   return (
     <nav aria-label={label} className="sticky top-0 z-10 -mx-1 mb-5 bg-bg pb-0.5 pt-1.5">
       {/* La marge du bas place la barre de défilement sous le socle des puces (4,5 px), sans les toucher ;

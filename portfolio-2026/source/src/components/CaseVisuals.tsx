@@ -6,7 +6,7 @@ import type { Lang, Localized } from '../types';
 import NewTabHint from './NewTabHint';
 
 /**
- * Blocs visuels insérés dans l'étude de cas « équipe UX augmentée » (lignes `[[nom]]` du texte).
+ * Blocs visuels insérés dans l’étude de cas « équipe UX augmentée » (lignes `[[nom]]` du texte).
  * Ils remplacent des paragraphes : chiffres, principes, rôles, relais, résultat du test du skill.
  */
 
@@ -16,12 +16,12 @@ const FIGURES: Localized<{ value: string; label: string }[]> = {
   fr: [
     { value: '+5 / 17', label: 'modules optimisés par l’IA' },
     { value: '~1 500', label: 'utilisateurs concernés' },
-    { value: '1 an', label: 'de delivery en banque régulée' },
+    { value: '2 ans', label: 'de delivery en banque régulée' },
   ],
   en: [
     { value: '+5 / 17', label: 'modules optimised with AI' },
     { value: '~1,500', label: 'users reached' },
-    { value: '1 year', label: 'of delivery in regulated banking' },
+    { value: '2 years', label: 'of delivery in regulated banking' },
   ],
 };
 
@@ -185,7 +185,7 @@ export function RelaySteps({ lang }: { lang: Lang }) {
 
 const TEST: Localized<{ caption: string; criterion: string; without: string; withSkill: string; yes: string; no: string; rows: [string, boolean, boolean][]; note: string }> = {
   fr: {
-    caption: 'Même demande, sur un projet vide : une page complète de portfolio conversationnel',
+    caption: 'Même demande, sur un projet vide\u00a0: une page complète de portfolio conversationnel',
     criterion: 'Critère',
     without: 'Sans le skill',
     withSkill: 'Avec le skill',
@@ -200,7 +200,7 @@ const TEST: Localized<{ caption: string; criterion: string; without: string; wit
       ['Menu mobile en tiroir partiel', true, true],
       ['Aucune couleur en dur, aucune ombre non prévue', true, true],
     ],
-    note: 'Un essai par version. Sur le projet complet, le skill ne change rien : l’agent déduit les règles du code existant. Il sert donc là où le code ne montre pas encore l’exemple.',
+    note: 'Un essai par version. Sur le projet complet, le skill ne change rien\u00a0: l’agent déduit les règles du code existant. Il sert donc là où le code ne montre pas encore l’exemple.',
   },
   en: {
     caption: 'Same request, on an empty project: a full conversational portfolio page',
@@ -275,8 +275,8 @@ const LESSONS: Localized<{ seen: string; fixed: string; items: { seen: string; f
     seen: 'Ce qu’elle a vu',
     fixed: 'La règle corrigée',
     items: [
-      { seen: 'Des chiffres clés qui se chevauchent et un trait qui ne sépare rien.', fixed: 'Des consignes de mise en page : une grille, un trait seulement entre deux contenus.' },
-      { seen: 'Deux boutons de même poids côte à côte, la couleur d’action au mauvais endroit.', fixed: 'Une hiérarchie des actions : un bouton plein vert, l’autre en contour.' },
+      { seen: 'Des chiffres clés qui se chevauchent et un trait qui ne sépare rien.', fixed: 'Des consignes de mise en page\u00a0: une grille, un trait seulement entre deux contenus.' },
+      { seen: 'Deux boutons de même poids côte à côte, la couleur d’action au mauvais endroit.', fixed: 'Une hiérarchie des actions\u00a0: un bouton plein vert, l’autre en contour.' },
       { seen: 'Un menu sans bouton pour le replier, la langue écrite en toutes lettres.', fixed: 'L’anatomie complète du menu et les deux versions du sélecteur.' },
     ],
   },
@@ -319,17 +319,17 @@ export function SkillLessons({ lang }: { lang: Lang }) {
 const grdfImage = (file: string) => `${import.meta.env.BASE_URL}grdf/${file}.jpg`;
 
 const COMPARE: Localized<{ before: string; after: string; slider: string; caption: string }> = {
-  fr: { before: 'Avant', after: 'Après', slider: 'Déplacer la séparation entre avant et après', caption: 'La page d’accueil sur ordinateur : Act4Gaz, puis justdecarb.grdf.fr. Faites glisser la séparation.' },
+  fr: { before: 'Avant', after: 'Après', slider: 'Déplacer la séparation entre avant et après', caption: 'La page d’accueil sur ordinateur\u00a0: Act4Gaz, puis justdecarb.grdf.fr. Faites glisser la séparation.' },
   en: { before: 'Before', after: 'After', slider: 'Move the divider between before and after', caption: 'The home page on desktop: Act4Gaz, then justdecarb.grdf.fr. Drag the divider.' },
 };
 
-/** Comparaison interactive : une séparation que l'on fait glisser entre l'ancien écran et le nouveau. */
+/** Comparaison interactive : une séparation que l’on fait glisser entre l’ancien écran et le nouveau. */
 export function GrdfCompare({ lang }: { lang: Lang }) {
   const t = COMPARE[lang];
   const [pos, setPos] = useState(50);
   return (
     <figure className="my-4">
-      <div className="relative aspect-[16/10] select-none overflow-hidden rounded-2xl border border-line bg-elevated">
+      <div className="compare relative aspect-[16/10] select-none overflow-hidden rounded-2xl border border-line bg-elevated">
         <img src={grdfImage('apres-accueil')} alt={t.after} className="absolute inset-0 h-full w-full object-cover object-top" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           <img src={grdfImage('avant-accueil')} alt={t.before} className="absolute inset-0 h-full w-full object-cover object-top" />
@@ -337,7 +337,7 @@ export function GrdfCompare({ lang }: { lang: Lang }) {
         <span className="tag absolute left-3 top-3 bg-ink text-bg">{t.before}</span>
         <span className="tag absolute right-3 top-3 bg-ink text-bg">{t.after}</span>
         <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-ink" style={{ left: `${pos}%` }}>
-          <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-bg">
+          <span className="compare-handle absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-bg">
             <ChevronsLeftRight size={16} aria-hidden />
           </span>
         </div>
@@ -348,6 +348,7 @@ export function GrdfCompare({ lang }: { lang: Lang }) {
           value={pos}
           onChange={(e) => setPos(Number(e.target.value))}
           aria-label={t.slider}
+          aria-valuetext={`${pos} %`}
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
       </div>
@@ -359,12 +360,12 @@ export function GrdfCompare({ lang }: { lang: Lang }) {
 type GrdfSet = 'persona' | 'map' | 'moodboard' | 'screens';
 
 const GRDF_SHOTS: Record<GrdfSet, { file: string; caption: Localized }[]> = {
-  persona: [{ file: 'persona', caption: { fr: 'Le persona : Julien, ses besoins, ce qu’il aime, ses frustrations', en: 'The persona: Julien, his needs, likes and frustrations' } }],
-  map: [{ file: 'parcours', caption: { fr: 'Carte d’expérience sur l’ancienne plateforme : actions, réflexions, émotions', en: 'Experience map on the old platform: actions, thoughts, emotions' } }],
+  persona: [{ file: 'persona', caption: { fr: 'Le persona\u00a0: Julien, ses besoins, ce qu’il aime, ses frustrations', en: 'The persona: Julien, his needs, likes and frustrations' } }],
+  map: [{ file: 'parcours', caption: { fr: 'Carte d’expérience sur l’ancienne plateforme\u00a0: actions, réflexions, émotions', en: 'Experience map on the old platform: actions, thoughts, emotions' } }],
   moodboard: [{ file: 'moodboard', caption: { fr: 'Moodboard de la nouvelle identité', en: 'Moodboard for the new identity' } }],
   screens: [
-    { file: 'apres-accueil', caption: { fr: 'La une : un contenu à la fois, puis les chiffres clés', en: 'Front page: one piece of content at a time, then the key figures' } },
-    { file: 'apres-contenus', caption: { fr: 'Les contenus : une thématique, puis un filtre par format', en: 'Content: a topic, then a filter by format' } },
+    { file: 'apres-accueil', caption: { fr: 'La une\u00a0: un contenu à la fois, puis les chiffres clés', en: 'Front page: one piece of content at a time, then the key figures' } },
+    { file: 'apres-contenus', caption: { fr: 'Les contenus\u00a0: une thématique, puis un filtre par format', en: 'Content: a topic, then a filter by format' } },
   ],
 };
 
@@ -372,13 +373,13 @@ export function GrdfGallery({ lang, set }: { lang: Lang; set: GrdfSet }) {
   const shots = GRDF_SHOTS[set];
   const single = shots.length === 1;
   return (
-    // Le persona est une image en hauteur : on la limite en largeur pour qu'elle tienne à l'écran sans défiler
+    // Le persona est une image en hauteur : on la limite en largeur pour qu’elle tienne à l’écran sans défiler
     <ul className={`my-4 grid grid-cols-1 gap-3 ${single ? '' : 'sm:grid-cols-2'} ${set === 'persona' ? 'max-w-[420px]' : ''}`}>
       {shots.map((shot) => (
         <li key={shot.file} className="flex">
           {/* La carte prend toute la hauteur de sa ligne : les légendes ont ainsi la même hauteur, celle de la plus longue */}
           <a href={grdfImage(shot.file)} target="_blank" rel="noopener noreferrer" className="t-all flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
-            {/* Une image seule s'affiche en entier ; une paire est recadrée à la même hauteur */}
+            {/* Une image seule s’affiche en entier ; une paire est recadrée à la même hauteur */}
             <img src={grdfImage(shot.file)} alt={shot.caption[lang]} loading="lazy" className={single ? 'block h-auto w-full' : 'block aspect-[16/10] w-full object-cover object-top'} />
             <span className="block flex-1 border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{shot.caption[lang]}</span>
             <NewTabHint />
@@ -398,11 +399,11 @@ interface PhoneProto {
   frameTitle: string;
   /** Écran plus haut que large : true pour un prototype au format téléphone récent */
   tall?: boolean;
-  /** Liens sous le texte : le premier est l'action principale */
+  /** Liens sous le texte : le premier est l’action principale */
   links: { label: string; href: string }[];
 }
 
-/** Un prototype Figma mobile intégré à la fin d'une étude de cas : il charge pendant la lecture. */
+/** Un prototype Figma mobile intégré à la fin d’une étude de cas : il charge pendant la lecture. */
 function PhonePrototype({ id, eyebrow, title, text, embed, frameTitle, links, tall }: PhoneProto) {
   return (
     <section id={id} className="mt-6 scroll-mt-16 rounded-3xl border border-line bg-elevated p-5">
@@ -423,7 +424,7 @@ function PhonePrototype({ id, eyebrow, title, text, embed, frameTitle, links, ta
         {/* ds-ignore: le prototype est toujours clair, son support reste blanc dans les deux thèmes */}
         <div className={`relative mx-auto w-[300px] max-w-full overflow-hidden rounded-xl border border-rule bg-white ${tall ? 'aspect-[375/812]' : 'aspect-[375/700]'}`}>
           {/* Le cadre Figma dépasse en haut et en bas : ses flèches de navigation sortent du champ et ne recouvrent plus le menu du prototype */}
-          <iframe src={embed} title={frameTitle} loading="eager" allowFullScreen className="absolute inset-x-0 -top-10 block h-[calc(100%+5rem)] w-full border-0" />
+          <iframe src={embed} title={frameTitle} loading="lazy" allowFullScreen className="absolute inset-x-0 -top-10 block h-[calc(100%+5rem)] w-full border-0" />
         </div>
       </div>
     </section>
@@ -453,7 +454,7 @@ export function GrdfPrototype({ id, lang }: { id: string; lang: Lang }) {
 type VitalizeShotId = 'persona' | 'map' | 'brand' | 'shop';
 const VITALIZE_FILES: Record<VitalizeShotId, string> = { persona: 'persona', map: 'parcours', brand: 'charte', shop: 'vitrine' };
 
-/** Une planche du projet : elle s'ouvre en grand dans un nouvel onglet. */
+/** Une planche du projet : elle s’ouvre en grand dans un nouvel onglet. */
 export function VitalizeShot({ lang, shot }: { lang: Lang; shot: VitalizeShotId }) {
   const caption = vitalizeStrings[lang][shot];
   const src = `${import.meta.env.BASE_URL}vitalize/${VITALIZE_FILES[shot]}.jpg`;
@@ -522,7 +523,7 @@ const rebrandImage = (file: string) => `${import.meta.env.BASE_URL}rebrand/${fil
 const REBRAND: Localized<{ logo: string; hero: string; desktop: string; mobile: string; scroll: string }> = {
   fr: {
     logo: 'Le nouveau logo',
-    hero: 'Haut de la page d’accueil : le montage photo',
+    hero: 'Haut de la page d’accueil\u00a0: le montage photo',
     desktop: 'La page d’accueil sur ordinateur',
     mobile: 'Sur mobile',
     scroll: 'Maquette à faire défiler',
@@ -546,7 +547,7 @@ export function RebrandShot({ lang, shot }: { lang: Lang; shot: 'logo' | 'hero' 
   );
 }
 
-/** Une maquette très haute, dans un cadre à hauteur fixe que l'on fait défiler comme une vraie page. */
+/** Une maquette très haute, dans un cadre à hauteur fixe que l’on fait défiler comme une vraie page. */
 function ScrollFrame({ file, caption, label, phone, src }: { file: string; caption: string; label: string; phone?: boolean; src?: string }) {
   return (
     <figure className={phone ? 'mx-auto w-[230px] max-w-full' : 'min-w-0'}>
@@ -579,7 +580,7 @@ const bloomImage = (file: string) => `${import.meta.env.BASE_URL}bloombar/${file
 
 const BLOOM: Localized<{ hero: string; box: string; wireframe: string; page: string; scroll: string }> = {
   fr: {
-    hero: 'Le haut de la page d’accueil : les fleurs en relief',
+    hero: 'Le haut de la page d’accueil\u00a0: les fleurs en relief',
     box: 'Le packaging et le coffret à composer',
     wireframe: 'Le wireframe de départ',
     page: 'La même page, avec la direction artistique',

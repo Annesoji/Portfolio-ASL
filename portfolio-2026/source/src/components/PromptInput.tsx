@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUp, Slash, Square } from 'lucide-react';
 import type { UIStrings } from '../data/i18n';
+import { useMedia } from '../lib/a11y';
 
 interface Props {
   t: UIStrings;
@@ -15,6 +16,8 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
   const [menuIdx, setMenuIdx] = useState(0);
   const [menuDismissed, setMenuDismissed] = useState(false);
   const ref = useRef<HTMLTextAreaElement>(null);
+  // Sur petit écran, un exemple court : une question coupée en plein milieu n'aide personne
+  const narrow = useMedia('(max-width: 639px)');
 
   // Placeholder dynamique
   useEffect(() => {
@@ -81,24 +84,29 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
       <div className="relative">
         {menuOpen && (
           <ul
+            id="slash-menu"
             role="listbox"
             aria-label={t.commands}
             className="rise absolute bottom-full left-0 z-10 mb-2 w-full max-w-sm overflow-hidden rounded-3xl border border-rule bg-elevated p-1.5"
           >
             {commands.map((c, i) => (
-              <li key={c.cmd} role="option" aria-selected={i === menuIdx}>
-                <button
-                  onMouseEnter={() => setMenuIdx(i)}
-                  onClick={() => submit(c.cmd)}
-                  className={`t-all flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-sm ${
-                    i === menuIdx ? 'bg-surface-2' : ''
-                  }`}
-                >
+              // Les options se choisissent au clavier depuis la zone de saisie (flèches, Entrée), ou au clic
+              <li
+                key={c.cmd}
+                id={`slash-${i}`}
+                role="option"
+                aria-selected={i === menuIdx}
+                onMouseEnter={() => setMenuIdx(i)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => submit(c.cmd)}
+                className={`t-all flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-left text-sm ${
+                  i === menuIdx ? 'bg-surface-2' : ''
+                }`}
+              >
                   <code className="rounded-md bg-accent-tint px-1.5 py-0.5 font-mono text-xs font-semibold text-accent-text">
                     {c.cmd}
                   </code>
                   <span className="text-muted">{c.desc}</span>
-                </button>
               </li>
             ))}
           </ul>
@@ -123,8 +131,13 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
               setMenuDismissed(false);
             }}
             onKeyDown={onKeyDown}
-            placeholder={t.placeholders[placeholderIdx % t.placeholders.length]}
+            placeholder={narrow ? t.placeholderShort : t.placeholders[placeholderIdx % t.placeholders.length]}
             aria-label={t.placeholders[0]}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? 'slash-menu' : undefined}
+            aria-activedescendant={menuOpen ? `slash-${menuIdx}` : undefined}
             className="max-h-[200px] min-h-[40px] flex-1 resize-none bg-transparent py-2 text-[15px] leading-relaxed text-ink outline-none placeholder:font-light placeholder:text-muted"
           />
           {isStreaming ? (

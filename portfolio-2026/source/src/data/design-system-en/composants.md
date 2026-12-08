@@ -1,7 +1,7 @@
-<!-- source-hash: fc9c01906fd5 -->
+<!-- source-hash: 58d796a8ad86 -->
 # Components
 
-All the portfolio's components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don't. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
+All the portfolio’s components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don’t. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
 
 Ready-to-use classes, defined in `src/index.css`:
 
@@ -50,9 +50,9 @@ All buttons are pills. The label is in sentence case, 13.5 px, semibold: it is i
 
 <!-- exemple: buttons-wide -->
 
-In a narrow column, the button takes the full width: label on the left, icon in an `icon-chip` badge on the right. The badge inverts the button's colours.
+In a narrow column, the button takes the full width: label on the left, icon in an `icon-chip` badge on the right. The badge inverts the button’s colours.
 
-Two outlined buttons are the same component, even when their badge is a different colour: “New conversation” (olive badge) and “View the CV” (burgundy badge) both start from `btn-secondary`. Only the badge colour and the base colour change: the base always takes the badge colour (olive by default, `btn-socle-accent` for a burgundy badge). Never rewrite a button's classes by hand: it would lose the shared states, starting with hover.
+Two outlined buttons are the same component, even when their badge is a different colour: “New conversation” (olive badge) and “View the CV” (burgundy badge) both start from `btn-secondary`. Only the badge colour and the base colour change: the base always takes the badge colour (olive by default, `btn-socle-accent` for a burgundy badge). Never rewrite a button’s classes by hand: it would lose the shared states, starting with hover.
 
 ```tsx
 <button className="btn-primary w-full !justify-between !py-2 !pl-4 !pr-2">
@@ -75,7 +75,7 @@ Two outlined buttons are the same component, even when their badge is a differen
 
 - One solid and one outlined when two buttons follow each other.
 
-#### Don't
+#### Don’t
 
 - Two neighbouring solid buttons.
 - A solid burgundy button with text.
@@ -136,7 +136,7 @@ The selected option is solid, in dark neutral (`bg-ink text-bg`): it is not an a
 </div>
 ```
 
-#### Don't
+#### Don’t
 
 - More than three options: use a menu.
 
@@ -164,7 +164,7 @@ A small pill that starts something: a follow-up question.
 2. Label in sentence case
 3. Small arrow on the right
 
-#### Don't
+#### Don’t
 
 - A coloured background at rest: it is not a main action.
 - A colour inversion on hover: like an outlined button, a chip gets a neutral veil (`hover:bg-surface-2`).
@@ -202,7 +202,7 @@ In an answer, an impact figure is written `==chiffre==` and becomes a pale olive
 2. Optional icon (12 px), before the text
 3. Text in sentence case, in the same hue
 
-#### Don't
+#### Don’t
 
 - A tag in capitals: it would read as a button.
 - A solid olive tag.
@@ -294,7 +294,7 @@ For principles or steps that follow one another: number badge on the left, semib
 
 A title and a sentence on the left, a single `btn-primary` on the right; on mobile the button moves below.
 
-#### Don't
+#### Don’t
 
 - A coloured card, or a blurred shadow.
 - A double layer anywhere other than the home screen.
@@ -329,7 +329,7 @@ The button that collapses or opens the menu is part of the component: a navigati
 2. Identity: avatar, name, job title
 3. “New conversation” button, neutral
 4. Two collapsible folders, “Work projects” then “Personal projects”. Each has a title (folder icon, name, number of projects, chevron on the right) and its projects, numbered in their order of presentation, with their year and context. Only one folder is open at a time: work projects by default; the folder of the displayed project opens by itself, and can still be collapsed by hand
-5. Shortcuts: on one line, booking a call as `btn-primary` and email as a contact icon button; below, the CV as `btn-secondary`. Booking opens the Cal.com calendar over the portfolio (`src/lib/booking.ts`), in the theme's colours; its script only loads on the first click.
+5. Shortcuts: on one line, booking a call as `btn-primary` and email as a contact icon button; below, the CV as `btn-secondary`. Booking opens the Cal.com calendar over the portfolio (`src/lib/booking.ts`), in the theme’s colours; its script only loads on the first click. On mobile, where the sidebar is collapsed, booking stays visible as a round floating button (`btn-primary fab-booking`), bottom right, above the prompt field.
 6. Settings: two segmented controls side by side, language (FR / EN, without icon) and theme (Light / Dark, with icon). Always both.
 
 #### Behaviour
@@ -341,7 +341,7 @@ The button that collapses or opens the menu is part of the component: a navigati
 
 - The collapse button carries an `aria-label` that says what it does (open or collapse the menu).
 
-#### Don't
+#### Don’t
 
 - A full-screen menu: it makes you lose context. Seeing a piece of the page is a reminder that you have not changed screen.
 
@@ -396,11 +396,11 @@ A document to read (the CV, the Design System) opens as a page next to the conve
 - Clicking the conversation tab returns to it without closing the document; the cross closes it and returns to the conversation.
 - While a document is displayed, the prompt input is hidden.
 
-#### Don't
+#### Don’t
 
 - Opening a document in a window on top of the page: the portfolio has no dialog.
 - Putting the prototype in a tab: designed for 1280 px wide, it opens full screen.
-- A window to write an email: the contact button opens the person's mail app directly (`mailto:`).
+- A window to write an email: the contact button opens the person’s mail app directly (`mailto:`).
 
 #### Accessibility
 
@@ -426,7 +426,7 @@ The entry point of the conversation: a pill-shaped bar resting on an olive base.
 #### States
 
 - Empty: sending is disabled.
-- Focus: the container's outline strengthens (`focus-within:border-rule`).
+- Focus: the container’s outline strengthens (`focus-within:border-rule`).
 - During an answer: Send becomes Stop.
 
 ## Data
@@ -452,7 +452,7 @@ One tile per figure: the figure in large, what it measures below.
 
 - Leave the figure neutral (`text-ink`): its size is enough.
 
-#### Don't
+#### Don’t
 
 - Colouring a figure.
 - Two figures on the same line without a grid.
@@ -476,7 +476,7 @@ Two versions of the same screen, stacked, with a divider you drag to move from o
 
 - Compare two screens that show the same thing: the same page, before and after.
 
-#### Don't
+#### Don’t
 
 - Colouring the handle: it moves, it triggers nothing.
 - Comparing two unrelated screens: the divider would no longer make sense.
@@ -497,7 +497,7 @@ A full-page mockup is too tall to be shown in one block. It is displayed in a fi
 3. A caption under the frame
 4. For a mobile screen: a narrow, phone-sized frame next to the desktop frame
 
-#### Don't
+#### Don’t
 
 - Shrinking the mockup to make it fit: it would become unreadable.
 - A frame without a caption: nothing would indicate that it scrolls.
@@ -508,7 +508,7 @@ A full-page mockup is too tall to be shown in one block. It is displayed in a fi
 
 ### Problem and answer
 
-A design decision in a case study: the audience's need, the answer given, and the screens that prove it. The reader reads the reason before seeing the screen.
+A design decision in a case study: the audience’s need, the answer given, and the screens that prove it. The reader reads the reason before seeing the screen.
 
 #### Anatomy
 
@@ -522,7 +522,7 @@ A design decision in a case study: the audience's need, the answer given, and th
 - One decision per card, with a section title above that names it.
 - Say in the answer what has not been designed, rather than letting people look for it.
 
-#### Don't
+#### Don’t
 
 - More than three screens: they become unreadable.
 - A screen without a caption, or an answer that no screen shows.

@@ -1,7 +1,7 @@
-<!-- source-hash: 0cd0938af9e1 -->
+<!-- source-hash: a86011d19235 -->
 ---
 name: asl-design-system
-description: Design System of Anne-Sophie Leroy's portfolio — colours through tokens, neutral and solid surfaces, reserved shadow, colour meanings, component structure (buttons, tags, cards, menus), action hierarchy, layout and typography without all caps. Use it whenever you create or modify a component, a screen, a style, a colour or a button in this project, even if the request does not mention a “design system” (for example “add a card”, “make this block more visible”, “create a banner”).
+description: Design System of Anne-Sophie Leroy’s portfolio — colours through tokens, neutral and solid surfaces, reserved shadow, colour meanings, component structure (buttons, tags, cards, menus), action hierarchy, layout and typography without all caps. Use it whenever you create or modify a component, a screen, a style, a colour or a button in this project, even if the request does not mention a “design system” (for example “add a card”, “make this block more visible”, “create a banner”).
 ---
 
 # ASL portfolio Design System
@@ -20,7 +20,7 @@ The system is organised in three files, from the most general to the most specif
 | Choose a colour, a text size, a radius, an icon | `references/styles.md`. The source of truth for values remains `src/index.css`. |
 | Compose a screen, write a label, check accessibility | `references/fondations.md` |
 
-These three files are also the source of the portfolio's “Design System” page: a rule changed here changes the page.
+These three files are also the source of the portfolio’s “Design System” page: a rule changed here changes the page.
 
 ## The four non-negotiable rules
 
@@ -32,7 +32,7 @@ Every colour goes through a token (`bg-accent`, `text-ink`, `border-line`, `var(
 
 Why: tokens change value with the theme. A hard-coded colour stays fixed, so the screen breaks in dark mode, and it leaves the palette without anyone noticing.
 
-Consequence: do not use Tailwind's `dark:` prefix. The theme is carried by `data-theme` on `<html>`; with tokens, both themes work without writing anything more.
+Consequence: do not use Tailwind’s `dark:` prefix. The theme is carried by `data-theme` on `<html>`; with tokens, both themes work without writing anything more.
 
 - Yes: `className="bg-accent text-accent-fg"`
 - No: `className="bg-[#640017] text-white"`
@@ -85,7 +85,7 @@ Build the compliant version that reaches the same goal, then say clearly what yo
 
 ## When a decision is missing
 
-You never decide on Anne-Sophie's behalf. If a value, a name or a rule does not exist in the system, ask before writing it.
+You never decide on Anne-Sophie’s behalf. If a value, a name or a rule does not exist in the system, ask before writing it.
 
 This covers:
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useUILang } from '../lib/a11y';
 
 /**
  * Cadre d'un tableau. Quand le tableau est plus large que l'écran, il défile :
@@ -28,7 +29,7 @@ export default function TableScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const en = document.documentElement.lang === 'en';
+  const en = useUILang() === 'en';
   const label = en ? 'Table, scrolls sideways' : 'Tableau, défile horizontalement';
 
   return (

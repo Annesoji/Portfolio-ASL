@@ -1,6 +1,6 @@
 import type { Localized } from '../types';
 
-/** Qui agit à cette étape : l'IA, l'analyste, le système — ou personne dans l'outil (échanges hors outil). */
+/** Qui agit à cette étape : l’IA, l’analyste, le système — ou personne dans l’outil (échanges hors outil). */
 export type Actor = 'ai' | 'human' | 'system' | 'offline';
 
 export interface FlowNode {
@@ -9,10 +9,10 @@ export interface FlowNode {
 }
 
 export interface FlowStage {
-  /** Numéro affiché dans la pastille (absent pour l'entrée et la sortie) */
+  /** Numéro affiché dans la pastille (absent pour l’entrée et la sortie) */
   step?: number;
   title: Localized;
-  /** Les actions sont des alternatives (« ou ») plutôt qu'une séquence */
+  /** Les actions sont des alternatives (« ou ») plutôt qu’une séquence */
   alternatives?: boolean;
   /** Mention de répétition, ex. « pour chaque covenant » */
   repeat?: Localized;
@@ -83,7 +83,7 @@ export const journeys: Record<JourneyId, Journey> = {
         title: { fr: 'Réception', en: 'Intake' },
         alternatives: true,
         nodes: [
-          { actor: 'system', label: { fr: 'Email reçu dans la file « Submissions »', en: 'Email received in the “Submissions” queue' } },
+          { actor: 'system', label: { fr: 'Email reçu dans la file «\u00a0Submissions\u00a0»', en: 'Email received in the “Submissions” queue' } },
           { actor: 'human', label: { fr: 'Dépôt manuel d’un document', en: 'Manual document upload' } },
         ],
       },
@@ -91,7 +91,7 @@ export const journeys: Record<JourneyId, Journey> = {
         step: 1,
         title: { fr: 'Analyse des documents', en: 'Documents analysis' },
         nodes: [
-          { actor: 'ai', label: { fr: 'Lit les pièces : emprunteur, facility, date de signature', en: 'Reads the files: borrower, facility, signature date' } },
+          { actor: 'ai', label: { fr: 'Lit les pièces\u00a0: emprunteur, facility, date de signature', en: 'Reads the files: borrower, facility, signature date' } },
         ],
       },
       {
@@ -156,11 +156,11 @@ export const flowStrings: Localized<{
     friction: 'Point de friction',
     open: 'Tester le prototype',
     ctaTitle: 'Essayez le parcours vous-même',
-    ctaText: 'Le prototype s’ouvre ici, sans quitter le portfolio. Il est entièrement navigable : ouvrez une soumission, acceptez un contrat, validez un covenant.',
+    ctaText: 'Le prototype s’ouvre ici, sans quitter le portfolio. Il est entièrement navigable\u00a0: ouvrez une soumission, acceptez un contrat, validez un covenant.',
     viewerTitle: 'Suivi des clauses de crédit — prototype navigable',
     viewerNote: 'Données fictives · marque et couleurs anonymisées',
     restart: 'Recommencer',
-    desktopHint: 'Prototype conçu pour un écran d’ordinateur : il est réduit pour tenir dans cette fenêtre.',
+    desktopHint: 'Prototype conçu pour un écran d’ordinateur\u00a0: il est réduit pour tenir dans cette fenêtre.',
   },
   en: {
     eyebrow: 'User journey · before / after',
@@ -184,14 +184,14 @@ export const flowStrings: Localized<{
   },
 };
 
-/** Données d'un schéma de flow affiché par le composant FlowBoard. */
+/** Données d’un schéma de flow affiché par le composant FlowBoard. */
 export interface FlowBoardData {
   eyebrow: Localized;
   title: Localized;
-  /** Un ou deux parcours ; `muted` marque l'ancien parcours (pastilles sombres) */
+  /** Un ou deux parcours ; `muted` marque l’ancien parcours (pastilles sombres) */
   journeys: (Journey & { id: string; muted?: boolean })[];
   defaultView?: string;
-  /** Libellés d'acteurs propres à ce schéma (sinon ceux par défaut) */
+  /** Libellés d’acteurs propres à ce schéma (sinon ceux par défaut) */
   actors?: Localized<Partial<Record<Actor, string>>>;
 }
 

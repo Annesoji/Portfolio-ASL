@@ -1,8 +1,8 @@
 import type { FlowBoardData } from './covenantFlow';
 
 /**
- * Flow design « de la recherche au réel » : à chaque étape l'IA produit, le designer décide.
- * Repris du retour d'expérience rédigé par Anne-Sophie sur le design augmenté par l'IA.
+ * Flow design « de la recherche au réel » : à chaque étape l’IA produit, le designer décide.
+ * Repris du retour d’expérience rédigé par Anne-Sophie sur le design augmenté par l’IA.
  */
 export const uxBoard: FlowBoardData = {
   eyebrow: { fr: 'Flow design · de la recherche au réel', en: 'Design flow · from research to reality' },

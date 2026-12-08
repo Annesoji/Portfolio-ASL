@@ -1,7 +1,7 @@
 import type { Localized } from '../types';
 
 /**
- * Libellés de la page Design System, séparés de ses contenus : l'application les affiche
+ * Libellés de la page Design System, séparés de ses contenus : l’application les affiche
  * (onglet, carte « Voir le Design System ») sans charger la page elle-même.
  */
 export const dsStrings: Localized<{

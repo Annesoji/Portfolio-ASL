@@ -1,8 +1,10 @@
+import { useUILang } from '../lib/a11y';
+
 /**
  * Annonce aux lecteurs d'écran qu'un lien s'ouvre dans un nouvel onglet.
- * Invisible à l'écran. La langue suit celle de la page (mise à jour par useLang).
+ * Invisible à l'écran. La langue suit celle de l'interface.
  */
 export default function NewTabHint() {
-  const en = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+  const en = useUILang() === 'en';
   return <span className="sr-only">{en ? ' (opens in a new tab)' : ' (nouvel onglet)'}</span>;
 }

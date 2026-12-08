@@ -99,6 +99,9 @@ report(
  * Anglais : aucune espace avant « : ; ? ! ».
  */
 function punctuation(text: string, lang: (typeof LANGS)[number]): string | null {
+  // Apostrophe typographique (’) dans les deux langues, jamais l'apostrophe droite entre deux lettres
+  const straight = text.match(/.{0,20}[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ].{0,10}/);
+  if (straight) return `apostrophe droite au lieu de ’ : « ${straight[0].trim()} »`;
   if (lang === 'fr') {
     const bad = text.match(/.{0,30} [:;?!»](?=\s|$)/);
     return bad ? `espace normale avant la ponctuation : « ${bad[0].trim()} »` : null;
@@ -151,6 +154,34 @@ for (const lang of LANGS) {
     if (bad) renderProblems.push(`page Design System ${lang} « ${page.title} » : ${bad}`);
   }
 }
+// Les textes écrits directement dans les composants et les études de cas : aucune espace normale
+// devant « : ; ? ! » ni après « (en français c'est une insécable, en anglais aucune espace).
+const SOURCES = [
+  'src/components/CaseVisuals.tsx',
+  'src/components/RepoMap.tsx',
+  'src/components/FlowBoard.tsx',
+  'src/components/DesignSystem.tsx',
+  'src/components/CVPage.tsx',
+  'src/data/covenantFlow.ts',
+  'src/data/grdfFlow.ts',
+  'src/data/uxFlow.ts',
+  'src/data/vitalize.ts',
+  'src/data/profile.ts',
+];
+const LITERAL = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g;
+for (const file of SOURCES) {
+  readFileSync(file, 'utf8')
+    .split('\n')
+    .forEach((line, n) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+      for (const m of line.matchAll(LITERAL)) {
+        const v = m[1] ?? m[2] ?? '';
+        const bad = v.match(/.{0,25} [:;?!»](?=\s|$)|«[ ]|[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/);
+        if (bad) renderProblems.push(`${file}:${n + 1} : ponctuation à corriger : « ${bad[0].trim()} »`);
+      }
+    });
+}
+
 report(
   'Rendu : des réponses risquent de mal s’afficher',
   renderProblems,

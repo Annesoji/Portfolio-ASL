@@ -1,7 +1,7 @@
 import type { Intent } from '../types';
 
 /**
- * Questions d'entretien : méthode, collaboration, séniorité, échec, vision,
+ * Questions d’entretien : méthode, collaboration, séniorité, échec, vision,
  * fabrication du portfolio, projet dont elle est la plus fière.
  */
 export const careerIntents: Intent[] = [
@@ -31,11 +31,11 @@ export const careerIntents: Intent[] = [
 - **Ateliers** : aligner utilisateurs, métiers et équipe produit sur le problème à résoudre.
 
 ### 2. Concevoir
-- **Une V0, un « prototype à casser »** : quand les besoins sont flous ou le parcours très complexe, elle part d'un premier prototype volontairement imparfait. Il sert de base aux premiers ateliers, car il est plus facile de réagir à un écran qu'à une page blanche.
-- **Prototypage** : du wireframe à la haute fidélité, jusqu'au prototype fonctionnel en *vibecoding*.
+- **Une V0, un « prototype à casser »** : quand les besoins sont flous ou le parcours très complexe, elle part d’un premier prototype volontairement imparfait. Il sert de base aux premiers ateliers, car il est plus facile de réagir à un écran qu’à une page blanche.
+- **Prototypage** : du wireframe à la haute fidélité, jusqu’au prototype fonctionnel en *vibecoding*.
 
 ### 3. Valider
-- **Démos** auprès des métiers et de l'équipe.
+- **Démos** auprès des métiers et de l’équipe.
 - **Tests utilisateurs**, puis itérations.
 
 ### 4. Livrer
@@ -43,9 +43,9 @@ export const careerIntents: Intent[] = [
 - **Recette UI** : elle vérifie que ce qui est développé correspond à ce qui a été conçu.
 
 ### Le cadre
-Elle travaille en **Scrum**, au rythme des sprints de l'équipe, et elle est certifiée **PSPO I** (Professional Scrum Product Owner).`,
+Elle travaille en **Scrum**, au rythme des sprints de l’équipe, et elle est certifiée **PSPO I** (Professional Scrum Product Owner).`,
         express: `- **Comprendre** : recherche, interviews, benchmark, ateliers.
-- **Concevoir** : une V0 « à casser » quand le besoin est flou, puis un prototypage jusqu'à la haute fidélité.
+- **Concevoir** : une V0 « à casser » quand le besoin est flou, puis un prototypage jusqu’à la haute fidélité.
 - **Valider** : démos et tests utilisateurs.
 - **Livrer** : specs UX/UI en \`.md\` et recette UI.
 - **Cadre** : Scrum, certifiée PSPO I.`,
@@ -71,7 +71,7 @@ Elle travaille en **Scrum**, au rythme des sprints de l'équipe, et elle est cer
 - **UI acceptance testing**: she checks that what is built matches what was designed.
 
 ### The framework
-She works in **Scrum**, at the pace of the team's sprints, and is **PSPO I** certified (Professional Scrum Product Owner).`,
+She works in **Scrum**, at the pace of the team’s sprints, and is **PSPO I** certified (Professional Scrum Product Owner).`,
         express: `- **Understand**: research, interviews, benchmark, workshops.
 - **Design**: a V0 “to break” when the need is unclear, then prototyping up to high fidelity.
 - **Validate**: demos and user testing.
@@ -101,33 +101,33 @@ She works in **Scrum**, at the pace of the team's sprints, and is **PSPO I** cer
     ],
     answer: {
       fr: {
-        standard: `Anne-Sophie travaille au centre de l'équipe produit, du cadrage à la mise en production.
+        standard: `Anne-Sophie travaille au centre de l’équipe produit, du cadrage à la mise en production.
 
 ### Le cadrage
 Avec les PO et les métiers, elle clarifie le problème à résoudre, les utilisateurs concernés et les priorités, avant de dessiner le moindre écran.
 
 ### Les utilisateurs
-Elle garde un lien direct avec eux tout au long du projet : interviews, ateliers, démos et tests. Quand l'équipe hésite entre deux options, leurs retours aident à trancher.
+Elle garde un lien direct avec eux tout au long du projet : interviews, ateliers, démos et tests. Quand l’équipe hésite entre deux options, leurs retours aident à trancher.
 
 ### Les PO et les métiers
 Ateliers de co-création, démos régulières et arbitrages partagés sur ce qui apporte le plus de valeur.
 
 ### Défendre un choix de design
-- **Par le test** : plutôt que d'opposer deux avis, elle fait tester les options aux utilisateurs.
-- **Par les règles et les preuves** : Design System, normes d'accessibilité, bonnes pratiques d'ergonomie, retours utilisateurs et données.
+- **Par le test** : plutôt que d’opposer deux avis, elle fait tester les options aux utilisateurs.
+- **Par les règles et les preuves** : Design System, normes d’accessibilité, bonnes pratiques d’ergonomie, retours utilisateurs et données.
 
 ### Les développeurs
-- **Tôt dans le projet** : elle partage ses prototypes pour vérifier la faisabilité et intégrer les contraintes techniques avant qu'elles ne coûtent cher.
-- **Des livrables clairs** : des specs en \`.md\` et des prototypes fonctionnels en *vibecoding*, plus proches du produit final qu'une maquette.
+- **Tôt dans le projet** : elle partage ses prototypes pour vérifier la faisabilité et intégrer les contraintes techniques avant qu’elles ne coûtent cher.
+- **Des livrables clairs** : des specs en \`.md\` et des prototypes fonctionnels en *vibecoding*, plus proches du produit final qu’une maquette.
 - **La recette UI** : elle vérifie avec eux que ce qui est développé correspond à ce qui a été conçu.
 
 ### Les équipes IA
-Chez BNP Paribas CIB, elle a co-construit les process entre les pôles IA et UX.`,
+Dans une banque d’investissement, elle a co-construit les process entre les pôles Technique, IA, UX et Produit.`,
         express: `- **Cadrage** : problème, utilisateurs et priorités clarifiés avec les PO et les métiers.
 - **Utilisateurs** : un lien direct, des interviews aux tests ; leurs retours aident à trancher.
 - **Défendre un choix** : elle fait tester, et argumente avec des règles et des preuves.
 - **Développeurs** : prototypes partagés tôt, specs en \`.md\`, recette UI.
-- **Équipes IA** : process co-construits entre les pôles IA et UX.`,
+- **Équipes IA** : process co-construits entre les pôles Technique, IA, UX et Produit.`,
       },
       en: {
         standard: `Anne-Sophie works at the centre of the product team, from framing to release.
@@ -151,12 +151,12 @@ Co-creation workshops, regular demos and shared decisions on what brings the mos
 - **UI acceptance testing**: she checks with them that what is built matches what was designed.
 
 ### AI teams
-At BNP Paribas CIB, she co-built the processes between the AI and UX departments.`,
+At an investment bank, she co-built the processes between the Tech, AI, UX and Product teams.`,
         express: `- **Framing**: problem, users and priorities clarified with POs and business teams.
 - **Users**: a direct link, from interviews to testing; their feedback helps decide.
 - **Defending a choice**: she has it tested, and argues with rules and evidence.
 - **Developers**: prototypes shared early, specs in \`.md\`, UI acceptance testing.
-- **AI teams**: processes co-built between the AI and UX departments.`,
+- **AI teams**: processes co-built between the Tech, AI, UX and Product teams.`,
       },
     },
     followUps: ['method', 'seniority', 'bnp'],
@@ -177,32 +177,32 @@ At BNP Paribas CIB, she co-built the processes between the AI and UX departments
     ],
     answer: {
       fr: {
-        standard: `Anne-Sophie a **5 ans d'expérience** en design digital et produit. Elle est aujourd'hui **Consultante Senior** chez mc2i.
+        standard: `Anne-Sophie a **4 ans d’expérience** en design digital et produit. Elle est aujourd’hui **Product Designer UX/UI Senior** chez mc2i.
 
-### Ce qu'elle porte déjà
-- **Le cadrage d'une équipe UX augmentée par l'IA** chez BNP Paribas CIB : des process co-construits entre les pôles IA et UX, et un Design System pensé pour l'IA.
+### Ce qu’elle porte déjà
+- **Le cadrage d’une équipe UX augmentée par l’IA** dans une banque d’investissement : des process co-construits entre les pôles Technique, IA, UX et Produit, et un Design System pensé pour l’IA.
 - **Des projets de bout en bout**, de la recherche à la recette, chez Kering, GRDF et Eden Park.
 - **Les échanges avec les métiers et la direction de programme** : ateliers, démos et arbitrages.
 
 ### La suite
-Elle veut évoluer vers un rôle de **lead design**, au plus près du produit : encadrer une équipe, transmettre ce qu'elle a appris et continuer d'innover.`,
-        express: `- **Expérience** : 5 ans en design digital et produit.
-- **Aujourd'hui** : Consultante Senior chez mc2i.
-- **Déjà porté** : le cadrage d'une équipe UX augmentée par l'IA, des projets de bout en bout.
+Elle veut évoluer vers un rôle de **lead design**, au plus près du produit : encadrer une équipe, transmettre ce qu’elle a appris et continuer d’innover.`,
+        express: `- **Expérience** : 4 ans en design digital et produit.
+- **Aujourd’hui** : Product Designer UX/UI Senior chez mc2i.
+- **Déjà porté** : le cadrage d’une équipe UX augmentée par l’IA, des projets de bout en bout.
 - **La suite** : évoluer vers un rôle de lead design.`,
       },
       en: {
-        standard: `Anne-Sophie has **5 years of experience** in digital and product design. She is currently a **Senior Consultant** at mc2i.
+        standard: `Anne-Sophie has **4 years of experience** in digital and product design. She is currently a **Senior UX/UI Product Designer** at mc2i.
 
 ### What she already leads
-- **Framing an AI-augmented UX team** at BNP Paribas CIB: processes co-built between the AI and UX departments, and a Design System designed for AI.
+- **Framing an AI-augmented UX team** at an investment bank: processes co-built between the Tech, AI, UX and Product teams, and a Design System designed for AI.
 - **End-to-end projects**, from research to acceptance testing, at Kering, GRDF and Eden Park.
 - **Exchanges with business teams and programme management**: workshops, demos and decisions.
 
 ### Next
 She wants to grow into a **design lead** role, close to the product: leading a team, passing on what she has learned and keeping on innovating.`,
-        express: `- **Experience**: 5 years in digital and product design.
-- **Today**: Senior Consultant at mc2i.
+        express: `- **Experience**: 4 years in digital and product design.
+- **Today**: Senior UX/UI Product Designer at mc2i.
 - **Already led**: framing an AI-augmented UX team, end-to-end projects.
 - **Next**: growing into a design lead role.`,
       },
@@ -225,16 +225,16 @@ She wants to grow into a **design lead** role, close to the product: leading a t
     ],
     answer: {
       fr: {
-        standard: `### Ce qui s'est passé
-Sur un projet, Anne-Sophie a voulu aller vite et loin : beaucoup de changements d'un coup. Les utilisateurs ont perdu leurs repères. La nouvelle solution, pourtant meilleure, a été moins adoptée, et son impact a été plus faible que prévu.
+        standard: `### Ce qui s’est passé
+Sur un projet, Anne-Sophie a voulu aller vite et loin : beaucoup de changements d’un coup. Les utilisateurs ont perdu leurs repères. La nouvelle solution, pourtant meilleure, a été moins adoptée, et son impact a été plus faible que prévu.
 
-### Ce qu'elle en a retenu
+### Ce qu’elle en a retenu
 - **Embarquer les utilisateurs** dès le début, et à chaque étape.
-- **Avancer par étapes** : changer moins à la fois, observer l'adoption, puis aller plus loin.
-- **Penser l'adoption autant que la conception** : une solution réussit quand ses utilisateurs l'adoptent, pas seulement quand elle est bien conçue.`,
-        express: `- **L'échec** : trop de changements d'un coup, des utilisateurs perdus, une adoption et un impact plus faibles que prévu.
+- **Avancer par étapes** : changer moins à la fois, observer l’adoption, puis aller plus loin.
+- **Penser l’adoption autant que la conception** : une solution réussit quand ses utilisateurs l’adoptent, pas seulement quand elle est bien conçue.`,
+        express: `- **L’échec** : trop de changements d’un coup, des utilisateurs perdus, une adoption et un impact plus faibles que prévu.
 - **La leçon** : embarquer les utilisateurs à chaque étape et avancer par étapes.
-- **Aujourd'hui** : elle pense l'adoption autant que la conception.`,
+- **Aujourd’hui** : elle pense l’adoption autant que la conception.`,
       },
       en: {
         standard: `### What happened
@@ -267,15 +267,15 @@ On one project, Anne-Sophie wanted to go fast and far: many changes at once. Use
     ],
     answer: {
       fr: {
-        standard: `Deux points sur lesquels Anne-Sophie progresse, et ce qu'elle fait pour avancer.
+        standard: `Deux points sur lesquels Anne-Sophie progresse, et ce qu’elle fait pour avancer.
 
 ### Savoir dire non
-Face à de nombreuses demandes, le réflexe est de tout accepter. Elle apprend à prioriser avec le PO, selon la valeur pour les utilisateurs, et à refuser ce qui n'en apporte pas assez.
+Face à de nombreuses demandes, le réflexe est de tout accepter. Elle apprend à prioriser avec le PO, selon la valeur pour les utilisateurs, et à refuser ce qui n’en apporte pas assez.
 
 ### Ralentir pour embarquer
-Son envie d'avancer vite peut aller plus vite que l'équipe ou les utilisateurs. Elle pose désormais des étapes, et vérifie que chacun suit avant d'aller plus loin.`,
+Son envie d’avancer vite peut aller plus vite que l’équipe ou les utilisateurs. Elle pose désormais des étapes, et vérifie que chacun suit avant d’aller plus loin.`,
         express: `- **Savoir dire non** : elle apprend à prioriser selon la valeur pour les utilisateurs, et à refuser le reste.
-- **Ralentir pour embarquer** : elle pose des étapes et vérifie que l'équipe et les utilisateurs suivent.`,
+- **Ralentir pour embarquer** : elle pose des étapes et vérifie que l’équipe et les utilisateurs suivent.`,
       },
       en: {
         standard: `Two points Anne-Sophie is working on, and what she does to progress.
@@ -308,14 +308,14 @@ Her drive to move fast can outpace the team or the users. She now sets steps, an
     ],
     answer: {
       fr: {
-        standard: `Pour Anne-Sophie, le design s'applique partout, et c'est ce qui le rend stimulant.
+        standard: `Pour Anne-Sophie, le design s’applique partout, et c’est ce qui le rend stimulant.
 
-- **L'inspiration est partout** : un objet, un lieu, un service du quotidien peuvent nourrir un écran.
+- **L’inspiration est partout** : un objet, un lieu, un service du quotidien peuvent nourrir un écran.
 - **Tout est améliorable** : il y a toujours une façon de faire plus simple, et toujours de la place pour innover.
 - **Le but** : un usage plus facile pour tous, plus accessible et plus responsable.
 
-C'est ce qui l'a menée au Product Design : un métier qui réunit créativité, technique et impact concret sur le quotidien des gens.`,
-        express: `- **Partout** : le design s'applique partout, et l'inspiration aussi.
+C’est ce qui l’a menée au Product Design : un métier qui réunit créativité, technique et impact concret sur le quotidien des gens.`,
+        express: `- **Partout** : le design s’applique partout, et l’inspiration aussi.
 - **Toujours améliorable** : il y a toujours plus simple, et de la place pour innover.
 - **Le but** : un usage plus facile pour tous, plus accessible et plus responsable.`,
       },
@@ -326,7 +326,7 @@ C'est ce qui l'a menée au Product Design : un métier qui réunit créativité
 - **Everything can be improved**: there is always a simpler way, and always room to innovate.
 - **The goal**: easier use for everyone, more accessible and more responsible.
 
-That is what led her to Product Design: a job that brings together creativity, technique and a concrete impact on people's daily lives.`,
+That is what led her to Product Design: a job that brings together creativity, technique and a concrete impact on people’s daily lives.`,
         express: `- **Everywhere**: design applies everywhere, and so does inspiration.
 - **Always improvable**: there is always a simpler way, and room to innovate.
 - **The goal**: easier use for everyone, more accessible and more responsible.`,
@@ -353,21 +353,21 @@ That is what led her to Product Design: a job that brings together creativity, t
     ],
     answer: {
       fr: {
-        standard: `Anne-Sophie a conçu ce portfolio et l'a construit en *vibecoding* avec Claude Code. Elle définit l'expérience, les contenus et le Design System ; l'IA écrit le code sous sa direction.
+        standard: `Anne-Sophie a conçu ce portfolio et l’a construit en *vibecoding* avec Claude Code. Elle définit l’expérience, les contenus et le Design System ; l’IA écrit le code sous sa direction.
 
-### Ce qu'il y a dessous
+### Ce qu’il y a dessous
 - **React, TypeScript et Tailwind**, sans serveur : tout tourne dans votre navigateur.
-- **Son propre Design System**, écrit comme un skill que l'IA applique à chaque modification.
+- **Son propre Design System**, écrit comme un skill que l’IA applique à chaque modification.
 - **Deux langues**, français et anglais, et un thème clair et un thème sombre.
 
-### L'assistant, en toute transparence
-Aucune IA ne répond en direct. Anne-Sophie a écrit chaque réponse à l'avance, en trois niveaux de lecture, et l'assistant choisit celle qui correspond le mieux à votre question à partir de ses mots-clés. Il ne peut donc rien inventer sur elle.
+### L’assistant, en toute transparence
+Aucune IA ne répond en direct. Anne-Sophie a écrit chaque réponse à l’avance, en trois niveaux de lecture, et l’assistant choisit celle qui correspond le mieux à votre question à partir de ses mots-clés. Il ne peut donc rien inventer sur elle.
 
 ### Pourquoi ce format
-Une interface de chat montre, en une seule expérience, ce qu'elle sait faire : concevoir un produit, l'outiller avec l'IA et le livrer.`,
-        express: `- **Construit** en *vibecoding* avec Claude Code : elle conçoit, l'IA code sous sa direction.
+Une interface de chat montre, en une seule expérience, ce qu’elle sait faire : concevoir un produit, l’outiller avec l’IA et le livrer.`,
+        express: `- **Construit** en *vibecoding* avec Claude Code : elle conçoit, l’IA code sous sa direction.
 - **Dessous** : React, TypeScript, Tailwind, sans serveur, avec son propre Design System écrit comme un skill.
-- **L'assistant** : aucune IA en direct ; des réponses écrites à l'avance, choisies selon vos mots-clés.`,
+- **L’assistant** : aucune IA en direct ; des réponses écrites à l’avance, choisies selon vos mots-clés.`,
       },
       en: {
         standard: `Anne-Sophie designed this portfolio and built it through *vibecoding* with Claude Code. She defines the experience, the content and the Design System; the AI writes the code under her direction.
@@ -405,10 +405,10 @@ A chat interface shows, in a single experience, what she can do: design a produc
     ],
     answer: {
       fr: {
-        standard: `Le projet dont Anne-Sophie est la plus fière : **l'intégration d'un workspace IA chez une grande banque d'investissement**.
+        standard: `Le projet dont Anne-Sophie est la plus fière : **l’intégration d’un workspace IA chez une grande banque d’investissement**.
 
-### D'un hackathon à un vrai projet
-Tout part d'un hackathon. L'idée devient un vrai projet, qui évolue beaucoup, et elle influence la création d'une équipe IA de ==40 personnes==.
+### D’un hackathon à un vrai projet
+Tout part d’un hackathon. L’idée devient un vrai projet, qui évolue beaucoup, et elle influence la création d’une équipe IA de ==40 personnes==.
 
 ### Ce qui a convaincu
 La direction du programme a été convaincue par :
@@ -416,8 +416,8 @@ La direction du programme a été convaincue par :
 - **une UX qui rend intuitif** un outil nouveau pour ses utilisateurs ;
 - **une UI convaincante** ;
 - **des fonctionnalités** qui apportent une vraie valeur.`,
-        express: `- **Le projet** : l'intégration d'un workspace IA chez une grande banque d'investissement.
-- **Le parcours** : d'un hackathon à un vrai projet, qui influence la création d'une équipe IA de ==40 personnes==.
+        express: `- **Le projet** : l’intégration d’un workspace IA chez une grande banque d’investissement.
+- **Le parcours** : d’un hackathon à un vrai projet, qui influence la création d’une équipe IA de ==40 personnes==.
 - **Ce qui a convaincu** : le travail collaboratif, une UX intuitive, une UI convaincante, des fonctionnalités utiles.`,
       },
       en: {
@@ -454,13 +454,13 @@ Programme management was won over by:
     ],
     answer: {
       fr: {
-        standard: `Le conseil lui a beaucoup apporté : plusieurs secteurs, des contextes très différents et une grande capacité d'adaptation. Aujourd'hui, elle veut **s'investir dans un seul produit sur la durée**.
+        standard: `Le conseil lui a beaucoup apporté : plusieurs secteurs, des contextes très différents et une grande capacité d’adaptation. Aujourd’hui, elle veut **s’investir dans un seul produit sur la durée**.
 
-- **Voir un produit grandir** : suivre ses évolutions, mesurer l'effet de ses choix dans le temps, et pas seulement livrer une mission.
-- **Faire partie d'une équipe** : connaître ses collègues et les autres équipes, construire des relations de confiance, et se sentir pleinement partie prenante plutôt que de passage.`,
-        express: `- **Ce que le conseil lui a apporté** : plusieurs secteurs et une grande capacité d'adaptation.
-- **Ce qu'elle cherche** : s'investir dans un seul produit sur la durée et le voir grandir.
-- **Et une équipe** : en faire pleinement partie, plutôt que d'être de passage.`,
+- **Voir un produit grandir** : suivre ses évolutions, mesurer l’effet de ses choix dans le temps, et pas seulement livrer une mission.
+- **Faire partie d’une équipe** : connaître ses collègues et les autres équipes, construire des relations de confiance, et se sentir pleinement partie prenante plutôt que de passage.`,
+        express: `- **Ce que le conseil lui a apporté** : plusieurs secteurs et une grande capacité d’adaptation.
+- **Ce qu’elle cherche** : s’investir dans un seul produit sur la durée et le voir grandir.
+- **Et une équipe** : en faire pleinement partie, plutôt que d’être de passage.`,
       },
       en: {
         standard: `Consulting has given her a lot: several sectors, very different contexts and a strong ability to adapt. Today, she wants to **commit to a single product over the long term**.
@@ -492,13 +492,13 @@ Programme management was won over by:
       fr: {
         standard: `Dans 3 à 5 ans, Anne-Sophie se voit **lead design, au plus près du produit**.
 
-- **Encadrer une équipe** : faire grandir des designers, transmettre ce qu'elle a appris, et continuer d'apprendre avec eux.
-- **Continuer d'innover** : tester de nouvelles approches, notamment avec l'IA, et les adopter quand elles apportent une vraie valeur.
-- **Garder le produit au centre** : le Design Ops l'intéresse, mais ce sont le produit et ses utilisateurs qui la motivent le plus.`,
+- **Encadrer une équipe** : faire grandir des designers, transmettre ce qu’elle a appris, et continuer d’apprendre avec eux.
+- **Continuer d’innover** : tester de nouvelles approches, notamment avec l’IA, et les adopter quand elles apportent une vraie valeur.
+- **Garder le produit au centre** : le Design Ops l’intéresse, mais ce sont le produit et ses utilisateurs qui la motivent le plus.`,
         express: `- **Le rôle** : lead design, au plus près du produit.
-- **Encadrer** : faire grandir une équipe, transmettre et continuer d'apprendre.
-- **Innover** : de nouvelles approches, notamment avec l'IA.
-- **Le produit d'abord** : le Design Ops l'intéresse, le produit la motive le plus.`,
+- **Encadrer** : faire grandir une équipe, transmettre et continuer d’apprendre.
+- **Innover** : de nouvelles approches, notamment avec l’IA.
+- **Le produit d’abord** : le Design Ops l’intéresse, le produit la motive le plus.`,
       },
       en: {
         standard: `In 3 to 5 years, Anne-Sophie sees herself as a **design lead, close to the product**.
@@ -529,14 +529,14 @@ Programme management was won over by:
     ],
     answer: {
       fr: {
-        standard: `Anne-Sophie donne le meilleur d'elle-même dans un environnement qui réunit trois choses.
+        standard: `Anne-Sophie donne le meilleur d’elle-même dans un environnement qui réunit trois choses.
 
-- **Exigeant et bienveillant** : des défis à relever, dans une équipe où l'on peut proposer, se tromper et progresser.
+- **Exigeant et bienveillant** : des défis à relever, dans une équipe où l’on peut proposer, se tromper et progresser.
 - **Une communication ouverte** : des échanges directs et réguliers, entre designers comme avec le produit et la tech.
-- **Le sentiment d'apprendre** : chaque projet doit lui apprendre quelque chose de nouveau.`,
-        express: `- **Exigeant et bienveillant** : des défis, dans une équipe où l'on peut proposer et progresser.
+- **Le sentiment d’apprendre** : chaque projet doit lui apprendre quelque chose de nouveau.`,
+        express: `- **Exigeant et bienveillant** : des défis, dans une équipe où l’on peut proposer et progresser.
 - **Une communication ouverte** : des échanges directs et réguliers.
-- **Le sentiment d'apprendre** : chaque projet lui apprend quelque chose.`,
+- **Le sentiment d’apprendre** : chaque projet lui apprend quelque chose.`,
       },
       en: {
         standard: `Anne-Sophie does her best work in an environment that brings together three things.
@@ -566,13 +566,13 @@ Programme management was won over by:
     ],
     answer: {
       fr: {
-        standard: `Anne-Sophie suit l'actualité du design et de l'IA de trois façons.
+        standard: `Anne-Sophie suit l’actualité du design et de l’IA de trois façons.
 
 - **Des newsletters** spécialisées, pour repérer les tendances et les nouveaux outils.
-- **Des vidéos d'actualité**, pour voir les outils en action.
+- **Des vidéos d’actualité**, pour voir les outils en action.
 - **Des side projects**, pour les tester par elle-même. Ce portfolio, et son Design System écrit comme un skill, en est un exemple.`,
         express: `- **Newsletters** : les tendances et les nouveaux outils.
-- **Vidéos d'actualité** : les outils en action.
+- **Vidéos d’actualité** : les outils en action.
 - **Side projects** : tester par elle-même, comme ce portfolio.`,
       },
       en: {
@@ -606,13 +606,13 @@ Programme management was won over by:
         standard: `Pour Anne-Sophie, un design réussi se mesure chez ses utilisateurs, avec des indicateurs choisis selon le produit.
 
 - **La satisfaction** : ce que disent les utilisateurs, en entretien, en test et après la mise en production.
-- **L'adoption** : les utilisateurs s'approprient-ils vraiment la solution ? Une solution bien conçue mais peu adoptée n'a pas d'impact.
-- **L'engagement et la conversion** : selon le produit, le taux d'engagement ou de conversion montre si le parcours remplit son rôle.
-- **La fluidité** : moins de frictions, moins d'erreurs, des tâches réalisées plus facilement.`,
+- **L’adoption** : les utilisateurs s’approprient-ils vraiment la solution ? Une solution bien conçue mais peu adoptée n’a pas d’impact.
+- **L’engagement et la conversion** : selon le produit, le taux d’engagement ou de conversion montre si le parcours remplit son rôle.
+- **La fluidité** : moins de frictions, moins d’erreurs, des tâches réalisées plus facilement.`,
         express: `- **Satisfaction** : ce que disent les utilisateurs, avant et après la mise en production.
-- **Adoption** : une solution peu adoptée n'a pas d'impact.
+- **Adoption** : une solution peu adoptée n’a pas d’impact.
 - **Engagement et conversion** : selon le produit.
-- **Fluidité** : moins de frictions et d'erreurs.`,
+- **Fluidité** : moins de frictions et d’erreurs.`,
       },
       en: {
         standard: `For Anne-Sophie, a successful design is measured with its users, through indicators chosen for the product.
@@ -644,22 +644,22 @@ Programme management was won over by:
     ],
     answer: {
       fr: {
-        standard: `Anne-Sophie applique sept règles quand elle travaille avec l'IA.
+        standard: `Anne-Sophie applique sept règles quand elle travaille avec l’IA.
 
-- **Des données fictives** : jamais de données réelles ni confidentielles dans les outils d'IA.
-- **Une vérification humaine** : l'IA propose, le designer vérifie et décide.
+- **Des données fictives** : jamais de données réelles ni confidentielles dans les outils d’IA.
+- **Une vérification humaine** : l’IA propose, le designer vérifie et décide.
 - **Des prompts précis** : bien cadrés dès le départ, ils limitent les allers-retours et les générations inutiles.
-- **La sobriété** : utiliser l'IA quand elle apporte une vraie valeur, pas par réflexe.
-- **Des règles écrites** : encadrer l'IA par un Design System et des skills, plutôt que de la laisser improviser.
-- **L'accessibilité vérifiée** : contrôler que ce que l'IA génère respecte les contrastes et le RGAA, car elle ne le garantit pas seule.
+- **La sobriété** : utiliser l’IA quand elle apporte une vraie valeur, pas par réflexe.
+- **Des règles écrites** : encadrer l’IA par un Design System et des skills, plutôt que de la laisser improviser.
+- **L’accessibilité vérifiée** : contrôler que ce que l’IA génère respecte les contrastes et le RGAA, car elle ne le garantit pas seule.
 - **Les biais** : relire les textes, personas et images générés pour éviter les stéréotypes.
 
 Ce cadre rejoint sa certification Numérique Responsable.`,
         express: `- **Données fictives** : jamais de données réelles ni confidentielles.
-- **Vérification humaine** : l'IA propose, le designer décide.
-- **Prompts précis** : moins d'allers-retours et de générations inutiles.
-- **Sobriété** : l'IA quand elle apporte une vraie valeur.
-- **Règles écrites** : un Design System et des skills pour encadrer l'IA.
+- **Vérification humaine** : l’IA propose, le designer décide.
+- **Prompts précis** : moins d’allers-retours et de générations inutiles.
+- **Sobriété** : l’IA quand elle apporte une vraie valeur.
+- **Règles écrites** : un Design System et des skills pour encadrer l’IA.
 - **Accessibilité et biais** : contrastes, RGAA et stéréotypes vérifiés.`,
       },
       en: {
@@ -700,11 +700,11 @@ This approach echoes her Responsible Digital certification.`,
     ],
     answer: {
       fr: {
-        standard: `Une partie de son travail en mission est confidentielle. Ce qu'elle peut montrer, et sous quelle forme, dépend de chaque projet.
+        standard: `Une partie de son travail en mission est confidentielle. Ce qu’elle peut montrer, et sous quelle forme, dépend de chaque projet.
 
-Le plus simple est de lui écrire : elle vous dira ce qu'elle peut présenter, et vous trouverez ensemble le format le plus adapté à votre recrutement.`,
+Le plus simple est de lui écrire : elle vous dira ce qu’elle peut présenter, et vous trouverez ensemble le format le plus adapté à votre recrutement.`,
         express: `- **Confidentiel** : une partie de son travail en mission ne peut pas être montrée telle quelle.
-- **Selon le projet** : ce qu'elle peut présenter varie.
+- **Selon le projet** : ce qu’elle peut présenter varie.
 - **Le plus simple** : lui écrire pour en parler.`,
       },
       en: {

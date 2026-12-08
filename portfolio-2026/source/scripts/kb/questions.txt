@@ -27,6 +27,9 @@ availability|Quand peut-elle commencer ?
 availability|CDI ou freelance ?
 availability|Travaille-t-elle en télétravail ?
 availability|Peut-elle bouger à Nice ?
+availability|Peut-elle travailler à Marseille ?
+availability,search|Dans quelle ville cherche-t-elle ?
+availability|Would she work in Marseille?
 availability|Where is she based?
 salary|Quel salaire demande-t-elle ?
 salary|Combien gagne-t-elle ?

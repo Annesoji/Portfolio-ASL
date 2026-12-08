@@ -1,20 +1,20 @@
 # Composants
 
-Tous les composants du portfolio, rangés par fonction. Chaque composant suit la même trame : quand l'utiliser, exemple, anatomie, états, à faire, à éviter. Réutilise ce qui existe avant de créer ; si tu as besoin d'un composant qui n'est pas ici, construis-le avec les mêmes briques (pilule, carte, pastille) et dis-le en livrant.
+Tous les composants du portfolio, rangés par fonction. Chaque composant suit la même trame : quand l’utiliser, exemple, anatomie, états, à faire, à éviter. Réutilise ce qui existe avant de créer ; si tu as besoin d’un composant qui n’est pas ici, construis-le avec les mêmes briques (pilule, carte, pastille) et dis-le en livrant.
 
-Classes prêtes à l'emploi, définies dans `src/index.css` :
+Classes prêtes à l’emploi, définies dans `src/index.css` :
 
-| Classe | Ce que c'est |
+| Classe | Ce que c’est |
 |---|---|
 | `btn-primary` | Bouton plein vert olive, sur un socle plein |
 | `btn-secondary` | Bouton en contour, sur un socle olive (bordeaux avec `btn-socle-accent`) |
 | `icon-btn` | Bouton rond bordeaux pâle contenant une seule icône |
 | `icon-chip` | Petite pastille ronde placée dans un bouton |
-| `tag` | Tag : pilule d'information, à une seule taille ; on y ajoute les classes de couleur |
+| `tag` | Tag : pilule d’information, à une seule taille ; on y ajoute les classes de couleur |
 | `eyebrow` | Petit libellé (titre de section, étiquette) |
 | `caption` | Légende en italique |
 | `t-all` | Transition standard, sur tout élément qui change au survol |
-| `rise` | Apparition douce d'un bloc |
+| `rise` | Apparition douce d’un bloc |
 
 Fichiers à réutiliser tels quels : `Markdown.tsx` (réponses, tableaux), `Avatar.tsx`, `SectionNav.tsx`, `FlowBoard.tsx`, `CaseVisuals.tsx` (cartes de chiffres et de principes), `PromptInput.tsx`, `TopBar.tsx`, `Sidebar.tsx`, tous dans `src/components/`.
 
@@ -30,10 +30,10 @@ Un bouton déclenche une action. Son aspect dit son importance.
 
 | Variante | Classe | Quand |
 |---|---|---|
-| Principal | `btn-primary` | L'action principale. Une seule par zone. |
+| Principal | `btn-primary` | L’action principale. Une seule par zone. |
 | Contour | `btn-secondary` | Une action voisine, moins importante. |
 
-Tous les boutons sont des pilules. Le libellé est en casse normale, 13,5 px, semi-gras : c'est dans les classes, ne le réécris pas.
+Tous les boutons sont des pilules. Le libellé est en casse normale, 13,5 px, semi-gras : c’est dans les classes, ne le réécris pas.
 
 #### Anatomie
 
@@ -51,7 +51,7 @@ Tous les boutons sont des pilules. Le libellé est en casse normale, 13,5 px, se
 
 Dans une colonne étroite, le bouton prend toute la largeur : libellé à gauche, icône dans une pastille `icon-chip` à droite. La pastille inverse les couleurs du bouton.
 
-Deux boutons en contour sont le même composant, même si leur pastille n'a pas la même couleur : « Nouvelle conversation » (pastille olive) et « Voir le CV » (pastille bordeaux) partent tous deux de `btn-secondary`. Seules la couleur de la pastille et celle du socle changent : le socle prend toujours la couleur de la pastille (olive par défaut, `btn-socle-accent` pour une pastille bordeaux). Ne réécris jamais les classes d'un bouton à la main : il perdrait les états communs, à commencer par le survol.
+Deux boutons en contour sont le même composant, même si leur pastille n’a pas la même couleur : « Nouvelle conversation » (pastille olive) et « Voir le CV » (pastille bordeaux) partent tous deux de `btn-secondary`. Seules la couleur de la pastille et celle du socle changent : le socle prend toujours la couleur de la pastille (olive par défaut, `btn-socle-accent` pour une pastille bordeaux). Ne réécris jamais les classes d’un bouton à la main : il perdrait les états communs, à commencer par le survol.
 
 ```tsx
 <button className="btn-primary w-full !justify-between !py-2 !pl-4 !pr-2">
@@ -64,11 +64,11 @@ Deux boutons en contour sont le même composant, même si leur pastille n'a pas 
 
 <!-- exemple: buttons-states -->
 
-- Survol : un changement léger, jamais une inversion de couleur. Le bouton plein s'éclaircit (`hover:opacity-90`) ; le bouton en contour reçoit un voile neutre (`hover:bg-surface-2`), son texte et son trait ne changent pas.
+- Survol : un changement léger, jamais une inversion de couleur. Le bouton plein s’éclaircit (`hover:opacity-90`) ; le bouton en contour reçoit un voile neutre (`hover:bg-surface-2`), son texte et son trait ne changent pas.
 - Appui : `active:scale-[0.98]`.
 - Désactivé : `disabled:opacity-40 disabled:cursor-not-allowed`.
 - Pressé : le bouton descend sur son socle (géré par `btn-primary` et `btn-secondary`).
-- Après une action réussie : le libellé et l'icône changent (« Copié » et une coche), sans changer de couleur.
+- Après une action réussie : le libellé et l’icône changent (« Copié » et une coche), sans changer de couleur.
 
 #### À faire
 
@@ -78,12 +78,12 @@ Deux boutons en contour sont le même composant, même si leur pastille n'a pas 
 
 - Deux boutons pleins voisins.
 - Un bouton plein bordeaux avec du texte.
-- L'icône à gauche du libellé.
+- L’icône à gauche du libellé.
 - Un bouton dont les classes sont réécrites à la main au lieu de partir de `btn-primary` ou `btn-secondary`.
 
 ### Boutons-icônes
 
-Une action secondaire ou d'appoint, portée par une seule icône.
+Une action secondaire ou d’appoint, portée par une seule icône.
 
 #### Variantes
 
@@ -92,9 +92,9 @@ Une action secondaire ou d'appoint, portée par une seule icône.
 | Variante | Aspect | Quand |
 |---|---|---|
 | Standard | `icon-btn` : rond bordeaux pâle | Fermer, ouvrir le menu, replier |
-| Envoi | Rond vermillon `bg-[var(--send-bg)] text-[var(--send-fg)]`, à contour, identique dans les deux thèmes | Uniquement l'envoi du message |
+| Envoi | Rond vermillon `bg-[var(--send-bg)] text-[var(--send-fg)]`, à contour, identique dans les deux thèmes | Uniquement l’envoi du message |
 | Stop | Rond `bg-ink text-bg` | Pendant une réponse |
-| Contact | `btn-secondary !h-11 !w-11 !p-0` : rond à contour, sur son socle, 44 px | À côté d'une action principale à laquelle il offre une alternative, avec une icône universelle (l'email) et un libellé au survol (`title`) |
+| Contact | `btn-secondary !h-11 !w-11 !p-0` : rond à contour, sur son socle, 44 px | À côté d’une action principale à laquelle il offre une alternative, avec une icône universelle (l’email) et un libellé au survol (`title`) |
 
 #### Accessibilité
 
@@ -111,11 +111,11 @@ Deux ou trois options exclusives, visibles en permanence : langue, thème, avant
 | Variante | Quand | Exemple |
 |---|---|---|
 | Sans icône | Les options sont des sigles ou des mots très courts | Langue : FR / EN |
-| Avec icône | Une icône aide à reconnaître l'option ; elle est à droite du libellé, en vermillon | Thème : Light + soleil, Dark + lune |
+| Avec icône | Une icône aide à reconnaître l’option ; elle est à droite du libellé, en vermillon | Thème : Light + soleil, Dark + lune |
 
-Les deux versions existent et s'utilisent ensemble : dans le menu latéral, le sélecteur de langue (sans icône) et le sélecteur de thème (avec icône) sont côte à côte, à largeur égale. Ne remplace pas l'une par l'autre, et n'écris pas « Français / English » en toutes lettres : la langue s'affiche en sigles.
+Les deux versions existent et s’utilisent ensemble : dans le menu latéral, le sélecteur de langue (sans icône) et le sélecteur de thème (avec icône) sont côte à côte, à largeur égale. Ne remplace pas l’une par l’autre, et n’écris pas « Français / English » en toutes lettres : la langue s’affiche en sigles.
 
-L'option choisie est pleine, en neutre foncé (`bg-ink text-bg`) : ce n'est pas une couleur d'action. Les autres sont en `text-muted`.
+L’option choisie est pleine, en neutre foncé (`bg-ink text-bg`) : ce n’est pas une couleur d’action. Les autres sont en `text-muted`.
 
 ```tsx
 {/* Sans icône : la langue */}
@@ -165,7 +165,7 @@ Une petite pilule qui lance quelque chose : une question de relance.
 
 #### À éviter
 
-- Un fond coloré au repos : ce n'est pas une action principale.
+- Un fond coloré au repos : ce n’est pas une action principale.
 - Une inversion de couleur au survol : comme un bouton en contour, une puce reçoit un voile neutre (`hover:bg-surface-2`).
 
 ## Communication
@@ -181,19 +181,19 @@ Un tag informe, il ne se clique pas.
 | Sens | Classes |
 |---|---|
 | Élément positif, résultat | `bg-olive-tint text-olive-text` |
-| Ce que fait l'IA | `bg-[var(--ai-tint)] text-[var(--ai-text)]` |
+| Ce que fait l’IA | `bg-[var(--ai-tint)] text-[var(--ai-text)]` |
 | Friction, point de douleur | `bg-[var(--warn-tint)] text-[var(--warn-text)]` |
 | Information neutre | `border border-rule text-ink`, sans fond |
 | Neutre secondaire (un acteur comme le système) | `bg-surface-2 text-ink` |
-| Neutre en retrait (ce qui se passe hors de l'outil) | `border border-line text-muted` |
+| Neutre en retrait (ce qui se passe hors de l’outil) | `border border-line text-muted` |
 
 ```tsx
 <span className="tag bg-olive-tint text-olive-text">Résultat</span>
 ```
 
-Tous les tags ont la même taille : pars toujours de la classe `tag` (12 px, medium) et ajoute seulement la couleur. N'écris pas une taille ou un espacement à la main.
+Tous les tags ont la même taille : pars toujours de la classe `tag` (12 px, medium) et ajoute seulement la couleur. N’écris pas une taille ou un espacement à la main.
 
-Dans une réponse, un chiffre d'impact s'écrit `==chiffre==` et devient un tag olive pâle. C'est la seule exception de taille : il suit le texte qui l'entoure.
+Dans une réponse, un chiffre d’impact s’écrit `==chiffre==` et devient un tag olive pâle. C’est la seule exception de taille : il suit le texte qui l’entoure.
 
 #### Anatomie
 
@@ -217,7 +217,7 @@ Un rond qui porte une icône ou un numéro.
 | Usage | Taille | Classes |
 |---|---|---|
 | Icône de sujet | 28 à 32 px | `bg-accent-tint text-accent-text` |
-| Numéro d'étape | 28 à 32 px | `bg-accent text-accent-fg` |
+| Numéro d’étape | 28 à 32 px | `bg-accent text-accent-fg` |
 | Icône dans un bouton | 24 px | `icon-chip`, couleurs inversées du bouton |
 | Puce de liste | 6 px | `bg-vermillion` |
 
@@ -232,14 +232,14 @@ La conversation : la question dans une bulle, la réponse sur la page.
 #### Anatomie
 
 1. Bulle de la question, à droite : `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Avatar (`Avatar.tsx`), masqué sur mobile. La figurine détourée, devant un carré arrondi clair (`--avatar-bg`) : la tête dépasse du carré par le haut, et le buste est coupé net au bas du carré, sans contour, sans fondu ni ombre. À côté des réponses, l'avatar porte le badge IA (`<Avatar ai />`) : une pastille turquoise à étincelles, la même que la pastille IA des cartes d'accueil (`--chip-2`), pour dire que c'est l'assistant qui parle, pas Anne-Sophie. Dans la barre latérale, jamais de badge : là, c'est elle. Aucun conteneur ne doit la couper.
-3. Nom de l'assistant et modèle
+2. Avatar (`Avatar.tsx`), masqué sur mobile. La figurine détourée, devant un carré arrondi clair (`--avatar-bg`) : la tête dépasse du carré par le haut, et le buste est coupé net au bas du carré, sans contour, sans fondu ni ombre. À côté des réponses, l’avatar porte le badge IA (`<Avatar ai />`) : une pastille turquoise à étincelles, la même que la pastille IA des cartes d’accueil (`--chip-2`), pour dire que c’est l’assistant qui parle, pas Anne-Sophie. Dans la barre latérale, jamais de badge : là, c’est elle. Aucun conteneur ne doit la couper.
+3. Nom de l’assistant et modèle
 4. Réponse, sans bulle
-5. Boutons d'action, puis puces de relance
+5. Boutons d’action, puis puces de relance
 
 #### États
 
-- En attente : trois carrés aux couleurs de la palette qui sautent (`thinking-dot`), et l'avatar qui se penche doucement.
+- En attente : trois carrés aux couleurs de la palette qui sautent (`thinking-dot`), et l’avatar qui se penche doucement.
 - En cours : un curseur (`caret`) après le dernier mot.
 - Interrompue : un tag neutre le signale.
 
@@ -247,19 +247,19 @@ La conversation : la question dans une bulle, la réponse sur la page.
 
 ### Cartes
 
-Une carte regroupe un contenu : coin arrondi, contour adouci, fond neutre. Dans la page, elle repose sur un simple calque de couleur, posé automatiquement : tu n'as rien à ajouter. Seules les cartes d'accueil (`card-window`) ont un double calque.
+Une carte regroupe un contenu : coin arrondi, contour adouci, fond neutre. Dans la page, elle repose sur un simple calque de couleur, posé automatiquement : tu n’as rien à ajouter. Seules les cartes d’accueil (`card-window`) ont un double calque.
 
 ```tsx
 <div className="rounded-3xl border border-line bg-elevated p-5">…</div>
 ```
 
-Dans une réponse, les petites cartes d'une grille utilisent `rounded-2xl` et `p-4`. Une carte dans une carte prend `bg-bg` pour se détacher.
+Dans une réponse, les petites cartes d’une grille utilisent `rounded-2xl` et `p-4`. Une carte dans une carte prend `bg-bg` pour se détacher.
 
 #### Carte de suggestion
 
 <!-- exemple: card-suggestion -->
 
-Une carte cliquable qui propose une question. Sa structure est fixe, ne la réinvente pas. Toute la carte est cliquable : la flèche montre qu'elle s'ouvre, elle n'est pas un second bouton. Les cartes se rangent sur deux colonnes ; une carte seule sur sa dernière ligne prend toute la largeur (`sm:col-span-2`).
+Une carte cliquable qui propose une question. Sa structure est fixe, ne la réinvente pas. Toute la carte est cliquable : la flèche montre qu’elle s’ouvre, elle n’est pas un second bouton. Les cartes se rangent sur deux colonnes ; une carte seule sur sa dernière ligne prend toute la largeur (`sm:col-span-2`).
 
 ```tsx
 <button className="card-window t-all group flex flex-col text-left">
@@ -287,7 +287,7 @@ Une carte cliquable qui propose une question. Sa structure est fixe, ne la réin
 
 Pour des principes ou des étapes qui se suivent : pastille de numéro à gauche, titre semi-gras et une ligne de texte.
 
-#### Carte d'appel à l'action
+#### Carte d’appel à l’action
 
 <!-- exemple: card-cta -->
 
@@ -296,7 +296,7 @@ Un titre et une phrase à gauche, un seul `btn-primary` à droite ; sur mobile l
 #### À éviter
 
 - Une carte colorée, ou une ombre floue.
-- Un double calque ailleurs que sur l'accueil.
+- Un double calque ailleurs que sur l’accueil.
 - Un numéro sur des cartes sans ordre entre elles.
 - Un bouton plein dans une carte de suggestion.
 
@@ -308,13 +308,13 @@ Pour comparer des éléments selon les mêmes critères.
 
 <!-- exemple: table -->
 
-Un tableau s'écrit toujours en Markdown dans la réponse : `src/components/Markdown.tsx` le met en forme (en-tête en petit libellé, filets fins, un nom de code jamais coupé ; jusqu'à trois colonnes il s'adapte à l'écran, au-delà ou si un nom de code est trop long, il défile horizontalement, et la mention « Faites défiler » l'indique jusqu'à la fin du tableau). Ne le construis pas à la main.
+Un tableau s’écrit toujours en Markdown dans la réponse : `src/components/Markdown.tsx` le met en forme (en-tête en petit libellé, filets fins, un nom de code jamais coupé ; jusqu’à trois colonnes il s’adapte à l’écran, au-delà ou si un nom de code est trop long, il défile horizontalement, et la mention « Faites défiler » l’indique jusqu’à la fin du tableau). Ne le construis pas à la main.
 
 ## Navigation
 
 ### Menu latéral
 
-L'identité, les projets et les accès rapides, toujours au même endroit.
+L’identité, les projets et les accès rapides, toujours au même endroit.
 
 #### Exemple
 
@@ -327,26 +327,26 @@ Le bouton qui replie ou ouvre le menu fait partie du composant : un menu latéra
 1. Bouton de repli : un `icon-btn` au début de la barre du haut, à gauche du titre
 2. Identité : avatar, nom, métier
 3. Bouton « Nouvelle conversation », neutre
-4. Deux dossiers repliables, « Projets professionnels » puis « Projets personnels ». Chacun a un titre (icône de dossier, nom, nombre de projets, chevron à droite) et ses projets numérotés dans leur ordre de présentation, avec leur année et leur contexte. Un seul dossier est ouvert à la fois : les projets professionnels par défaut ; le dossier du projet affiché s'ouvre de lui-même, et reste repliable à la main
-5. Accès rapides : sur une ligne, la prise de rendez-vous en `btn-primary` et l'email en bouton-icône de contact ; dessous, le CV en `btn-secondary`. Le rendez-vous ouvre le calendrier Cal.com par-dessus le portfolio (`src/lib/booking.ts`), aux couleurs du thème ; son script ne se charge qu'au premier clic.
+4. Deux dossiers repliables, « Projets professionnels » puis « Projets personnels ». Chacun a un titre (icône de dossier, nom, nombre de projets, chevron à droite) et ses projets numérotés dans leur ordre de présentation, avec leur année et leur contexte. Un seul dossier est ouvert à la fois : les projets professionnels par défaut ; le dossier du projet affiché s’ouvre de lui-même, et reste repliable à la main
+5. Accès rapides : sur une ligne, la prise de rendez-vous en `btn-primary` et l’email en bouton-icône de contact ; dessous, le CV en `btn-secondary`. Le rendez-vous ouvre le calendrier Cal.com par-dessus le portfolio (`src/lib/booking.ts`), aux couleurs du thème ; son script ne se charge qu’au premier clic. Sur mobile, où la barre latérale est repliée, le rendez-vous reste visible en bouton flottant rond (`btn-primary fab-booking`), en bas à droite, au-dessus de la zone de question.
 6. Réglages : deux sélecteurs segmentés côte à côte, la langue (FR / EN, sans icône) et le thème (Light / Dark, avec icône). Toujours les deux.
 
 #### Comportement
 
 - Sur ordinateur (à partir de 768 px) : visible par défaut, à largeur fixe. Le bouton de repli le masque et le contenu prend toute la largeur ; un second clic le rouvre.
-- Sur petit écran : fermé par défaut. Le même bouton, au même endroit, l'ouvre en tiroir qui glisse depuis la gauche. Le tiroir ne couvre jamais tout l'écran (`w-[304px] max-w-[88vw]`), avec un voile derrière lui ; il se ferme au clic sur le voile ou sur le bouton-icône de fermeture placé dans son en-tête.
+- Sur petit écran : fermé par défaut. Le même bouton, au même endroit, l’ouvre en tiroir qui glisse depuis la gauche. Le tiroir ne couvre jamais tout l’écran (`w-[304px] max-w-[88vw]`), avec un voile derrière lui ; il se ferme au clic sur le voile ou sur le bouton-icône de fermeture placé dans son en-tête.
 
 #### Accessibilité
 
-- Le bouton de repli porte un `aria-label` qui dit ce qu'il fait (ouvrir ou replier le menu).
+- Le bouton de repli porte un `aria-label` qui dit ce qu’il fait (ouvrir ou replier le menu).
 
 #### À éviter
 
-- Un menu plein écran : il fait perdre le contexte. Voir un bout de la page rappelle qu'on n'a pas changé d'écran.
+- Un menu plein écran : il fait perdre le contexte. Voir un bout de la page rappelle qu’on n’a pas changé d’écran.
 
 ### Ancres de section
 
-Dans une longue réponse, passer d'une section à l'autre sans tout faire défiler. Utilise `src/components/SectionNav.tsx`.
+Dans une longue réponse, passer d’une section à l’autre sans tout faire défiler. Utilise `src/components/SectionNav.tsx`.
 
 #### Exemple
 
@@ -356,7 +356,7 @@ Les ancres sont numérotées, car les sections se suivent. La barre reste collé
 
 ### Menu déroulant
 
-Une liste d'options qui s'ouvre sous son déclencheur : le choix du modèle, les commandes.
+Une liste d’options qui s’ouvre sous son déclencheur : le choix du modèle, les commandes.
 
 #### Exemple
 
@@ -365,18 +365,18 @@ Une liste d'options qui s'ouvre sous son déclencheur : le choix du modèle, les
 #### Anatomie
 
 1. Déclencheur : pilule neutre en contour (`border border-line bg-elevated`)
-2. Chevron à droite, qui se retourne à l'ouverture
+2. Chevron à droite, qui se retourne à l’ouverture
 3. Panneau `rounded-3xl border border-rule bg-elevated p-1.5`, sans ombre
 4. Option choisie : coche bordeaux à droite
 
 #### Accessibilité
 
-- Le déclencheur porte `aria-haspopup="listbox"` et `aria-expanded` ; l'option choisie porte `aria-selected`.
+- Le déclencheur porte `aria-haspopup="listbox"` et `aria-expanded` ; l’option choisie porte `aria-selected`.
 - Le menu se ferme au clic extérieur et à Échap.
 
 ### Onglets
 
-Un document à lire (le CV, le Design System) s'ouvre comme une page à côté de la conversation, jamais par-dessus elle. Il a son onglet dans la barre du haut, que l'on referme avec sa croix. Plusieurs documents peuvent rester ouverts en même temps. Voir `src/components/TopBar.tsx`.
+Un document à lire (le CV, le Design System) s’ouvre comme une page à côté de la conversation, jamais par-dessus elle. Il a son onglet dans la barre du haut, que l’on referme avec sa croix. Plusieurs documents peuvent rester ouverts en même temps. Voir `src/components/TopBar.tsx`.
 
 #### Exemple
 
@@ -386,19 +386,19 @@ Un document à lire (le CV, le Design System) s'ouvre comme une page à côté d
 
 1. Onglet de la conversation, avec son titre
 2. Onglet du document, avec un libellé court
-3. Croix de fermeture, dans l'onglet du document
+3. Croix de fermeture, dans l’onglet du document
 4. Action du document à droite de la barre (télécharger), à la place du niveau de détail
 
 #### Comportement
 
-- L'onglet actif a un fond neutre (`bg-surface-2 text-ink`) ; l'autre est en `text-muted`.
-- Cliquer sur l'onglet de la conversation y revient sans fermer le document ; la croix le ferme et revient à la conversation.
-- Tant qu'un document est affiché, la zone de saisie est masquée.
+- L’onglet actif a un fond neutre (`bg-surface-2 text-ink`) ; l’autre est en `text-muted`.
+- Cliquer sur l’onglet de la conversation y revient sans fermer le document ; la croix le ferme et revient à la conversation.
+- Tant qu’un document est affiché, la zone de saisie est masquée.
 
 #### À éviter
 
-- Ouvrir un document dans une fenêtre par-dessus la page : le portfolio n'a pas de fenêtre modale.
-- Mettre le prototype dans un onglet : conçu pour 1280 px de large, il s'ouvre en plein écran.
+- Ouvrir un document dans une fenêtre par-dessus la page : le portfolio n’a pas de fenêtre modale.
+- Mettre le prototype dans un onglet : conçu pour 1280 px de large, il s’ouvre en plein écran.
 - Une fenêtre pour écrire un email : le bouton de contact ouvre directement la messagerie de la personne (`mailto:`).
 
 #### Accessibilité
@@ -409,7 +409,7 @@ Un document à lire (le CV, le Design System) s'ouvre comme une page à côté d
 
 ### Zone de saisie
 
-Le point d'entrée de la conversation : une barre en pilule posée sur un socle olive. Voir `src/components/PromptInput.tsx`.
+Le point d’entrée de la conversation : une barre en pilule posée sur un socle olive. Voir `src/components/PromptInput.tsx`.
 
 #### Exemple
 
@@ -420,19 +420,19 @@ Le point d'entrée de la conversation : une barre en pilule posée sur un socle 
 1. Conteneur `prompt-bar rounded-[28px] border border-line bg-elevated`
 2. Bouton des commandes, neutre (`bg-surface-2 text-ink`)
 3. Champ de texte, sans contour
-4. Bouton d'envoi, rond vermillon plein
+4. Bouton d’envoi, rond vermillon plein
 
 #### États
 
-- Vide : l'envoi est désactivé.
+- Vide : l’envoi est désactivé.
 - Focus : le contour du conteneur se renforce (`focus-within:border-rule`).
-- Pendant une réponse : l'envoi devient Stop.
+- Pendant une réponse : l’envoi devient Stop.
 
 ## Données
 
 ### Chiffres clés
 
-Une tuile par chiffre : le chiffre en grand, ce qu'il mesure en dessous.
+Une tuile par chiffre : le chiffre en grand, ce qu’il mesure en dessous.
 
 #### Exemple
 
@@ -458,7 +458,7 @@ Une tuile par chiffre : le chiffre en grand, ce qu'il mesure en dessous.
 
 ### Comparaison avant / après
 
-Deux versions d'un même écran, superposées, avec une séparation que l'on fait glisser pour passer de l'une à l'autre.
+Deux versions d’un même écran, superposées, avec une séparation que l’on fait glisser pour passer de l’une à l’autre.
 
 #### Exemple
 
@@ -469,7 +469,7 @@ Deux versions d'un même écran, superposées, avec une séparation que l'on fai
 1. Les deux images, cadrées de la même façon
 2. Un tag « Avant » à gauche, un tag « Après » à droite
 3. La séparation et sa poignée ronde, en neutre foncé
-4. Une légende sous l'image
+4. Une légende sous l’image
 
 #### À faire
 
@@ -478,7 +478,7 @@ Deux versions d'un même écran, superposées, avec une séparation que l'on fai
 #### À éviter
 
 - Colorer la poignée : elle se déplace, elle ne déclenche rien.
-- Comparer deux écrans sans rapport : la séparation n'aurait plus de sens.
+- Comparer deux écrans sans rapport : la séparation n’aurait plus de sens.
 
 #### Accessibilité
 
@@ -487,19 +487,19 @@ Deux versions d'un même écran, superposées, avec une séparation que l'on fai
 
 ### Maquette défilante
 
-Une maquette de page entière est trop haute pour être montrée d'un bloc. Elle s'affiche dans un cadre à hauteur fixe, que l'on fait défiler comme la vraie page.
+Une maquette de page entière est trop haute pour être montrée d’un bloc. Elle s’affiche dans un cadre à hauteur fixe, que l’on fait défiler comme la vraie page.
 
 #### Anatomie
 
 1. Un cadre à hauteur fixe (`h-[460px] overflow-y-auto`), au contour fin
-2. L'image entière à l'intérieur, à la largeur du cadre
+2. L’image entière à l’intérieur, à la largeur du cadre
 3. Une légende sous le cadre
 4. Pour un écran mobile : un cadre étroit, au format téléphone, à côté du cadre ordinateur
 
 #### À éviter
 
 - Réduire la maquette pour la faire tenir : elle deviendrait illisible.
-- Un cadre sans légende : rien n'indiquerait qu'il se fait défiler.
+- Un cadre sans légende : rien n’indiquerait qu’il se fait défiler.
 
 #### Accessibilité
 
@@ -507,7 +507,7 @@ Une maquette de page entière est trop haute pour être montrée d'un bloc. Elle
 
 ### Problème et réponse
 
-Une décision de conception dans une étude de cas : le besoin de la cible, la réponse apportée, et les écrans qui la prouvent. Le lecteur lit la raison avant de voir l'écran.
+Une décision de conception dans une étude de cas : le besoin de la cible, la réponse apportée, et les écrans qui la prouvent. Le lecteur lit la raison avant de voir l’écran.
 
 #### Anatomie
 
@@ -519,7 +519,7 @@ Une décision de conception dans une étude de cas : le besoin de la cible, la r
 #### À faire
 
 - Une seule décision par carte, et un titre de section au-dessus qui la nomme.
-- Dire dans la réponse ce qui n'est pas maquetté, plutôt que de le laisser chercher.
+- Dire dans la réponse ce qui n’est pas maquetté, plutôt que de le laisser chercher.
 
 #### À éviter
 
@@ -538,6 +538,6 @@ Qui fait quoi, étape par étape, et où ça coince. Utilise `src/components/Flo
 
 1. Étapes numérotées, reliées par un filet vertical
 2. Petites cartes : une action par acteur
-3. Tag d'acteur : seule l'IA est colorée, les autres acteurs sont neutres
-4. Frictions en tags orange, sous l'étape concernée
-5. Sélecteur avant / après s'il y a deux parcours
+3. Tag d’acteur : seule l’IA est colorée, les autres acteurs sont neutres
+4. Frictions en tags orange, sous l’étape concernée
+5. Sélecteur avant / après s’il y a deux parcours

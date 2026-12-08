@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAnswerText } from '../data/knowledgeBase';
+import { prefersReducedMotion } from '../lib/a11y';
 import { matchIntent, splitWords } from '../lib/matcher';
 import type { Lang, Message, ModelId } from '../types';
 
@@ -17,14 +18,22 @@ export interface StreamState {
  * État de la conversation + streaming mot-par-mot.
  * Les messages ne stockent que des références d'intention : le texte est
  * résolu au rendu, ce qui permet de traduire instantanément toute la conversation.
+ * Si la personne a demandé à réduire les animations, la réponse s'affiche d'un coup.
  */
 export function useChat(lang: Lang, model: ModelId) {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [stream, setStream] = useState<StreamState | null>(null);
+  const [stream, setStreamState] = useState<StreamState | null>(null);
+  // Copie synchrone du streaming : les minuteurs la lisent sans passer par un updater
+  const streamRef = useRef<StreamState | null>(null);
   const timer = useRef<number>();
   const seq = useRef(0);
   const langRef = useRef(lang);
   langRef.current = lang;
+
+  const setStream = (s: StreamState | null) => {
+    streamRef.current = s;
+    setStreamState(s);
+  };
 
   const clearTimer = () => {
     window.clearTimeout(timer.current);
@@ -45,17 +54,22 @@ export function useChat(lang: Lang, model: ModelId) {
       ]);
       setStream({ id: aid, count: 0 });
       timer.current = window.setTimeout(() => {
+        if (prefersReducedMotion()) {
+          setStream(null);
+          return;
+        }
+        // Longueur calculée une fois par réponse, pas à chaque mot
+        const total = splitWords(getAnswerText(intentId, langRef.current, model)).length;
         timer.current = window.setInterval(() => {
-          setStream((s) => {
-            if (!s || s.id !== aid) return s;
-            const total = splitWords(getAnswerText(intentId, langRef.current, model)).length;
-            const next = s.count + WORDS_PER_TICK;
-            if (next >= total) {
-              clearTimer();
-              return null;
-            }
-            return { id: aid, count: next };
-          });
+          const s = streamRef.current;
+          if (!s || s.id !== aid) return;
+          const next = s.count + WORDS_PER_TICK;
+          if (next >= total) {
+            clearTimer();
+            setStream(null);
+          } else {
+            setStream({ id: aid, count: next });
+          }
         }, TICK_MS);
       }, THINKING_MS);
     },
@@ -77,14 +91,11 @@ export function useChat(lang: Lang, model: ModelId) {
 
   const stop = useCallback(() => {
     clearTimer();
-    setStream((s) => {
-      if (s) {
-        setMessages((prev) =>
-          prev.map((m) => (m.id === s.id && m.role === 'assistant' ? { ...m, stoppedAt: s.count } : m)),
-        );
-      }
-      return null;
-    });
+    const s = streamRef.current;
+    if (s) {
+      setMessages((prev) => prev.map((m) => (m.id === s.id && m.role === 'assistant' ? { ...m, stoppedAt: s.count } : m)));
+    }
+    setStream(null);
   }, []);
 
   const reset = useCallback(() => {

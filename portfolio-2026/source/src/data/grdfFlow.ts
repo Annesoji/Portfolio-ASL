@@ -3,7 +3,7 @@ import type { FlowBoardData } from './covenantFlow';
 
 /**
  * Parcours du lecteur sur la plateforme GRDF, avant et après la refonte.
- * « Avant » reprend la carte d'expérience réalisée par Anne-Sophie sur l'ancienne plateforme Act4Gaz
+ * « Avant » reprend la carte d’expérience réalisée par Anne-Sophie sur l’ancienne plateforme Act4Gaz
  * (persona Julien, étapes, verbatims). « Après » décrit ce que montrent ses maquettes.
  */
 const l = (fr: string, en: string): Localized => ({ fr, en });
@@ -73,7 +73,7 @@ export const grdfBoard: FlowBoardData = {
           title: l('Les contenus', 'Content'),
           nodes: [
             { actor: 'human', label: l('Choisit une thématique', 'Chooses a topic') },
-            { actor: 'human', label: l('Filtre par format : à lire, à écouter, à voir', 'Filters by format: to read, to listen, to watch') },
+            { actor: 'human', label: l('Filtre par format\u00a0: à lire, à écouter, à voir', 'Filters by format: to read, to listen, to watch') },
           ],
         },
         {
@@ -98,8 +98,8 @@ const FIGMA_FILE = 'bRCddnUzlotCFXHBfThuI1/Portfolio-file';
 const FIGMA_QUERY = 'node-id=7-43622&page-id=2%3A1791&starting-point-node-id=50%3A122678';
 
 /**
- * Prototype Figma, intégré dans la page en version mobile, sans l'interface de Figma autour.
- * Il ne s'affiche que si le fichier Figma est partagé en lecture publique.
+ * Prototype Figma, intégré dans la page en version mobile, sans l’interface de Figma autour.
+ * Il ne s’affiche que si le fichier Figma est partagé en lecture publique.
  */
 export const GRDF_PROTOTYPE = `https://embed.figma.com/proto/${FIGMA_FILE}?${FIGMA_QUERY}&scaling=scale-down-width&content-scaling=fixed&embed-host=portfolio-asl&footer=false&viewport-controls=false&device-frame=false`;
 
@@ -120,7 +120,7 @@ export const grdfStrings: Localized<{
   fr: {
     protoEyebrow: 'Prototype · version mobile',
     ctaTitle: 'Essayez la plateforme',
-    ctaText: 'Le prototype est navigable ici : touchez les boutons comme sur un téléphone. La plateforme a été conçue mobile first, c’est donc cette version que vous voyez. Le chargement peut prendre quelques secondes.',
+    ctaText: 'Le prototype est navigable ici\u00a0: touchez les boutons comme sur un téléphone. La plateforme a été conçue mobile first, c’est donc cette version que vous voyez. Le chargement peut prendre quelques secondes.',
     open: 'Voir le prototype',
     site: 'Voir le site en ligne',
     openFigma: 'Ouvrir dans Figma',

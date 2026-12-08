@@ -174,7 +174,8 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
       out.push(
         <h3
           key={key++}
-          id={anchorPrefix ? `${anchorPrefix}-s${heading++}` : undefined}
+          // Seuls les titres ### portent une ancre : ce sont eux que liste la barre de navigation
+          id={anchorPrefix && h[1].length === 3 ? `${anchorPrefix}-s${heading++}` : undefined}
           className="answer-title scroll-mt-16 mb-2 mt-7 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] first:mt-0"
         >
           {inline(h[2])}
@@ -200,8 +201,9 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
           <ol key={key++} className="my-3 space-y-2">
             {items.map((it, j) => (
               <li key={j} className="flex gap-3 leading-relaxed">
-                <span className="w-6 shrink-0 font-display text-[0.85rem] font-medium italic leading-[1.9] text-accent-text">
-                  0{j + 1}
+                {/* Le numéro visible double celui de la liste : il est masqué aux lecteurs d'écran */}
+                <span aria-hidden className="w-6 shrink-0 font-display text-[0.85rem] font-medium italic leading-[1.9] text-accent-text">
+                  {String(j + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0">{inline(it)}</span>
               </li>

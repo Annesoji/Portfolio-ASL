@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Download } from 'lucide-react';
+import { CalendarDays, Download } from 'lucide-react';
 import ChatMessage from './components/ChatMessage';
 import PromptInput from './components/PromptInput';
 import PrototypeViewer from './components/PrototypeViewer';
@@ -23,6 +23,7 @@ import { useChat } from './hooks/useChat';
 import { useLang } from './hooks/useLang';
 import { useTheme } from './hooks/useTheme';
 import { openBooking } from './lib/booking';
+import { LangContext, setInert, useMedia } from './lib/a11y';
 import type { ActionId, ModelId } from './types';
 
 /** Documents qui s'ouvrent dans un onglet, à côté de la conversation. */
@@ -48,6 +49,34 @@ export default function App() {
   const chat = useChat(lang, model);
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+  const mainRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const isDesktop = useMedia('(min-width: 768px)');
+  const [announce, setAnnounce] = useState('');
+
+  // Les visuels des études de cas se préchargent quand le navigateur n'a rien d'autre à faire
+  useEffect(() => {
+    const load = () => void import('./components/CaseVisuals');
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(load);
+    else window.setTimeout(load, 2000);
+  }, []);
+
+  // Fin d'une réponse : une annonce courte pour les lecteurs d'écran (le texte, lui, s'écrit sans être lu mot à mot)
+  const wasStreaming = useRef(false);
+  useEffect(() => {
+    if (wasStreaming.current && !chat.isStreaming) setAnnounce(t.answerReady);
+    if (chat.isStreaming) setAnnounce('');
+    wasStreaming.current = chat.isStreaming;
+  }, [chat.isStreaming, t.answerReady]);
+
+  // Tiroir mobile ouvert : le reste de la page devient inerte ; à la fermeture, le focus revient au bouton menu
+  const drawerWasOpen = useRef(false);
+  useEffect(() => {
+    setInert(mainRef.current, drawerOpen && !isDesktop);
+    if (drawerWasOpen.current && !drawerOpen && !isDesktop) menuButton.current?.focus();
+    drawerWasOpen.current = drawerOpen;
+  }, [drawerOpen, isDesktop]);
 
   // Auto-scroll tant que l'utilisateur reste en bas de la conversation
   useEffect(() => {
@@ -57,7 +86,17 @@ export default function App() {
     else if (stick.current) el.scrollTop = el.scrollHeight;
   }, [chat.messages, chat.stream]);
 
-  // L'adresse suit l'onglet Design System
+  // L'adresse suit l'onglet Design System, et l'onglet suit l'adresse (lien collé, retour arrière)
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash === DS_HASH) {
+        setDocs((d) => (d.includes('ds') ? d : [...d, 'ds']));
+        setView('ds');
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   useEffect(() => {
     const url = view === 'ds' ? DS_HASH : window.location.pathname + window.location.search;
     window.history.replaceState(null, '', url);
@@ -82,17 +121,19 @@ export default function App() {
   const openPrototype = useCallback((id: 'covenant') => setPrototype(id), []);
   const closePrototype = useCallback(() => setPrototype(null), []);
 
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
   /** Écrire à Anne-Sophie ouvre directement la messagerie de la personne. */
-  const openEmail = () => {
+  const openEmail = useCallback(() => {
     setDrawerOpen(false);
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(t.emailSubject)}`;
-  };
+  }, [t.emailSubject]);
 
   /** Prendre rendez-vous ouvre le calendrier Cal.com d'Anne-Sophie par-dessus le portfolio. */
-  const openBookingModal = () => {
+  const openBookingModal = useCallback(() => {
     setDrawerOpen(false);
     openBooking({ lang, theme });
-  };
+  }, [lang, theme]);
 
   const newChat = () => {
     chat.reset();
@@ -120,13 +161,20 @@ export default function App() {
     chat.askText(text);
   };
 
-  const askIntent = (id: string) => {
-    setView('chat');
-    stick.current = true;
-    chat.askIntent(id);
-  };
+  const chatAskIntent = chat.askIntent;
+  const askIntent = useCallback(
+    (id: string) => {
+      setView('chat');
+      stick.current = true;
+      chatAskIntent(id);
+    },
+    [chatAskIntent],
+  );
 
-  const onAction = (a: ActionId) => (a === 'cv' ? openCV() : a === 'booking' ? openBookingModal() : openEmail());
+  const onAction = useCallback(
+    (a: ActionId) => (a === 'cv' ? openCV() : a === 'booking' ? openBookingModal() : openEmail()),
+    [openCV, openBookingModal, openEmail],
+  );
 
   const first = chat.messages[0];
   const sessionTitle = activeProject
@@ -138,7 +186,16 @@ export default function App() {
   const docLabel: Record<DocId, string> = { cv: t.cv.tab, ds: dsStrings[lang].title };
 
   return (
+    <LangContext.Provider value={lang}>
     <div className="app-frame relative flex h-dvh overflow-hidden bg-bg text-ink">
+      {/* Lien d'évitement : au clavier, on va droit au contenu sans traverser la barre latérale */}
+      <a href="#main" className="skip-link">
+        {t.skipToContent}
+      </a>
+      {/* Annonces pour les lecteurs d'écran (fin de réponse) */}
+      <p role="status" className="sr-only">
+        {announce}
+      </p>
       <Sidebar
         t={t}
         lang={lang}
@@ -146,7 +203,7 @@ export default function App() {
         open={drawerOpen}
         collapsed={collapsed}
         activeProject={view === 'chat' ? activeProject : null}
-        onClose={() => setDrawerOpen(false)}
+        onClose={closeDrawer}
         onNew={newChat}
         onProject={openProject}
         onDesignSystem={openDesignSystem}
@@ -158,13 +215,14 @@ export default function App() {
         setTheme={setTheme}
       />
 
-      <main className="app-page relative z-10 flex min-w-0 flex-1 flex-col">
+      <main ref={mainRef} id="main" tabIndex={-1} className="app-page relative z-10 flex min-w-0 flex-1 flex-col outline-none">
         <TopBar
           t={t}
           title={sessionTitle}
           model={model}
           setModel={setModel}
           onMenu={() => setDrawerOpen(true)}
+          menuButtonRef={menuButton}
           onToggleSidebar={() => setCollapsed((c) => !c)}
           chatActive={view === 'chat'}
           onSelectChat={() => setView('chat')}
@@ -200,7 +258,10 @@ export default function App() {
             ) : chat.messages.length === 0 ? (
               <WelcomeScreen lang={lang} t={t} onPick={askIntent} />
             ) : (
-              <div role="log" className="mx-auto w-full max-w-3xl space-y-7 px-4 py-8 sm:px-6">
+              <section aria-labelledby="chat-heading" className="mx-auto w-full max-w-3xl space-y-7 px-4 pb-24 pt-8 sm:px-6 md:pb-8">
+                <h1 id="chat-heading" className="sr-only">
+                  {t.chatHeading}
+                </h1>
                 {chat.messages.map((m, i) => (
                   <ChatMessage
                     key={m.id}
@@ -215,12 +276,24 @@ export default function App() {
                     onOpenDesignSystem={openDesignSystem}
                   />
                 ))}
-              </div>
+              </section>
             )}
           </div>
         )}
 
         {view === 'chat' && <PromptInput t={t} isStreaming={chat.isStreaming} onSend={send} onStop={chat.stop} />}
+
+        {/* Sur mobile, la prise de rendez-vous reste à portée de pouce, au-dessus de la zone de question */}
+        {view !== 'ds' && (
+          <button
+            onClick={openBookingModal}
+            aria-label={t.bookCall}
+            title={t.bookCall}
+            className={`btn-primary fab-booking md:hidden ${view === 'chat' ? 'bottom-[88px]' : 'bottom-5'}`}
+          >
+            <CalendarDays size={20} strokeWidth={2.25} aria-hidden />
+          </button>
+        )}
       </main>
 
       {prototype && (
@@ -235,5 +308,6 @@ export default function App() {
         />
       )}
     </div>
+    </LangContext.Provider>
   );
 }

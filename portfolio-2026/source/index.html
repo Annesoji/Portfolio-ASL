@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Portfolio interactif d'Anne-Sophie Leroy — Product Designer UX/UI, Design Ops & AI Workflows." />
     <title>Anne-Sophie Leroy — Product Designer · AI & Design Ops</title>
+    <!-- Thème et langue enregistrés, appliqués avant le premier affichage : pas de flash clair en mode sombre -->
+    <script>
+      try {
+        var t = localStorage.getItem('asl-theme');
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        var l = localStorage.getItem('asl-lang');
+        if (l === 'fr' || l === 'en') document.documentElement.lang = l;
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/png" href="./favicon.png" />
-    <link rel="apple-touch-icon" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   </head>
   <body>
     <div id="root"></div>

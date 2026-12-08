@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDownToLine, CalendarDays, ChevronDown, Folder, FolderOpen, Linkedin, Mail, Moon, Phone, Plus, Sun, X } from 'lucide-react';
 import type { UIStrings } from '../data/i18n';
 import { contact, personalProjects, projects } from '../data/profile';
 import type { Lang, Theme } from '../types';
+import { setInert, useMedia } from '../lib/a11y';
 import Avatar from './Avatar';
 import NewTabHint from './NewTabHint';
 
@@ -36,7 +37,7 @@ function Segmented<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { value: T; label: React.ReactNode; aria: string }[];
+  options: { value: T; label: React.ReactNode }[];
   onChange: (v: T) => void;
 }) {
   return (
@@ -46,7 +47,6 @@ function Segmented<T extends string>({
           key={o.value}
           onClick={() => onChange(o.value)}
           aria-pressed={value === o.value}
-          aria-label={o.aria}
           className={`t-all flex flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-semibold ${
             value === o.value ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
           }`}
@@ -155,6 +155,21 @@ export default function Sidebar(p: Props) {
     })),
   ];
 
+  // Une barre masquée (tiroir fermé sur mobile, barre repliée sur ordinateur) sort du parcours clavier
+  // et des lecteurs d'écran ; à l'ouverture du tiroir, le focus va sur son bouton de fermeture.
+  const isDesktop = useMedia('(min-width: 768px)');
+  const hidden = isDesktop ? p.collapsed : !p.open;
+  const asideRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => setInert(asideRef.current, hidden), [hidden]);
+  useEffect(() => {
+    if (isDesktop || !p.open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && p.onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isDesktop, p.open, p.onClose]);
+
   return (
     <>
       {/* Overlay mobile */}
@@ -164,6 +179,7 @@ export default function Sidebar(p: Props) {
         className={`t-all fixed inset-0 z-30 bg-[var(--overlay)] md:hidden ${p.open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       />
       <aside
+        ref={asideRef}
         aria-label="Navigation"
         data-collapsed={p.collapsed ? 'true' : undefined}
         className={`app-sidebar t-all fixed inset-y-0 left-0 z-40 flex w-[304px] max-w-[88vw] shrink-0 flex-col border-r border-line bg-sidebar md:relative md:z-10 md:max-w-none ${
@@ -186,7 +202,7 @@ export default function Sidebar(p: Props) {
                 ))}
               </p>
             </div>
-            <button onClick={p.onClose} aria-label={t.closeMenu} className="icon-btn md:hidden">
+            <button ref={closeRef} onClick={p.onClose} aria-label={t.closeMenu} className="icon-btn md:hidden">
               <X size={18} aria-hidden />
             </button>
           </div>
@@ -257,8 +273,9 @@ export default function Sidebar(p: Props) {
               value={lang}
               onChange={p.setLang}
               options={[
-                { value: 'fr', label: 'FR', aria: 'Français' },
-                { value: 'en', label: 'EN', aria: 'English' },
+                // Le code visible est lu, suivi du nom complet de la langue, dans sa propre langue
+                { value: 'fr', label: <>FR<span className="sr-only" lang="fr">, Français</span></> },
+                { value: 'en', label: <>EN<span className="sr-only" lang="en">, English</span></> },
               ]}
             />
             <Segmented
@@ -266,8 +283,9 @@ export default function Sidebar(p: Props) {
               value={p.theme}
               onChange={p.setTheme}
               options={[
-                { value: 'light', label: <>{t.light} <Sun size={12} className="text-vermillion" aria-hidden /></>, aria: t.light },
-                { value: 'dark', label: <>{t.dark} <Moon size={12} className="text-vermillion" aria-hidden /></>, aria: t.dark },
+                // « Light » et « Dark » restent en anglais dans les deux langues : on le signale aux lecteurs d'écran
+                { value: 'light', label: <><span lang="en">{t.light}</span> <Sun size={12} className="text-vermillion" aria-hidden /></> },
+                { value: 'dark', label: <><span lang="en">{t.dark}</span> <Moon size={12} className="text-vermillion" aria-hidden /></> },
               ]}
             />
           </div>

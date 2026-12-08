@@ -2,15 +2,15 @@ import { ArrowDown, ArrowRight, FileText, Folder, Link2, RefreshCw } from 'lucid
 import type { Lang, Localized } from '../types';
 
 /**
- * Schéma « organisation cross team » : comment le dépôt UX nourrit l'IA et les développeurs.
- * Repris de la slide conçue par Anne-Sophie pour le retour d'expérience de son équipe.
+ * Schéma « organisation cross team » : comment le dépôt UX nourrit l’IA et les développeurs.
+ * Repris de la slide conçue par Anne-Sophie pour le retour d’expérience de son équipe.
  */
 
 const ENTRY: Localized<{ kicker: string; title: string; goal: string; parts: { title: string; detail: string }[] }> = {
   fr: {
     kicker: 'Dépôt UX · Design',
     title: 'Le fichier d’entrée de toutes les règles IA',
-    goal: 'Objectif : que l’IA sache où chercher, sans charger tout le dépôt.',
+    goal: 'Objectif\u00a0: que l’IA sache où chercher, sans charger tout le dépôt.',
     parts: [
       { title: 'Rôle & mission de l’IA', detail: 'Rôle, missions, posture' },
       { title: 'Normes & formats de fichiers', detail: 'Guidelines de composants, tokens, branches' },
@@ -78,7 +78,7 @@ export default function RepoMap({ lang }: { lang: Lang }) {
   return (
     <figure className="my-5 overflow-hidden rounded-3xl border border-line bg-elevated">
       <div className="grid grid-cols-1 sm:grid-cols-2">
-        {/* Le fichier d'entrée */}
+        {/* Le fichier d’entrée */}
         <div className="border-b border-line p-5 sm:border-b-0 sm:border-r">
           <p className="eyebrow text-muted">{e.kicker}</p>
           <p className="mt-2 inline-flex items-center gap-2 font-mono text-sm font-semibold text-accent-text">
@@ -99,7 +99,7 @@ export default function RepoMap({ lang }: { lang: Lang }) {
           <p className="mt-4 border-t border-line pt-3 text-[12px] font-medium leading-snug text-olive-text">{e.goal}</p>
         </div>
 
-        {/* L'arborescence */}
+        {/* L’arborescence */}
         <div className="p-5">
           <p className="eyebrow text-muted">{f.tree}</p>
           <ul className="mt-3 space-y-3">

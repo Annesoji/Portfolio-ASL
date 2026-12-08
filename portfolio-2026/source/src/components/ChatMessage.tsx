@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, memo, Suspense, type ComponentType, type ReactNode } from 'react';
 import { ArrowUpRight, CalendarDays, FileText, LayoutGrid, Mail, Play, Square } from 'lucide-react';
 import { dsStrings } from '../data/dsStrings';
 import { covenantBoard, flowStrings } from '../data/covenantFlow';
@@ -8,15 +8,41 @@ import { getAnswerText, getIntent } from '../data/knowledgeBase';
 import type { UIStrings } from '../data/i18n';
 import { splitWords } from '../lib/matcher';
 import type { ActionId, Lang, Message } from '../types';
-import FlowBoard from './FlowBoard';
 import Markdown from './Markdown';
 import Avatar from './Avatar';
-import RepoMap from './RepoMap';
-import { BloomScreens, BloomShot, FigureTiles, PrincipleCards, GrdfCompare, GrdfGallery, GrdfPrototype, RebrandScreens, RebrandShot, RelaySteps, RoleCards, SkillLessons, SkillTest, VitalizDecision, VitalizePrototype, VitalizeShot } from './CaseVisuals';
+import { scrollBehavior } from '../lib/a11y';
 import SectionNav, { type SectionLink } from './SectionNav';
 
 // L'aperçu du skill embarque ses fichiers : il ne se charge que dans la réponse qui le montre.
 const SkillPreview = lazy(() => import('./SkillPreview'));
+
+// Les visuels des études de cas ne servent que dans ces réponses : ils ne pèsent pas sur l'accueil.
+// App les précharge quand le navigateur est inactif, pour qu'ils soient prêts au premier clic.
+type CaseModule = typeof import('./CaseVisuals');
+function fromCase<P extends object>(pick: (m: CaseModule) => ComponentType<P>) {
+  return lazy(() => import('./CaseVisuals').then((m) => ({ default: pick(m) })));
+}
+const FlowBoard = lazy(() => import('./FlowBoard'));
+const RepoMap = lazy(() => import('./RepoMap'));
+const BloomScreens = fromCase((m) => m.BloomScreens);
+const BloomShot = fromCase((m) => m.BloomShot);
+const FigureTiles = fromCase((m) => m.FigureTiles);
+const PrincipleCards = fromCase((m) => m.PrincipleCards);
+const GrdfCompare = fromCase((m) => m.GrdfCompare);
+const GrdfGallery = fromCase((m) => m.GrdfGallery);
+const GrdfPrototype = fromCase((m) => m.GrdfPrototype);
+const RebrandScreens = fromCase((m) => m.RebrandScreens);
+const RebrandShot = fromCase((m) => m.RebrandShot);
+const RelaySteps = fromCase((m) => m.RelaySteps);
+const RoleCards = fromCase((m) => m.RoleCards);
+const SkillLessons = fromCase((m) => m.SkillLessons);
+const SkillTest = fromCase((m) => m.SkillTest);
+const VitalizDecision = fromCase((m) => m.VitalizDecision);
+const VitalizePrototype = fromCase((m) => m.VitalizePrototype);
+const VitalizeShot = fromCase((m) => m.VitalizeShot);
+
+/** Chaque visuel charge à son rythme, sans bloquer le texte de la réponse. */
+const lazyBlock = (node: ReactNode) => <Suspense fallback={null}>{node}</Suspense>;
 
 interface Props {
   message: Message;
@@ -31,12 +57,13 @@ interface Props {
   onOpenDesignSystem: () => void;
 }
 
-export default function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollowUp, onOpenPrototype, onOpenDesignSystem }: Props) {
+function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollowUp, onOpenPrototype, onOpenDesignSystem }: Props) {
   if (message.role === 'user') {
     const text = message.text ?? getIntent(message.questionOf ?? '').question[lang];
     return (
       <div className="rise flex justify-end">
         <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-[15px] leading-relaxed text-bubble-fg">
+          <span className="sr-only">{t.you}{lang === 'fr' ? '\u00a0: ' : ': '}</span>
           {text}
         </div>
       </div>
@@ -56,7 +83,7 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
 
   // Le parcours est inséré dans le texte (ligne [[flow]]) ; à défaut, il ouvre la réponse
   const flowInText = full.includes('[[flow]]');
-  const flowBoard = intent.flow ? (
+  const flowBoard = intent.flow ? lazyBlock(
     <FlowBoard
       id={`${message.id}-flow`}
       lang={lang}
@@ -65,10 +92,10 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
         intent.flow === 'covenant'
           ? { label: flowStrings[lang].open, onClick: () => onOpenPrototype('covenant') }
           : intent.flow === 'grdf'
-            ? { label: grdfStrings[lang].open, onClick: () => document.getElementById(`${message.id}-proto`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+            ? { label: grdfStrings[lang].open, onClick: () => document.getElementById(`${message.id}-proto`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }) }
             : undefined
       }
-    />
+    />,
   ) : null;
 
   // Barre d'ancres : parcours, titres de la réponse, puis prototype
@@ -76,7 +103,7 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
   const sections: SectionLink[] = intent.anchors
     ? [
         ...(intent.flow && !flowInText ? [{ id: `${message.id}-flow`, label: intent.flow === 'covenant' ? fs.navFlow : fs.navUxFlow }] : []),
-        ...[...full.matchAll(/^###\s+(.+)$/gm)].map((m, i) => ({ id: `${message.id}-s${i}`, label: m[1] })),
+        ...[...full.matchAll(/^###\s+(.+)$/gm)].map((m, i) => ({ id: `${message.id}-s${i}`, label: m[1].replace(/[*_`=]/g, '') })),
         ...(intent.attachment === 'covenant' || intent.attachment === 'grdf' || intent.attachment === 'vitalize' ? [{ id: `${message.id}-proto`, label: fs.navProto }] : []),
       ]
     : [];
@@ -98,43 +125,44 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
         {!flowInText && !thinking && flowBoard}
 
         {thinking ? (
-          <div className="flex h-7 items-center gap-1.5" role="status" aria-label={t.thinking}>
+          <div className="flex h-7 items-center gap-1.5" role="status">
+            <span className="sr-only">{t.thinking}</span>
             {[0, 1, 2].map((d) => (
-              <span key={d} className="thinking-dot" style={{ animationDelay: `${d * 0.16}s` }} />
+              <span key={d} className="thinking-dot" style={{ animationDelay: `${d * 0.16}s` }} aria-hidden />
             ))}
           </div>
         ) : (
-          <div aria-live={streaming ? 'off' : 'polite'}>
+          <div>
             <Markdown
               text={visible}
               anchorPrefix={intent.anchors ? message.id : undefined}
               embeds={{
                 flow: flowBoard,
-                'grdf-compare': <GrdfCompare lang={lang} />,
-                'grdf-persona': <GrdfGallery lang={lang} set="persona" />,
-                'grdf-map': <GrdfGallery lang={lang} set="map" />,
-                'grdf-moodboard': <GrdfGallery lang={lang} set="moodboard" />,
-                'grdf-screens': <GrdfGallery lang={lang} set="screens" />,
-                'rebrand-logo': <RebrandShot lang={lang} shot="logo" />,
-                'rebrand-hero': <RebrandShot lang={lang} shot="hero" />,
-                'rebrand-screens': <RebrandScreens lang={lang} />,
-                'vitaliz-decision-1': <VitalizDecision lang={lang} n={0} />,
-                'vitaliz-decision-2': <VitalizDecision lang={lang} n={1} />,
-                'vitaliz-decision-3': <VitalizDecision lang={lang} n={2} />,
-                'vitalize-persona': <VitalizeShot lang={lang} shot="persona" />,
-                'vitalize-map': <VitalizeShot lang={lang} shot="map" />,
-                'vitalize-brand': <VitalizeShot lang={lang} shot="brand" />,
-                'vitalize-shop': <VitalizeShot lang={lang} shot="shop" />,
-                'bloombar-hero': <BloomShot lang={lang} shot="hero" />,
-                'bloombar-box': <BloomShot lang={lang} shot="box" />,
-                'bloombar-screens': <BloomScreens lang={lang} />,
-                'repo-map': <RepoMap lang={lang} />,
-                'bnp-figures': <FigureTiles lang={lang} />,
-                'ds-principles': <PrincipleCards lang={lang} />,
-                'team-roles': <RoleCards lang={lang} />,
-                relay: <RelaySteps lang={lang} />,
-                'skill-test': <SkillTest lang={lang} />,
-                'skill-lessons': <SkillLessons lang={lang} />,
+                'grdf-compare': lazyBlock(<GrdfCompare lang={lang} />),
+                'grdf-persona': lazyBlock(<GrdfGallery lang={lang} set="persona" />),
+                'grdf-map': lazyBlock(<GrdfGallery lang={lang} set="map" />),
+                'grdf-moodboard': lazyBlock(<GrdfGallery lang={lang} set="moodboard" />),
+                'grdf-screens': lazyBlock(<GrdfGallery lang={lang} set="screens" />),
+                'rebrand-logo': lazyBlock(<RebrandShot lang={lang} shot="logo" />),
+                'rebrand-hero': lazyBlock(<RebrandShot lang={lang} shot="hero" />),
+                'rebrand-screens': lazyBlock(<RebrandScreens lang={lang} />),
+                'vitaliz-decision-1': lazyBlock(<VitalizDecision lang={lang} n={0} />),
+                'vitaliz-decision-2': lazyBlock(<VitalizDecision lang={lang} n={1} />),
+                'vitaliz-decision-3': lazyBlock(<VitalizDecision lang={lang} n={2} />),
+                'vitalize-persona': lazyBlock(<VitalizeShot lang={lang} shot="persona" />),
+                'vitalize-map': lazyBlock(<VitalizeShot lang={lang} shot="map" />),
+                'vitalize-brand': lazyBlock(<VitalizeShot lang={lang} shot="brand" />),
+                'vitalize-shop': lazyBlock(<VitalizeShot lang={lang} shot="shop" />),
+                'bloombar-hero': lazyBlock(<BloomShot lang={lang} shot="hero" />),
+                'bloombar-box': lazyBlock(<BloomShot lang={lang} shot="box" />),
+                'bloombar-screens': lazyBlock(<BloomScreens lang={lang} />),
+                'repo-map': lazyBlock(<RepoMap lang={lang} />),
+                'bnp-figures': lazyBlock(<FigureTiles lang={lang} />),
+                'ds-principles': lazyBlock(<PrincipleCards lang={lang} />),
+                'team-roles': lazyBlock(<RoleCards lang={lang} />),
+                relay: lazyBlock(<RelaySteps lang={lang} />),
+                'skill-test': lazyBlock(<SkillTest lang={lang} />),
+                'skill-lessons': lazyBlock(<SkillLessons lang={lang} />),
               }}
             />
             {streaming && <span className="caret" aria-hidden />}
@@ -165,9 +193,9 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
           </div>
         )}
 
-        {/* Le prototype est monté dès le début de la réponse : il charge pendant la lecture */}
-        {!thinking && intent.attachment === 'grdf' && <GrdfPrototype id={`${message.id}-proto`} lang={lang} />}
-        {!thinking && intent.attachment === 'vitalize' && <VitalizePrototype id={`${message.id}-proto`} lang={lang} />}
+        {/* Le prototype est monté avec la réponse ; son iframe ne charge qu’à l’approche de l’écran */}
+        {!thinking && intent.attachment === 'grdf' && lazyBlock(<GrdfPrototype id={`${message.id}-proto`} lang={lang} />)}
+        {!thinking && intent.attachment === 'vitalize' && lazyBlock(<VitalizePrototype id={`${message.id}-proto`} lang={lang} />)}
 
         {complete && intent.attachment === 'covenant' && (
           <div
@@ -226,3 +254,6 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
     </div>
   );
 }
+
+/** Un message ne se redessine que si ses propres données changent (pas à chaque mot d'un autre). */
+export default memo(ChatMessage);

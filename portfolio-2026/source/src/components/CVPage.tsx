@@ -1,6 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import type { UIStrings } from '../data/i18n';
-import { contact, education, experiences, interests, languages, pitch, skillGroups, title } from '../data/profile';
+import { contact, education, experiences, languages, pitch, skillGroups, title } from '../data/profile';
 import type { Lang } from '../types';
 import NewTabHint from './NewTabHint';
 
@@ -30,10 +31,10 @@ function Bullet({ text }: { text: string }) {
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section className="cv-section mt-7">
-      <h3 className="eyebrow mb-4 flex items-center gap-3 font-semibold text-ink">
+      <h2 className="eyebrow mb-4 flex items-center gap-3 font-semibold text-ink">
         <span>{label}</span>
         <span className="h-px flex-1 bg-rule" aria-hidden />
-      </h3>
+      </h2>
       {children}
     </section>
   );
@@ -44,11 +45,14 @@ function Section({ label, children }: { label: string; children: React.ReactNode
  * il s'ouvre dans un onglet de la barre du haut, que l'on referme avec sa croix.
  */
 export default function CVPage({ t, lang }: Props) {
+  // À l'ouverture du CV, le focus va sur son titre : le lecteur d'écran annonce la nouvelle page
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   return (
     <div className="cv-print rise mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
       <article>
         <header>
-          <h1 className="font-title text-[clamp(2rem,6vw,3rem)] font-normal leading-none tracking-[-0.01em] text-ink">{contact.name}</h1>
+          <h1 ref={heading} tabIndex={-1} className="font-title text-[clamp(2rem,6vw,3rem)] font-normal leading-none tracking-[-0.01em] text-ink outline-none">{contact.name}</h1>
           <p className="eyebrow mt-4 font-semibold text-accent-text">{title[lang]}</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted">
             <li className="inline-flex items-center gap-1.5">
@@ -84,7 +88,7 @@ export default function CVPage({ t, lang }: Props) {
             {experiences.map((xp) => (
               <div key={xp.company}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h4 className="font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{xp.company}</h4>
+                  <h3 className="font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{xp.company}</h3>
                   <span className="text-xs font-medium text-muted">
                     {xp.period[lang]} · {xp.location}
                   </span>
@@ -100,7 +104,7 @@ export default function CVPage({ t, lang }: Props) {
                 {xp.missions?.map((m) => (
                   <div key={m.client} className="cv-section mt-3 border-l-2 border-line pl-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                      <h5 className="text-sm font-semibold text-ink">{m.client}</h5>
+                      <h4 className="text-sm font-semibold text-ink">{m.client}</h4>
                       <span className="text-xs text-muted">{m.period[lang]}</span>
                     </div>
                     <p className="text-xs font-medium text-muted">{m.role[lang]}</p>
@@ -152,13 +156,6 @@ export default function CVPage({ t, lang }: Props) {
               <ul className="space-y-1 text-sm font-light text-ink">
                 {languages[lang].map((l) => (
                   <li key={l}>{l}</li>
-                ))}
-              </ul>
-            </Section>
-            <Section label={t.cv.interests}>
-              <ul className="space-y-1.5">
-                {interests[lang].map((l) => (
-                  <Bullet key={l} text={l} />
                 ))}
               </ul>
             </Section>

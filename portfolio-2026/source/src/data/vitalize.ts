@@ -3,7 +3,7 @@ import type { Localized } from '../types';
 const FIGMA_FILE = 'Lz1R1WzSOZS9votvKTaiTS/Master';
 const FIGMA_QUERY = 'node-id=1192-8054&page-id=603%3A528&starting-point-node-id=1192%3A8054';
 
-/** Prototype mobile Vitaliz, intégré sans l'habillage de Figma. */
+/** Prototype mobile Vitaliz, intégré sans l’habillage de Figma. */
 export const VITALIZE_PROTOTYPE = `https://embed.figma.com/proto/${FIGMA_FILE}?${FIGMA_QUERY}&scaling=scale-down-width&content-scaling=fixed&embed-host=portfolio-asl&footer=false&viewport-controls=false&device-frame=false`;
 
 /** Le même prototype, ouvert dans Figma dans un nouvel onglet. */
@@ -25,15 +25,15 @@ export const vitalizeStrings: Localized<{
   fr: {
     protoEyebrow: 'Prototype · application mobile',
     ctaTitle: 'Essayez l’application',
-    ctaText: 'Le prototype est navigable ici : touchez les boutons comme sur un téléphone. Le chargement peut prendre quelques secondes.',
+    ctaText: 'Le prototype est navigable ici\u00a0: touchez les boutons comme sur un téléphone. Le chargement peut prendre quelques secondes.',
     openFigma: 'Ouvrir dans Figma',
     viewerTitle: 'Vitaliz — prototype mobile',
     problem: 'Problème',
     answer: 'Réponse',
-    persona: 'Le persona du cœur de cible : Théodore, ses motivations, ses freins, ses habitudes d’achat',
-    map: 'Carte d’expérience de Théodore : pensées, actions, points de friction, émotions, opportunités',
-    brand: 'La charte graphique : logo, zones de protection, couleurs, interdits, typographie',
-    shop: 'Support promotionnel : la marque en vitrine',
+    persona: 'Le persona du cœur de cible\u00a0: Théodore, ses motivations, ses freins, ses habitudes d’achat',
+    map: 'Carte d’expérience de Théodore\u00a0: pensées, actions, points de friction, émotions, opportunités',
+    brand: 'La charte graphique\u00a0: logo, zones de protection, couleurs, interdits, typographie',
+    shop: 'Support promotionnel\u00a0: la marque en vitrine',
   },
   en: {
     protoEyebrow: 'Prototype · mobile app',
@@ -62,7 +62,7 @@ const l = (fr: string, en: string): Localized => ({ fr, en });
 export const vitalizDecisions: Decision[] = [
   {
     problem: l(
-      'Sport, sommeil, alimentation, santé : chacun arrive avec un objectif différent. Un suivi identique pour tous ne parle à personne.',
+      'Sport, sommeil, alimentation, santé\u00a0: chacun arrive avec un objectif différent. Un suivi identique pour tous ne parle à personne.',
       'Sport, sleep, nutrition, health: everyone arrives with a different goal. The same tracking for all speaks to no one.',
     ),
     answer: l(
@@ -81,7 +81,7 @@ export const vitalizDecisions: Decision[] = [
       'The core target wants detailed, reliable data. But a screen crammed with figures discourages instead of helping.',
     ),
     answer: l(
-      'L’accueil n’affiche que les informations favorites : chacun en choisit jusqu’à six, parmi le sommeil, la santé et l’alimentation. Le détail reste à un geste.',
+      'L’accueil n’affiche que les informations favorites\u00a0: chacun en choisit jusqu’à six, parmi le sommeil, la santé et l’alimentation. Le détail reste à un geste.',
       'The home screen only shows favourite information: each person picks up to six, across sleep, health and nutrition. Detail stays one tap away.',
     ),
     screens: [
@@ -92,11 +92,11 @@ export const vitalizDecisions: Decision[] = [
   },
   {
     problem: l(
-      'Le risque d’un bracelet connecté : porté quelques semaines, puis oublié. Suivre ses chiffres ne suffit pas à revenir.',
+      'Le risque d’un bracelet connecté\u00a0: porté quelques semaines, puis oublié. Suivre ses chiffres ne suffit pas à revenir.',
       'The risk with a connected wristband: worn for a few weeks, then forgotten. Tracking figures is not enough to come back.',
     ),
     answer: l(
-      'Le programme avance jour après jour, et l’application propose des challenges chaque semaine. Un classement entre amis donne une raison de revenir : pour les autres autant que pour soi.',
+      'Le programme avance jour après jour, et l’application propose des challenges chaque semaine. Un classement entre amis donne une raison de revenir\u00a0: pour les autres autant que pour soi.',
       'The programme moves forward day by day, and the app suggests challenges every week. A ranking among friends gives a reason to come back: for the others as much as for yourself.',
     ),
     screens: [{ file: 'ecran-classement', caption: l('Les challenges de la semaine et le classement entre amis', 'The weekly challenges and the ranking among friends') }],
