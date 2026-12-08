@@ -210,6 +210,19 @@ textarea::placeholder {
   max-width: none;
   clip-path: inset(0 round 0 0 12px 12px);
 }
+/* Badge IA de l'avatar, à côté des réponses : la pastille IA des cartes d'accueil (--chip-2), en petit */
+.avatar-ai {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: var(--outline-w) solid var(--outline);
+  background: var(--chip-2);
+  color: var(--chip-fg);
+}
 
 @keyframes blink {
   0%, 100% { opacity: 1; }

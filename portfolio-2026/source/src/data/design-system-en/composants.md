@@ -1,4 +1,4 @@
-<!-- source-hash: ad9c27cfc720 -->
+<!-- source-hash: f096ef6eb18b -->
 # Components
 
 All the portfolio's components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don't. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
@@ -232,7 +232,7 @@ The conversation: the question in a bubble, the answer on the page.
 #### Anatomy
 
 1. Question bubble, on the right: `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Avatar (`Avatar.tsx`), hidden on mobile. The cut-out figurine, in front of a light rounded square (`--avatar-bg`): the head pops out of the top of the square, and the bust is cut cleanly at the bottom of the square, with no outline, fade or shadow. No container may clip it.
+2. Avatar (`Avatar.tsx`), hidden on mobile. The cut-out figurine, in front of a light rounded square (`--avatar-bg`): the head pops out of the top of the square, and the bust is cut cleanly at the bottom of the square, with no outline, fade or shadow. Next to answers, the avatar wears the AI badge (`<Avatar ai />`): a turquoise badge with sparkles, the same as the AI badge of the home cards (`--chip-2`), to say that the assistant is speaking, not Anne-Sophie. In the sidebar, never a badge: there, it is her. No container may clip it.
 3. Assistant name and model
 4. Answer, without a bubble
 5. Action buttons, then follow-up chips

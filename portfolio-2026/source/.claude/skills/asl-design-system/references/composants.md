@@ -231,7 +231,7 @@ La conversation : la question dans une bulle, la réponse sur la page.
 #### Anatomie
 
 1. Bulle de la question, à droite : `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Avatar (`Avatar.tsx`), masqué sur mobile. La figurine détourée, devant un carré arrondi clair (`--avatar-bg`) : la tête dépasse du carré par le haut, et le buste est coupé net au bas du carré, sans contour, sans fondu ni ombre. Aucun conteneur ne doit la couper.
+2. Avatar (`Avatar.tsx`), masqué sur mobile. La figurine détourée, devant un carré arrondi clair (`--avatar-bg`) : la tête dépasse du carré par le haut, et le buste est coupé net au bas du carré, sans contour, sans fondu ni ombre. À côté des réponses, l'avatar porte le badge IA (`<Avatar ai />`) : une pastille turquoise à étincelles, la même que la pastille IA des cartes d'accueil (`--chip-2`), pour dire que c'est l'assistant qui parle, pas Anne-Sophie. Dans la barre latérale, jamais de badge : là, c'est elle. Aucun conteneur ne doit la couper.
 3. Nom de l'assistant et modèle
 4. Réponse, sans bulle
 5. Boutons d'action, puis puces de relance
