@@ -77,7 +77,6 @@ Tous les couples texte et fond utilisés dans les composants, rangés par usage,
 | `--ai` sur `--bg` (point IA) | 2,9 | 7,2 |
 | `border-line` sur `bg-bg` | 1,4 | 1,4 |
 | `--outline` sur `--bg` (contour adouci) | 3,2 | 3,6 |
-| `--grid` sur `--bg` (quadrillage) | 1,1 | 1,1 |
 
 Tous les couples de texte passent AA dans les deux thèmes.
 

@@ -1,4 +1,4 @@
-<!-- source-hash: f43da52f9498 -->
+<!-- source-hash: 0cd0938af9e1 -->
 ---
 name: asl-design-system
 description: Design System of Anne-Sophie Leroy's portfolio — colours through tokens, neutral and solid surfaces, reserved shadow, colour meanings, component structure (buttons, tags, cards, menus), action hierarchy, layout and typography without all caps. Use it whenever you create or modify a component, a screen, a style, a colour or a button in this project, even if the request does not mention a “design system” (for example “add a card”, “make this block more visible”, “create a banner”).
@@ -39,11 +39,11 @@ Consequence: do not use Tailwind's `dark:` prefix. The theme is carried by `data
 
 ### 2. Neutral, solid surfaces
 
-A background is a solid, neutral colour: `bg-bg`, `bg-elevated` or `bg-sidebar`. Only one texture exists: the very light grid of the page (`--grid`), set by `.app-page`, like graph paper. No other texture, no decorative gradient, no decorative shape, and no large coloured surface (an olive banner, a burgundy card).
+A background is a solid, neutral colour: `bg-bg`, `bg-elevated` or `bg-sidebar`. No texture: no pattern, no decorative gradient, no decorative shape, and no large coloured surface (an olive banner, a burgundy card).
 
 Colour lives in the small elements that carry an action or a piece of information: buttons, tags, icon badges, and the offset layers under the cards.
 
-Why: background effects were tried and then removed, because they got in the way of reading without adding anything. The grid stays discreet enough never to compete with the text. And a large coloured surface overwhelms everything around it. To make a block stand out, work with text size, space and a single coloured action: see `references/fondations.md`, “Layout”.
+Why: background effects and patterns (grid, dots, crosses) were tried and then removed, because they got in the way of reading or cluttered the page without adding anything. And a large coloured surface overwhelms everything around it. To make a block stand out, work with text size, space and a single coloured action: see `references/fondations.md`, “Layout”.
 
 - Yes: `className="rounded-3xl border border-line bg-elevated p-5"` with a `btn-primary` inside
 - No: `className="bg-olive text-olive-fg"` across the full width
@@ -66,10 +66,10 @@ Why: the layer gives the portfolio its retro signature without blurring or muddy
 |---|---|---|
 | Solid olive | Main action | `olive`, `olive-fg` |
 | Pale olive | Positive element (tag, badge) | `olive-tint`, `olive-text` |
-| Burgundy | Secondary action as an icon button, step number, icon badge, link, answer heading, card layer | `accent`, `accent-fg`, `accent-text`, `accent-tint`, `--title-accent` |
+| Burgundy | Secondary action as an icon button, step number, icon badge, link, answer heading, card layer, base of a button with a burgundy badge | `accent`, `accent-fg`, `accent-text`, `accent-tint`, `--title-accent` |
 | Turquoise | What comes from the AI, and only that: never as decoration (layer, base, bubble, background) | `--ai`, `--ai-text`, `--ai-tint` |
 | Orange | Friction point, alert | `--warn-text`, `--warn-tint` |
-| Vermilion | Punctuation and small elements: bullet, caret, small arrow, send button, card or avatar layer. Never a text, never a large surface | `vermillion` |
+| Vermilion | Punctuation and small elements: bullet, caret, small arrow, send button, card layer. Never a text, never a large surface | `vermillion` |
 
 Olive exists in two intensities, and the difference matters: solid for a button, pale for information. A tag is never solid olive, a button never pale olive: a button that is not the main action stays neutral (outlined or `bg-surface-2`).
 

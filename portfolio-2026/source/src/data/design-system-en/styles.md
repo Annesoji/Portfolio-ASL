@@ -1,4 +1,4 @@
-<!-- source-hash: 79c9cb63a302 -->
+<!-- source-hash: dfcf94d28601 -->
 # Styles
 
 Colour, typography, shapes, elevation, icons. The source of truth for values remains `src/index.css`:
@@ -24,12 +24,11 @@ Each colour has a single meaning. Everything goes through tokens, which change v
 | `border-line` | Standard outline of cards and fields |
 | `border-rule` | Strong line: heading rule, outlined button |
 
-Backgrounds are neutral and solid: no decorative gradient, no transparency effect (frosted glass, blur), no large coloured surface. Only texture: the light grid of the page (`--grid`). The light veils of the tokens (`surface-2`, tag backgrounds) are not an effect: they stay solid.
+Backgrounds are neutral and solid: no decorative gradient, no transparency effect (frosted glass, blur), no large coloured surface. No texture or pattern. The light veils of the tokens (`surface-2`, tag backgrounds) are not an effect: they stay solid.
 
 Three tokens carry the retro direction:
 
-- `--outline` (with `--outline-w`, 1.5 px): the softened outline of windows, cards, pills and the avatar. It is decorative: never the only cue for a state.
-- `--grid`: the page grid.
+- `--outline` (with `--outline-w`, 1.5 px): the softened outline of windows, cards and pills. It is decorative: never the only cue for a state.
 - `--chip-1` to `--chip-4` and `--chip-fg`: the icon badges of the home cards, dark enough for a light icon.
 
 ### Dark theme
@@ -58,7 +57,7 @@ The dark theme uses the same tokens, with its own values in `src/index.css`.
 - `bg-bubble` + `text-bubble-fg`: the bubble of the sent message, pale olive with an outline.
 - `bg-[var(--overlay)]`: the scrim behind the navigation drawer, on small screens.
 - `code-*`: only code blocks and the file preview. They stay dark in both themes.
-- `--avatar-bg`: the avatar background, fixed in both themes.
+- `--avatar-bg`: the avatar background, light and fixed in both themes.
 
 ### Do
 

@@ -7,7 +7,7 @@ Classes prêtes à l'emploi, définies dans `src/index.css` :
 | Classe | Ce que c'est |
 |---|---|
 | `btn-primary` | Bouton plein vert olive, sur un socle plein |
-| `btn-secondary` | Bouton en contour, sur un socle olive |
+| `btn-secondary` | Bouton en contour, sur un socle olive (bordeaux avec `btn-socle-accent`) |
 | `icon-btn` | Bouton rond bordeaux pâle contenant une seule icône |
 | `icon-chip` | Petite pastille ronde placée dans un bouton |
 | `tag` | Tag : pilule d'information, à une seule taille ; on y ajoute les classes de couleur |
@@ -51,7 +51,7 @@ Tous les boutons sont des pilules. Le libellé est en casse normale, 13,5 px, se
 
 Dans une colonne étroite, le bouton prend toute la largeur : libellé à gauche, icône dans une pastille `icon-chip` à droite. La pastille inverse les couleurs du bouton.
 
-Deux boutons en contour sont le même composant, même si leur pastille n'a pas la même couleur : « Nouvelle conversation » (pastille olive) et « Voir le CV » (pastille bordeaux) partent tous deux de `btn-secondary`. Seule la couleur de la pastille change. Ne réécris jamais les classes d'un bouton à la main : il perdrait les états communs, à commencer par le survol.
+Deux boutons en contour sont le même composant, même si leur pastille n'a pas la même couleur : « Nouvelle conversation » (pastille olive) et « Voir le CV » (pastille bordeaux) partent tous deux de `btn-secondary`. Seules la couleur de la pastille et celle du socle changent : le socle prend toujours la couleur de la pastille (olive par défaut, `btn-socle-accent` pour une pastille bordeaux). Ne réécris jamais les classes d'un bouton à la main : il perdrait les états communs, à commencer par le survol.
 
 ```tsx
 <button className="btn-primary w-full !justify-between !py-2 !pl-4 !pr-2">
@@ -231,7 +231,7 @@ La conversation : la question dans une bulle, la réponse sur la page.
 #### Anatomie
 
 1. Bulle de la question, à droite : `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Avatar (`Avatar.tsx`), masqué sur mobile
+2. Avatar (`Avatar.tsx`), masqué sur mobile. La figurine détourée, devant un carré arrondi clair (`--avatar-bg`) : la tête dépasse du carré par le haut, et le buste est coupé net au bas du carré, sans contour, sans fondu ni ombre. Aucun conteneur ne doit la couper.
 3. Nom de l'assistant et modèle
 4. Réponse, sans bulle
 5. Boutons d'action, puis puces de relance

@@ -172,7 +172,7 @@ export default function Sidebar(p: Props) {
         {/* Header */}
         <div className="px-5 pb-4 pt-5">
           <div className="flex items-center gap-3">
-            <Avatar size={46} />
+            <Avatar size={56} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{contact.name}</p>
               <p className="tag mt-1 !inline-block max-w-full !rounded-xl !whitespace-normal leading-snug bg-olive-tint text-olive-text">
@@ -210,7 +210,7 @@ export default function Sidebar(p: Props) {
                 <Mail size={13} strokeWidth={2.25} aria-hidden />
               </span>
             </button>
-            <button onClick={p.onCV} className="btn-secondary w-full !justify-between !py-2 !pl-4 !pr-2">
+            <button onClick={p.onCV} className="btn-secondary btn-socle-accent w-full !justify-between !py-2 !pl-4 !pr-2">
               {t.viewCV}
               <span className="icon-chip bg-accent text-accent-fg">
                 <ArrowDownToLine size={14} strokeWidth={2.25} aria-hidden />

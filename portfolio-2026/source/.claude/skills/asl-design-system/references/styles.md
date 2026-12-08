@@ -23,12 +23,11 @@ Chaque couleur a un seul sens. Tout passe par des tokens, qui changent de valeur
 | `border-line` | Contour courant des cartes et des champs |
 | `border-rule` | Trait marqué : filet de titre, bouton en contour |
 
-Les fonds sont neutres et unis : pas de dégradé décoratif, pas d'effet de transparence (verre dépoli, flou), pas de grande surface colorée. Seule texture : le quadrillage léger de la page (`--grid`). Les voiles légers des tokens (`surface-2`, fonds des tags) ne sont pas un effet : ils restent unis.
+Les fonds sont neutres et unis : pas de dégradé décoratif, pas d'effet de transparence (verre dépoli, flou), pas de grande surface colorée. Aucune texture ni motif. Les voiles légers des tokens (`surface-2`, fonds des tags) ne sont pas un effet : ils restent unis.
 
 Trois tokens portent la direction rétro :
 
-- `--outline` (avec `--outline-w`, 1,5 px) : le contour adouci des fenêtres, cartes, pilules et de l'avatar. Il est décoratif : jamais le seul indice d'un état.
-- `--grid` : le quadrillage de la page.
+- `--outline` (avec `--outline-w`, 1,5 px) : le contour adouci des fenêtres, cartes et pilules. Il est décoratif : jamais le seul indice d'un état.
 - `--chip-1` à `--chip-4` et `--chip-fg` : les pastilles d'icône des cartes d'accueil, assez foncées pour une icône claire.
 
 ### Thème sombre
@@ -57,7 +56,7 @@ Le thème sombre suit les mêmes tokens, avec des valeurs à part dans `src/inde
 - `bg-bubble` + `text-bubble-fg` : la bulle du message envoyé, olive pâle à contour.
 - `bg-[var(--overlay)]` : le voile derrière le tiroir du menu, sur petit écran.
 - `code-*` : uniquement les blocs de code et l'aperçu de fichiers. Ils restent sombres dans les deux thèmes.
-- `--avatar-bg` : le fond de l'avatar, fixe dans les deux thèmes.
+- `--avatar-bg` : le fond de l'avatar, clair et fixe dans les deux thèmes.
 
 ### À faire
 

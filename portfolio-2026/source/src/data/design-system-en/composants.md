@@ -1,4 +1,4 @@
-<!-- source-hash: 80ca2c7ee0a8 -->
+<!-- source-hash: ad9c27cfc720 -->
 # Components
 
 All the portfolio's components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don't. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
@@ -8,7 +8,7 @@ Ready-to-use classes, defined in `src/index.css`:
 | Class | What it is |
 |---|---|
 | `btn-primary` | Solid olive green button, on a solid base |
-| `btn-secondary` | Outlined button, on an olive base |
+| `btn-secondary` | Outlined button, on an olive base (burgundy with `btn-socle-accent`) |
 | `icon-btn` | Round pale burgundy button containing a single icon |
 | `icon-chip` | Small round badge placed inside a button |
 | `tag` | Tag: information pill, in a single size; add the colour classes to it |
@@ -52,7 +52,7 @@ All buttons are pills. The label is in sentence case, 13.5 px, semibold: it is i
 
 In a narrow column, the button takes the full width: label on the left, icon in an `icon-chip` badge on the right. The badge inverts the button's colours.
 
-Two outlined buttons are the same component, even when their badge is a different colour: “New conversation” (olive badge) and “View the CV” (burgundy badge) both start from `btn-secondary`. Only the badge colour changes. Never rewrite a button's classes by hand: it would lose the shared states, starting with hover.
+Two outlined buttons are the same component, even when their badge is a different colour: “New conversation” (olive badge) and “View the CV” (burgundy badge) both start from `btn-secondary`. Only the badge colour and the base colour change: the base always takes the badge colour (olive by default, `btn-socle-accent` for a burgundy badge). Never rewrite a button's classes by hand: it would lose the shared states, starting with hover.
 
 ```tsx
 <button className="btn-primary w-full !justify-between !py-2 !pl-4 !pr-2">
@@ -232,7 +232,7 @@ The conversation: the question in a bubble, the answer on the page.
 #### Anatomy
 
 1. Question bubble, on the right: `rounded-3xl rounded-br-md bg-bubble text-bubble-fg`
-2. Avatar (`Avatar.tsx`), hidden on mobile
+2. Avatar (`Avatar.tsx`), hidden on mobile. The cut-out figurine, in front of a light rounded square (`--avatar-bg`): the head pops out of the top of the square, and the bust is cut cleanly at the bottom of the square, with no outline, fade or shadow. No container may clip it.
 3. Assistant name and model
 4. Answer, without a bubble
 5. Action buttons, then follow-up chips

@@ -38,11 +38,11 @@ Conséquence : n'utilise pas le préfixe `dark:` de Tailwind. Le thème est port
 
 ### 2. Des surfaces neutres et unies
 
-Un fond est une couleur pleine et neutre : `bg-bg`, `bg-elevated` ou `bg-sidebar`. Une seule texture existe : le quadrillage très léger de la page (`--grid`), posé par `.app-page`, comme du papier millimétré. Pas d'autre texture, pas de dégradé décoratif, pas de forme décorative, et pas de grande surface colorée (un bandeau olive, une carte bordeaux).
+Un fond est une couleur pleine et neutre : `bg-bg`, `bg-elevated` ou `bg-sidebar`. Aucune texture : pas de motif, pas de dégradé décoratif, pas de forme décorative, et pas de grande surface colorée (un bandeau olive, une carte bordeaux).
 
 La couleur vit dans les petits éléments qui portent une action ou une information : boutons, tags, pastilles d'icône, et les calques décalés sous les cartes.
 
-Pourquoi : les effets de fond ont été essayés puis retirés, parce qu'ils gênaient la lecture sans rien apporter. Le quadrillage reste assez discret pour ne jamais concurrencer le texte. Et une grande surface colorée écrase tout ce qui l'entoure. Pour qu'un bloc ressorte, joue sur la taille du texte, l'espace et une seule action colorée : voir `references/fondations.md`, « Mise en page ».
+Pourquoi : les effets et les motifs de fond (quadrillage, points, croix) ont été essayés puis retirés, parce qu'ils gênaient la lecture ou chargeaient la page sans rien apporter. Et une grande surface colorée écrase tout ce qui l'entoure. Pour qu'un bloc ressorte, joue sur la taille du texte, l'espace et une seule action colorée : voir `references/fondations.md`, « Mise en page ».
 
 - Oui : `className="rounded-3xl border border-line bg-elevated p-5"` avec un `btn-primary` à l'intérieur
 - Non : `className="bg-olive text-olive-fg"` sur toute la largeur
@@ -65,10 +65,10 @@ Pourquoi : le calque donne au portfolio sa signature rétro sans flouter ni sali
 |---|---|---|
 | Olive plein | Action principale | `olive`, `olive-fg` |
 | Olive pâle | Élément positif (tag, pastille) | `olive-tint`, `olive-text` |
-| Bordeaux | Action secondaire en bouton-icône, numéro d'étape, pastille d'icône, lien, titre d'une réponse, calque de carte | `accent`, `accent-fg`, `accent-text`, `accent-tint`, `--title-accent` |
+| Bordeaux | Action secondaire en bouton-icône, numéro d'étape, pastille d'icône, lien, titre d'une réponse, calque de carte, socle d'un bouton à pastille bordeaux | `accent`, `accent-fg`, `accent-text`, `accent-tint`, `--title-accent` |
 | Turquoise | Ce qui vient de l'IA, et seulement ça : jamais en décoration (calque, socle, bulle, fond) | `--ai`, `--ai-text`, `--ai-tint` |
 | Orange | Point de friction, alerte | `--warn-text`, `--warn-tint` |
-| Vermillon | Ponctuation et petits éléments : puce, curseur, petite flèche, bouton d'envoi, calque de carte ou de l'avatar. Jamais un texte, jamais une grande surface | `vermillion` |
+| Vermillon | Ponctuation et petits éléments : puce, curseur, petite flèche, bouton d'envoi, calque de carte. Jamais un texte, jamais une grande surface | `vermillion` |
 
 L'olive existe en deux intensités, et la différence compte : plein pour un bouton, pâle pour une information. Un tag n'est jamais en olive plein, un bouton jamais en olive pâle : un bouton qui n'est pas l'action principale reste neutre (contour ou `bg-surface-2`).
 

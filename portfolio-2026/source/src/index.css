@@ -50,8 +50,6 @@
   /* Contour des fenêtres, cartes et pilules : un trait adouci (décoratif, jamais seul porteur d'un état) */
   --outline: rgba(47, 27, 26, 0.5);
   --outline-w: 1.5px;
-  /* Quadrillage de la page, comme du papier millimétré */
-  --grid: rgba(47, 27, 26, 0.035);
   /* Pastilles d'icône des cartes d'accueil : assez foncées pour une icône claire (contraste ≥ 3) */
   --chip-fg: #faf9f0;
   --chip-1: #5a5e27;
@@ -63,7 +61,7 @@
   --send-fg: #faf9f0;
   /* Titres des réponses */
   --title-accent: #640017;
-  /* Fond de l'avatar */
+  /* Fond de l'avatar : clair, fixe dans les deux thèmes */
   --avatar-bg: #e4e4cf;
 
 
@@ -102,7 +100,6 @@
   --code-muted: #a5a299;
   --shadow: 0 4px 0 0 var(--outline);
   --outline: rgba(236, 235, 225, 0.42);
-  --grid: rgba(236, 235, 225, 0.04);
   --chip-4: #a61c3c;
   --title-accent: #c9d083;
 
@@ -162,12 +159,13 @@ textarea::placeholder {
     border: var(--outline-w) solid var(--outline);
     box-shadow: 0 4px 0 0 var(--outline);
   }
-  /* Action voisine, moins importante : contour */
+  /* Action voisine, moins importante : contour. Le socle est olive, ou de la couleur de sa pastille (btn-socle-accent) */
   .btn-secondary {
     @apply t-all inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-5 py-3 text-[13.5px] font-semibold text-ink hover:bg-surface-2;
     border: var(--outline-w) solid var(--outline);
-    box-shadow: 0 4px 0 0 var(--olive), 0 4px 0 var(--outline-w) var(--outline);
+    box-shadow: 0 4px 0 0 var(--socle, var(--olive)), 0 4px 0 var(--outline-w) var(--outline);
   }
+  .btn-socle-accent { --socle: var(--accent); }
   /* Un bouton sur son socle s'enfonce quand on clique */
   .btn-primary:active,
   .btn-secondary:active {
@@ -187,17 +185,31 @@ textarea::placeholder {
   }
 }
 
-/* Avatar : la figurine d'Anne-Sophie dans une pastille arrondie, contour adouci et calque vermillon */
+/* Avatar : la figurine d'Anne-Sophie détourée, devant un carré arrondi clair (le même dans les
+   deux thèmes). L'image est plus haute que le carré (120 %) : la tête dépasse par le haut,
+   et le buste est coupé net au bas du carré, coins arrondis compris. */
 .avatar {
+  position: relative;
   display: inline-flex;
   flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  border: var(--outline-w) solid var(--outline);
-  background: var(--avatar-bg);
-  box-shadow: 3px 3px 0 0 var(--vermillion), 3px 3px 0 var(--outline-w) var(--outline);
 }
-.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--avatar-bg);
+}
+.avatar img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 120%;
+  max-width: none;
+  clip-path: inset(0 round 0 0 12px 12px);
+}
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
@@ -250,14 +262,6 @@ textarea::placeholder {
    calques pleins décalés, les pilules reposent sur un socle.
    Règles et raisons : .claude/skills/asl-design-system/
 ------------------------------------------------------------------- */
-
-/* Fond de page quadrillé, très léger */
-.app-page {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
 
 /* Cadre (ordinateur) : la barre latérale et le fond partagent la même couleur, la page est une carte */
 @media (min-width: 768px) {

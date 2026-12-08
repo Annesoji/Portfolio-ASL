@@ -83,7 +83,7 @@ export default function ChatMessage({ message, lang, t, streamCount, isLast, onA
   return (
     <div className="assistant-row rise flex gap-3 sm:gap-4">
       <div className="mt-0.5 hidden sm:block">
-        <Avatar size={34} />
+        <Avatar size={40} />
       </div>
       <div className="min-w-0 flex-1">
         <div className="eyebrow mb-2.5 flex items-center gap-2.5">

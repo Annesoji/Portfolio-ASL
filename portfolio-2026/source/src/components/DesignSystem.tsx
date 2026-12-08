@@ -268,7 +268,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             {s.email}
             <span className="icon-chip bg-olive-fg text-olive"><Mail size={13} strokeWidth={2.25} aria-hidden /></span>
           </button>
-          <button className="btn-secondary w-full !justify-between !py-2 !pl-4 !pr-2">
+          <button className="btn-secondary btn-socle-accent w-full !justify-between !py-2 !pl-4 !pr-2">
             {s.cv}
             <span className="icon-chip bg-accent text-accent-fg"><ArrowDownToLine size={14} strokeWidth={2.25} aria-hidden /></span>
           </button>
@@ -362,7 +362,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             <div className="max-w-[85%] rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-[15px] leading-relaxed text-bubble-fg">{s.question}</div>
           </div>
           <div className="flex gap-4">
-            <div className="mt-0.5 hidden sm:block"><Avatar size={34} /></div>
+            <div className="mt-0.5 hidden sm:block"><Avatar size={40} /></div>
             <div className="min-w-0 flex-1">
               <div className="eyebrow mb-2.5 flex items-center gap-2.5">
                 <span className="font-semibold text-ink">{t.assistantName}</span>

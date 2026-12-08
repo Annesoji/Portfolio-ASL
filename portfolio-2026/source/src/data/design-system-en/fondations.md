@@ -1,4 +1,4 @@
-<!-- source-hash: 61d2d795cd7d -->
+<!-- source-hash: dcb16b39a907 -->
 # Foundations
 
 What applies to every screen, whatever the component: accessibility, layout, content.
@@ -78,7 +78,6 @@ Every text and background pair used in the components, grouped by use, with its 
 | `--ai` on `--bg` (AI dot) | 2.9 | 7.2 |
 | `border-line` on `bg-bg` | 1.4 | 1.4 |
 | `--outline` on `--bg` (softened outline) | 3.2 | 3.6 |
-| `--grid` on `--bg` (grid) | 1.1 | 1.1 |
 
 All text pairs pass AA in both themes.
 
