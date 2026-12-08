@@ -14,7 +14,7 @@ import WelcomeScreen from './components/WelcomeScreen';
 import { COVENANT_PROTOTYPE, flowStrings } from './data/covenantFlow';
 import { dsStrings } from './data/dsStrings';
 import { ui } from './data/i18n';
-import { getIntent } from './data/knowledgeBase';
+import { getIntent, loadAnswers } from './data/knowledgeBase';
 import { contact, personalProjects, projects } from './data/profile';
 
 /** Tous les projets ouvrables depuis le menu : missions, puis projets personnels. */
@@ -54,8 +54,10 @@ export default function App() {
   const isDesktop = useMedia('(min-width: 768px)');
   const [announce, setAnnounce] = useState('');
 
-  // Les visuels des études de cas se préchargent quand le navigateur n'a rien d'autre à faire
+  // Les réponses se chargent juste après le premier affichage ; les visuels des études de cas,
+  // quand le navigateur n’a rien d’autre à faire
   useEffect(() => {
+    void loadAnswers();
     const load = () => void import('./components/CaseVisuals');
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     if (w.requestIdleCallback) w.requestIdleCallback(load);

@@ -11,7 +11,7 @@ export default function Avatar({ size = 40, ai = false }: { size?: number; ai?: 
   const badge = Math.round(size * 0.44);
   return (
     <span className="avatar" style={{ width: size, height: size }} aria-hidden>
-      <img src={`${import.meta.env.BASE_URL}avatar.png`} alt="" width={size} height={size * 1.2} />
+      <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="" width={size} height={size * 1.2} />
       {ai && (
         <span className="avatar-ai" style={{ width: badge, height: badge }}>
           <Sparkles size={Math.round(badge * 0.6)} strokeWidth={2.25} />

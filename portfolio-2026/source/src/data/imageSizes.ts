@@ -13,11 +13,11 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   'grdf/avant-dossiers': [1440, 810],
   'grdf/moodboard': [1440, 981],
   'grdf/parcours': [1440, 981],
-  'grdf/persona': [1439, 1534],
-  'rebrand/desktop': [1200, 2904],
-  'rebrand/hero': [1200, 628],
+  'grdf/persona': [1440, 1535],
+  'rebrand/desktop': [1200, 2905],
+  'rebrand/hero': [1400, 733],
   'rebrand/logo': [1200, 940],
-  'rebrand/mobile': [400, 4018],
+  'rebrand/mobile': [426, 4280],
   'vitalize/charte': [1440, 1048],
   'vitalize/ecran-accueil': [390, 844],
   'vitalize/ecran-categories': [390, 844],
@@ -26,14 +26,14 @@ export const IMAGE_SIZES: Record<string, [number, number]> = {
   'vitalize/ecran-favoris': [390, 844],
   'vitalize/ecran-profil': [390, 844],
   'vitalize/ecran-sommeil': [390, 844],
-  'vitalize/parcours': [1200, 1097],
-  'vitalize/persona': [1200, 604],
-  'vitalize/vitrine': [1200, 757],
+  'vitalize/parcours': [1311, 1199],
+  'vitalize/persona': [1316, 662],
+  'vitalize/vitrine': [1440, 908],
 };
 
 /** Attributs width et height d’une image du dossier public, à partir de son adresse. */
 export function imageSize(src: string): { width?: number; height?: number } {
-  const key = src.replace(/^.*?((?:grdf|vitalize|bloombar|rebrand)\/[^/]+)\.jpg$/, '$1');
+  const key = src.replace(/^.*?((?:grdf|vitalize|bloombar|rebrand)\/[^/]+)\.(?:webp|jpg)$/, '$1');
   const size = IMAGE_SIZES[key];
   return size ? { width: size[0], height: size[1] } : {};
 }

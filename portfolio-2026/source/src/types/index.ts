@@ -25,7 +25,7 @@ export interface Intent {
   /** Libellé court pour les chips de relance */
   chip?: Localized;
   keywords: Keyword[];
-  answer: Localized<AnswerVariants>;
+  /** La réponse est à part, dans src/data/kbAnswers.ts (chargée après le premier affichage) */
   followUps?: string[];
   actions?: ActionId[];
   attachment?: AttachmentId;
@@ -75,3 +75,6 @@ export interface Experience {
     bullets: Localized<string[]>;
   }[];
 }
+
+/** Les réponses d’une intention : deux langues, trois longueurs. */
+export type IntentAnswers = Localized<AnswerVariants>;

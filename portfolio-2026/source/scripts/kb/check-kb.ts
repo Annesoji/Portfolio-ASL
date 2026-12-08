@@ -11,7 +11,7 @@
  * Usage : npm run check:kb, qui le lance avec Vite (scripts/kb/run.mjs) et échoue si un contrôle trouve un problème.
  */
 import { readFileSync } from 'node:fs';
-import { intents, intentsById, getAnswerText } from '../../src/data/knowledgeBase';
+import { intents, intentsById, getAnswerText, loadAnswers } from '../../src/data/knowledgeBase';
 import { matchIntent } from '../../src/lib/matcher';
 import { ui } from '../../src/data/i18n';
 import { projects, personalProjects } from '../../src/data/profile';
@@ -21,6 +21,8 @@ const LANGS = ['fr', 'en'] as const;
 const MODELS = ['standard', 'express', 'deepdive'] as const;
 const answer = (id: string, lang: (typeof LANGS)[number], model: (typeof MODELS)[number]) =>
   getAnswerText(id, lang, model as never);
+
+await loadAnswers();
 
 let failed = false;
 function report(title: string, problems: string[], ok: string) {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getAnswerText } from '../data/knowledgeBase';
+import { getAnswerText, loadAnswers } from '../data/knowledgeBase';
 import { prefersReducedMotion } from '../lib/a11y';
 import { matchIntent, splitWords } from '../lib/matcher';
 import type { Lang, Message, ModelId } from '../types';
@@ -53,7 +53,11 @@ export function useChat(lang: Lang, model: ModelId) {
         { id: aid, role: 'assistant', intentId, model },
       ]);
       setStream({ id: aid, count: 0 });
-      timer.current = window.setTimeout(() => {
+      // Les réponses sont en général déjà chargées ; sinon, la « réflexion » dure le temps qu’elles arrivent
+      const ready = loadAnswers();
+      timer.current = window.setTimeout(async () => {
+        await ready;
+        if (streamRef.current?.id !== aid) return;
         if (prefersReducedMotion()) {
           setStream(null);
           return;

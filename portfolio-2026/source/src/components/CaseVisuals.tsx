@@ -317,7 +317,7 @@ export function SkillLessons({ lang }: { lang: Lang }) {
 
 /* ------------------------------------------------------------------ GRDF : images et prototype */
 
-const grdfImage = (file: string) => `${import.meta.env.BASE_URL}grdf/${file}.jpg`;
+const grdfImage = (file: string) => `${import.meta.env.BASE_URL}grdf/${file}.webp`;
 
 const COMPARE: Localized<{ before: string; after: string; slider: string; caption: string }> = {
   fr: { before: 'Avant', after: 'Après', slider: 'Déplacer la séparation entre avant et après', caption: 'La page d’accueil sur ordinateur\u00a0: Act4Gaz, puis justdecarb.grdf.fr. Faites glisser la séparation.' },
@@ -458,7 +458,7 @@ const VITALIZE_FILES: Record<VitalizeShotId, string> = { persona: 'persona', map
 /** Une planche du projet : elle s’ouvre en grand dans un nouvel onglet. */
 export function VitalizeShot({ lang, shot }: { lang: Lang; shot: VitalizeShotId }) {
   const caption = vitalizeStrings[lang][shot];
-  const src = `${import.meta.env.BASE_URL}vitalize/${VITALIZE_FILES[shot]}.jpg`;
+  const src = `${import.meta.env.BASE_URL}vitalize/${VITALIZE_FILES[shot]}.webp`;
   return (
     <a href={src} target="_blank" rel="noopener noreferrer" className="t-all my-4 block overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
       <img src={src} {...imageSize(src)} alt={caption} loading="lazy" className="block h-auto w-full" />
@@ -488,8 +488,8 @@ export function VitalizDecision({ lang, n }: { lang: Lang; n: number }) {
         {d.screens.map((screen) => (
           <li key={screen.file} className="min-w-0 max-w-[180px] flex-1">
             <img
-              src={`${import.meta.env.BASE_URL}vitalize/${screen.file}.jpg`}
-              {...imageSize(`vitalize/${screen.file}.jpg`)}
+              src={`${import.meta.env.BASE_URL}vitalize/${screen.file}.webp`}
+              {...imageSize(`vitalize/${screen.file}.webp`)}
               alt={screen.caption[lang]}
               loading="lazy"
               className="block h-auto w-full rounded-xl border border-rule"
@@ -520,7 +520,7 @@ export function VitalizePrototype({ id, lang }: { id: string; lang: Lang }) {
 
 /* ------------------------------------------------------------------ Rebranding : images et maquettes défilantes */
 
-const rebrandImage = (file: string) => `${import.meta.env.BASE_URL}rebrand/${file}.jpg`;
+const rebrandImage = (file: string) => `${import.meta.env.BASE_URL}rebrand/${file}.webp`;
 
 const REBRAND: Localized<{ logo: string; hero: string; desktop: string; mobile: string; scroll: string }> = {
   fr: {
@@ -578,7 +578,7 @@ export function RebrandScreens({ lang }: { lang: Lang }) {
 
 /* ------------------------------------------------------------------ Bloom Bar : univers, packaging et page */
 
-const bloomImage = (file: string) => `${import.meta.env.BASE_URL}bloombar/${file}.jpg`;
+const bloomImage = (file: string) => `${import.meta.env.BASE_URL}bloombar/${file}.webp`;
 
 const BLOOM: Localized<{ hero: string; box: string; wireframe: string; page: string; scroll: string }> = {
   fr: {
