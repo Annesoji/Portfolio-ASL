@@ -1,7 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  // skill-test : page de revue des tests du skill (développement uniquement)
-  content: ['./index.html', './src/**/*.{ts,tsx}', './skill-test.html', './skill-test/**/*.tsx'],
+  // Les pages de revue des tests du skill sont rangées dans .claude/skills/asl-design-system-workspace/review-pages.
+  // Elles gardent leurs styles en développement, mais n'alourdissent pas le CSS publié.
+  content: [
+    './index.html',
+    './src/**/*.{ts,tsx}',
+    ...(process.env.NODE_ENV === 'production'
+      ? []
+      : ['./.claude/skills/asl-design-system-workspace/review-pages/**/*.{html,tsx}']),
+  ],
   theme: {
     extend: {
       fontFamily: {
