@@ -18,7 +18,7 @@ export const SKILL_FOLDER = 'asl-design-system/';
 
 /** Le dossier du skill dans le code source publié sur GitHub */
 export const SKILL_SOURCE_URL =
-  'https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/';
+  'https://github.com/Annesoji/Portfolio-ASL/blob/main/.claude/skills/asl-design-system/';
 
 export const skillFiles: SkillFile[] = [
   { path: 'SKILL.md', content: skill },
