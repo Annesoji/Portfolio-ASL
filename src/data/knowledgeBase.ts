@@ -69,7 +69,7 @@ export const intents: Intent[] = [
       ['achievement', 4], ['reussite', 4], ['numbers', 4], ['retours utilisateurs', 5],
       ['user feedback', 5], ['dette design', 5], ['design debt', 5], ['apport', 3],
       ['valeur du design', 6], ['prouv', 4], ['prove', 4],
-      ['combien d utilisateur', 8], ['nombre d utilisateur', 7], ['how many users', 8], ['how many user', 8], ['users reached', 6], ['reached', 4],
+      ['combien d utilisateur', 8], ['combien d user', 8], ['combien de user', 8], ['combien de utilisateur', 8], ['nombre d utilisateur', 7], ['nombre d user', 7], ['nombre de user', 7], ['nombre de utilisateur', 7], ['how many users', 8], ['how many user', 8], ['users reached', 6], ['reached', 4],
     ],
     followUps: ['success', 'bnp', 'kering'],
   },
