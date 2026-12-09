@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAnswerText, loadAnswers } from '../data/knowledgeBase';
 import { prefersReducedMotion } from '../lib/a11y';
-import { detectLang, isFollowUp, matchIntent, rankIntents, splitWords } from '../lib/matcher';
+import { detectLang, isFollowUp, matchIntent, normalize, rankIntents, splitWords } from '../lib/matcher';
 import { countUnanswered } from '../lib/analytics';
 import type { Lang, Message, ModelId } from '../types';
+
+/** Les projets clients : deux d'entre eux nommés dans une même question reçoivent une réponse commune. */
+const CLIENT_INTENTS = ['bnp', 'kering', 'grdf'];
+const isClientPair = (a: string, b: string) => CLIENT_INTENTS.includes(a) && CLIENT_INTENTS.includes(b) && a !== b;
 
 const THINKING_MS = 450;
 const TICK_MS = 30;
@@ -99,12 +103,18 @@ export function useChat(lang: Lang, model: ModelId) {
       let suggest: string[] = [];
       const ranked = rankIntents(text);
 
-      if (intentId === 'fallback' && lastIntent.current && isFollowUp(text)) {
+      if (lastIntent.current === 'impact' && ranked[0] && CLIENT_INTENTS.includes(ranked[0].id) && normalize(text).split(' ').length <= 5) {
+        // « et chez BNP ? » après une question de chiffres : le chiffre de ce client, pas toute son histoire
+        intentId = 'impact';
+      } else if (intentId === 'fallback' && lastIntent.current && isFollowUp(text)) {
         // Relance courte sans sujet précis : on reste sur le sujet précédent
         intentId = lastIntent.current;
       } else if (intentId === 'fallback') {
         suggest = ranked.filter((r) => r.score >= 2).slice(0, 3).map((r) => r.id);
         countUnanswered();
+      } else if (ranked[1] && isClientPair(ranked[0].id, ranked[1].id) && ranked[1].score >= 3) {
+        // Deux clients nommés (« Kering et GRDF ») : la réponse couvre les deux, dans l'ordre de la question
+        intentId = `${ranked[0].id}+${ranked[1].id}`;
       } else if (ranked[1] && ranked[1].score >= 3 && ranked[0].score - ranked[1].score <= 2) {
         // Deux sujets à égalité : la réponse la plus probable, et l'autre en proposition
         suggest = [ranked[1].id];

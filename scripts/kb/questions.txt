@@ -321,3 +321,7 @@ personal|Quel est son âge ?
 personal|Est-elle mariée ?
 personal|Has she got kids?
 personal|Quelle est sa religion ?
+impact|Combien d utilisateurs ont utilisé ses applis ?
+impact|Combien d utilisateurs chez Kering ?
+impact|Combien d utilisateurs sur BNP ?
+impact|How many users have her apps reached?

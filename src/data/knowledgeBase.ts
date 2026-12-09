@@ -69,6 +69,7 @@ export const intents: Intent[] = [
       ['achievement', 4], ['reussite', 4], ['numbers', 4], ['retours utilisateurs', 5],
       ['user feedback', 5], ['dette design', 5], ['design debt', 5], ['apport', 3],
       ['valeur du design', 6], ['prouv', 4], ['prove', 4],
+      ['combien d utilisateur', 8], ['nombre d utilisateur', 7], ['how many users', 8], ['how many user', 8], ['users reached', 6], ['reached', 4],
     ],
     followUps: ['success', 'bnp', 'kering'],
   },
@@ -501,8 +502,24 @@ export const intents: Intent[] = [
 
 export const intentsById: Record<string, Intent> = Object.fromEntries(intents.map((i) => [i.id, i]));
 
+/** « a+b » : une question qui couvre deux projets. Ses intentions sont fusionnées pour l'affichage. */
 export function getIntent(id: string): Intent {
+  if (id.includes('+')) return mergeIntents(id.split('+'));
   return intentsById[id] ?? intentsById.fallback;
+}
+
+function mergeIntents(ids: string[]): Intent {
+  const parts = ids.map((i) => intentsById[i]).filter(Boolean);
+  const first = parts[0] ?? intentsById.fallback;
+  const actions = [...new Set(parts.flatMap((p) => p.actions ?? []))];
+  return {
+    ...first,
+    id: ids.join('+'),
+    flow: parts.find((p) => p.flow)?.flow,
+    actions: actions.length ? actions : undefined,
+    anchors: parts.some((p) => p.anchors),
+    followUps: [...new Set(parts.flatMap((p) => p.followUps ?? []))].filter((f) => !ids.includes(f)),
+  };
 }
 
 /*
@@ -520,6 +537,13 @@ export function loadAnswers(): Promise<void> {
 
 /** Texte de réponse selon la langue et la longueur choisie. Vide tant que les réponses chargent. */
 export function getAnswerText(intentId: string, lang: Lang, model: ModelId): string {
+  if (intentId.includes('+')) {
+    return intentId
+      .split('+')
+      .map((i) => getAnswerText(i, lang, model))
+      .filter(Boolean)
+      .join('\n\n---\n\n');
+  }
   const set = answers?.[getIntent(intentId).id];
   if (!set) return '';
   const a = set[lang];
