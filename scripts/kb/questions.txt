@@ -75,9 +75,7 @@ collab|Travaille-t-elle bien en équipe ?
 collab|How does she handle disagreements?
 collab|How does she work with product managers?
 seniority|Est-elle senior ?
-seniority|Combien d'années d'expérience ?
 seniority|A-t-elle déjà encadré quelqu'un ?
-seniority|How many years of experience does she have?
 seniority|Is she a senior designer?
 future|Quels sont ses objectifs de carrière ?
 future|Que veut-elle faire plus tard ?
@@ -331,3 +329,8 @@ experience|Depuis quand travaille-t-elle ?
 experience|How old is she?
 experience|Since when has she been working?
 experience|Quel est son âge ?
+experience|Combien d'années d'expérience a-t-elle ?
+experience|How many years of experience does she have?
+seniority|Combien d'années d'expérience en product design ?
+seniority|Depuis combien d'années fait-elle du product design ?
+seniority|How many years of product design experience does she have?

@@ -60,7 +60,7 @@ export const careerIntents: Intent[] = [
     },
     chip: { fr: 'Séniorité et leadership', en: 'Seniority and leadership' },
     keywords: [
-      ['senior', 7], ['junior', 7], ['seniorit', 7], ['annees d experience', 7], ['ans d experience', 7],
+      ['product design', 12, ['annee', 'years', 'combien', 'depuis', 'how many', 'experience']], ['senior', 7], ['junior', 7], ['seniorit', 7], ['ans d experience', 7],
       ['years of experience', 7], ['niveau', 3], ['level', 3], ['lead', 5], ['leadership', 7], ['manag', 8],
       ['encadr', 6], ['team lead', 7], ['consultante', 4], ['how long', 3], ['combien d annees', 5],
     ],

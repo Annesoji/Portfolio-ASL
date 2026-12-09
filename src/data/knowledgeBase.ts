@@ -496,7 +496,7 @@ export const intents: Intent[] = [
     question: { fr: 'Depuis quand travaille-t-elle, et combien d’années d’expérience a-t-elle ?', en: 'How long has she been working, how many years of experience does she have?' },
     chip: { fr: 'Son expérience professionnelle', en: 'Her professional experience' },
     keywords: [
-      ['quel age', 8], ['how old', 8], ['depuis quand', 8], ['since when', 8], ['depuis combien', 7],
+      ['quel age', 8], ['how old', 8], ['depuis quand', 8], ['since when', 8], ['depuis combien', 7], ['annees d experience', 8], ['years of experience', 8], ['how many years', 8], 
       ['how long', 6],
     ],
     followUps: ['profile', 'projects', 'search'],
