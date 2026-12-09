@@ -1664,6 +1664,20 @@ I can tell you about her background, her projects (une banque d’investissement
         express: `You’re welcome! To go further, write to Anne-Sophie directly.`,
       },
     },
+  'personal': {
+      fr: {
+        standard: `Ces questions relèvent de la vie privée, et elles n’ont pas leur place dans un recrutement. Anne-Sophie n’est pas évaluée sur ces critères, et je ne réponds pas à ce type de question.
+
+Pour parler de son parcours, de ses projets ou du poste qu’elle recherche, posez-moi une autre question.`,
+        express: `Je ne réponds pas aux questions de vie privée\u00a0: seul son parcours professionnel compte ici. Posez-moi une question sur son **profil**, ses **projets** ou le **poste** qu’elle recherche.`,
+      },
+      en: {
+        standard: `These questions belong to private life, and they have no place in a recruitment process. Anne-Sophie is not assessed on these criteria, and I don’t answer questions of this kind.
+
+To talk about her background, her projects or the role she is looking for, ask me another question.`,
+        express: `I don’t answer private questions: only her professional background matters here. Ask me about her **profile**, her **projects** or the **role she is looking for**.`,
+      },
+    },
   'fallback': {
       fr: {
         standard: `Je n’ai pas d’information fiable sur ce point, et je préfère ne rien inventer sur Anne-Sophie.

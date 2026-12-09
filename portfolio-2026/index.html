@@ -26,9 +26,19 @@
         if (l === 'fr' || l === 'en') document.documentElement.lang = l;
       } catch (e) {}
     </script>
+    <!-- Statistiques de visite (GoatCounter) : sans cookies. Chargé seulement sur l'adresse publique, pas en local. -->
+    <script>
+      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        var gc = document.createElement('script');
+        gc.async = true;
+        gc.src = '//gc.zgo.at/count.js';
+        gc.dataset.goatcounter = 'https://annesophie.goatcounter.com/count';
+        document.head.appendChild(gc);
+      }
+    </script>
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-DID-G-3j.js"></script>
+    <script type="module" crossorigin src="./assets/index-cKp9Wo13.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CrdBuTvY.css">
   </head>
   <body>

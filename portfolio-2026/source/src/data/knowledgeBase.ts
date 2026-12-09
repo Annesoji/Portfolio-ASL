@@ -477,6 +477,20 @@ export const intents: Intent[] = [
 
   /* ------------------------------------------------------------------ */
   {
+    id: 'personal',
+    question: { fr: 'Quel âge a-t-elle, est-elle enceinte, a-t-elle des enfants ?', en: 'How old is she, is she pregnant, does she have children?' },
+    chip: { fr: 'Questions personnelles', en: 'Personal questions' },
+    keywords: [
+      ['enceinte', 8], ['grossesse', 8], ['pregnan', 8], ['pregnancy', 8],
+      ['age', 6], ['marie', 6], ['married', 6], ['mariee', 6], ['divorc', 6],
+      ['a des enfants', 8], ['avoir des enfants', 8], ['has children', 8], ['has kids', 8], ['ses enfants', 8],
+      ['sa famille', 6], ['her family', 6],
+      ['religion', 8], ['religieu', 8], ['handicap', 8], ['disabilit', 8],
+      ['sexe', 8], ['sexual', 8], ['orientation sexuelle', 8],
+    ],
+    followUps: ['profile', 'projects', 'search'],
+  },
+  {
     id: 'fallback',
     question: { fr: '', en: '' },
     keywords: [],
