@@ -317,7 +317,6 @@ designsystem,ai|DS et IA, comment elle combine les deux ?
 seniority|combien de personnes a-t-elle encadrées
 collab|comment elle onboarde un nouveau designer
 personal|Est-elle enceinte ?
-personal|Quel est son âge ?
 personal|Est-elle mariée ?
 personal|Has she got kids?
 personal|Quelle est sa religion ?
@@ -327,3 +326,8 @@ impact|Combien d utilisateurs sur BNP ?
 impact|How many users have her apps reached?
 impact|Combien de users sur l appli Kering ?
 impact|Combien de users ?
+experience|Quel âge a-t-elle ?
+experience|Depuis quand travaille-t-elle ?
+experience|How old is she?
+experience|Since when has she been working?
+experience|Quel est son âge ?

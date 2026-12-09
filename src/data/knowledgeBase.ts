@@ -492,6 +492,16 @@ export const intents: Intent[] = [
     followUps: ['profile', 'projects', 'search'],
   },
   {
+    id: 'experience',
+    question: { fr: 'Depuis quand travaille-t-elle, et combien d’années d’expérience a-t-elle ?', en: 'How long has she been working, how many years of experience does she have?' },
+    chip: { fr: 'Son expérience professionnelle', en: 'Her professional experience' },
+    keywords: [
+      ['quel age', 8], ['how old', 8], ['depuis quand', 8], ['since when', 8], ['depuis combien', 7],
+      ['how long', 6],
+    ],
+    followUps: ['profile', 'projects', 'search'],
+  },
+  {
     id: 'fallback',
     question: { fr: '', en: '' },
     keywords: [],
