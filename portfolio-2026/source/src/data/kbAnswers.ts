@@ -24,12 +24,12 @@ export const answers: Record<string, IntentAnswers> = {
 ### En chiffres
 | Mission | Résultat |
 |---|---|
-| Banque d’investissement | ==+5 modules sur 17== optimisés par l’IA · ==~1 500 utilisateurs== |
+| Banque d’investissement | ==5 modules sur 17== optimisés par l’IA · ==~7 000 utilisateurs== |
 | Groupe Kering | ==40 000 utilisateurs== actifs |
 | GRDF | ==EcoIndex de F à C== + conformité RGAA |
 | Eden Park | ==+20 % de ventes e-commerce== en 1 an |`,
         express: `- **Product Designer** UX/UI, Design Ops & AI Workflows — Paris, chez mc2i depuis janvier 2024.
-- **Aujourd’hui** : une banque d’investissement, équipes IA et UX — ==+5 modules sur 17== optimisés par l’IA, ==~1 500 utilisateurs==.
+- **Aujourd’hui** : une banque d’investissement, équipes IA et UX — ==5 modules sur 17== optimisés par l’IA, ==~7 000 utilisateurs==.
 - **Avant** : Groupe Kering (==40 000 utilisateurs==), GRDF (==EcoIndex de F à C== + RGAA).
 - **Sa signature** : le design augmenté par l’IA (*AI Skills*, *vibecoding* avec Claude Code), porté par un œil créatif issu de la mode.
 - **Six secteurs** : mode, retail, luxe, banque, énergie et secteur public.
@@ -57,12 +57,12 @@ export const answers: Record<string, IntentAnswers> = {
 ### In figures
 | Engagement | Result |
 |---|---|
-| Investment bank | ==5+ of 17 modules== optimised with AI · ==~1,500 users== |
+| Investment bank | ==5 of 17 modules== optimised with AI · ==~7,000 users== |
 | Kering Group | ==40,000 active users== |
 | GRDF | ==EcoIndex from F to C== + RGAA compliance |
 | Eden Park | ==+20% e-commerce sales== in one year |`,
         express: `- **Product Designer** UX/UI, Design Ops & AI Workflows — Paris, at mc2i since January 2024.
-- **Today**: an investment bank, AI and UX teams — ==5+ of 17 modules== optimised with AI, ==~1,500 users==.
+- **Today**: an investment bank, AI and UX teams — ==5 of 17 modules== optimised with AI, ==~7,000 users==.
 - **Before**: Kering Group (==40,000 users==), GRDF (==EcoIndex from F to C== + RGAA).
 - **Her signature**: AI-augmented design (*AI Skills*, *vibecoding* with Claude Code), driven by a creative eye trained in fashion.
 - **Six sectors**: fashion, retail, luxury, banking, energy and the public sector.
@@ -89,11 +89,11 @@ Avec son équipe, elle a développé puis formalisé une nouvelle façon de trav
 Pour maîtriser la mécanique, elle a conçu et testé, avec Claude Code, un skill sur le Design System de ce portfolio. En voici le fichier réel.
 
 ### Résultat
-==+5 modules sur 17== déjà simplifiés grâce à l’IA et déployés auprès d’environ ==1 500 utilisateurs==, avec des retours positifs des utilisateurs cibles. Les composants sont unifiés, la navigation est homogène d’un module à l’autre, et le delivery s’accélère.`,
+==5 modules sur 17== déjà simplifiés grâce à l’IA et déployés auprès d’environ ==7 000 utilisateurs==, avec des retours positifs des utilisateurs cibles. Les composants sont unifiés, la navigation est homogène d’un module à l’autre, et le delivery s’accélère.`,
         express: `- **Cadre d’équipe** : un flow où l’IA génère et le designer juge, développé avec son équipe dans une banque d’investissement.
 - **Vibecoding** : prototypes haute fidélité fonctionnels avec Claude Code et les *AI Skills* du Design System, specs en \`.md\`.
 - **Skill** : un skill conçu et testé par elle, avec Claude Code, sur le Design System de ce portfolio.
-- **Impact** : ==+5 modules sur 17== simplifiés grâce à l’IA, ==~1 500 utilisateurs==, composants et navigation unifiés.`,
+- **Impact** : ==5 modules sur 17== simplifiés grâce à l’IA, ==~7 000 utilisateurs==, composants et navigation unifiés.`,
         deep: `### Le dispositif (vue Design Lead)
 | Brique | Rôle dans le workflow |
 |---|---|
@@ -118,11 +118,11 @@ With her team, she developed then formalised a new way of working: a flow where 
 To master the mechanics, she designed and tested, with Claude Code, a skill on this portfolio’s Design System. Here is the real file.
 
 ### Outcome
-==5+ of 17 modules== already simplified with AI and rolled out to around ==1,500 users==, with positive feedback from target users. Components are unified, navigation is consistent from one module to the next, and delivery is faster.`,
+==5 of 17 modules== already simplified with AI and rolled out to around ==7,000 users==, with positive feedback from target users. Components are unified, navigation is consistent from one module to the next, and delivery is faster.`,
         express: `- **Team framework**: a flow where the AI generates and the designer judges, developed with her team at an investment bank.
 - **Vibecoding**: functional high-fidelity prototypes with Claude Code and the Design System *AI Skills*, specs in \`.md\`.
 - **Skill**: a skill she designed and tested, with Claude Code, on this portfolio’s Design System.
-- **Impact**: ==5+ of 17 modules== simplified with AI, ==~1,500 users==, unified components and navigation.`,
+- **Impact**: ==5 of 17 modules== simplified with AI, ==~7,000 users==, unified components and navigation.`,
         deep: `### The system (Design Lead view)
 | Building block | Role in the workflow |
 |---|---|
@@ -140,13 +140,13 @@ To master the mechanics, she designed and tested, with Claude Code, a skill on t
 
 | Mission | Périmètre | Ce que son travail a changé |
 |---|---|---|
-| **Banque d’investissement** · chaîne de crédit · 2024 – aujourd’hui | 17 modules, ~1 500 utilisateurs | ==+5 modules== simplifiés grâce à l’IA |
+| **Banque d’investissement** · chaîne de crédit · 2024 – aujourd’hui | 17 modules, ~7 000 utilisateurs | ==5 modules== simplifiés grâce à l’IA |
 | **Groupe Kering** · Privilege Card · 2022 – 2023 | ==40 000 utilisateurs== actifs | Quotas d’achat et restrictions de vente fiabilisés |
 | **GRDF** · justdecarb.grdf.fr · 2024 | Plateforme grand public | ==EcoIndex de F à C== et conformité ==RGAA== |
 | **Eden Park** · e-commerce · 2021 – 2022 | Site e-commerce | Contribution à ==+20 % de ventes== en un an |
 
 ### Dans une banque d’investissement
-- **+5 modules sur 17 simplifiés grâce à l’IA** : l’IA prend en charge les tâches chronophages, allège la charge cognitive et limite les erreurs de données. Les retours des utilisateurs cibles sont positifs.
+- **5 modules sur 17 simplifiés grâce à l’IA** : l’IA prend en charge les tâches chronophages, allège la charge cognitive et limite les erreurs de données. Les retours des utilisateurs cibles sont positifs.
 - **Une dette design réduite** : des composants unifiés et une navigation homogène, plus intuitive d’un module à l’autre.
 - **Une équipe qui travaille autrement** : des process co-construits entre les pôles Technique, IA, UX et Produit, des prototypes haute fidélité en *vibecoding* et des specs en \`.md\`.
 
@@ -156,7 +156,7 @@ To master the mechanics, she designed and tested, with Claude Code, a skill on t
 ### Chez Kering et GRDF
 - **Kering** : la gestion des quotas d’achat et des restrictions de vente devient fiable en boutique.
 - **GRDF** : un Design System dédié, sobre et accessible.`,
-        express: `- **Banque d’investissement** : ==+5 modules sur 17== simplifiés grâce à l’IA, moins de tâches chronophages et d’erreurs, retours utilisateurs positifs.
+        express: `- **Banque d’investissement** : ==5 modules sur 17== simplifiés grâce à l’IA, moins de tâches chronophages et d’erreurs, retours utilisateurs positifs.
 - **Groupe Kering** : quotas d’achat fiabilisés sur une app de ==40 000 utilisateurs==.
 - **GRDF** : ==EcoIndex de F à C== et conformité RGAA.
 - **Eden Park** : contribution à ==+20 % de ventes e-commerce== en un an.`,
@@ -170,13 +170,13 @@ To master the mechanics, she designed and tested, with Claude Code, a skill on t
 
 | Engagement | Scope | What her work changed |
 |---|---|---|
-| **Investment bank** · credit chain · 2024 – present | 17 modules, ~1,500 users | ==5+ modules== simplified with AI |
+| **Investment bank** · credit chain · 2024 – present | 17 modules, ~7,000 users | ==5 modules== simplified with AI |
 | **Kering Group** · Privilege Card · 2022 – 2023 | ==40,000 active users== | Reliable purchase quotas and sales restrictions |
 | **GRDF** · justdecarb.grdf.fr · 2024 | Public-facing platform | ==EcoIndex from F to C== and ==RGAA== compliance |
 | **Eden Park** · e-commerce · 2021 – 2022 | E-commerce site | Contribution to ==+20% sales== in one year |
 
 ### At an investment bank
-- **5+ of 17 modules simplified with AI**: AI takes over time-consuming tasks, lightens the cognitive load and limits data errors. Feedback from target users is positive.
+- **5 of 17 modules simplified with AI**: AI takes over time-consuming tasks, lightens the cognitive load and limits data errors. Feedback from target users is positive.
 - **Less design debt**: unified components and consistent navigation, more intuitive from one module to the next.
 - **A team that works differently**: processes co-built between the Tech, AI, UX and Product teams, high-fidelity prototypes through *vibecoding* and specs in \`.md\`.
 
@@ -186,7 +186,7 @@ To master the mechanics, she designed and tested, with Claude Code, a skill on t
 ### At Kering and GRDF
 - **Kering**: purchase-quota management and in-store sales restrictions become reliable.
 - **GRDF**: a dedicated, lean and accessible Design System.`,
-        express: `- **Investment bank**: ==5+ of 17 modules== simplified with AI, fewer time-consuming tasks and errors, positive user feedback.
+        express: `- **Investment bank**: ==5 of 17 modules== simplified with AI, fewer time-consuming tasks and errors, positive user feedback.
 - **Kering Group**: reliable purchase quotas on an app with ==40,000 users==.
 - **GRDF**: ==EcoIndex from F to C== and RGAA compliance.
 - **Eden Park**: contribution to ==+20% e-commerce sales== in one year.`,
@@ -290,7 +290,7 @@ Le skill n’a pas été juste du premier coup. À chaque test, elle a regardé 
 C’est le même principe que dans l’équipe : l’IA produit, le designer juge, et ce jugement devient une règle que l’IA appliquera la fois suivante.
 
 Le fichier ci-dessous est le vrai : c’est aussi lui que la page Design System affiche.`,
-        express: `- **Contexte** : cellule design « AI First » dans une banque d’investissement, refonte de la chaîne de crédit — ==+5 modules sur 17==, ==~1 500 utilisateurs==.
+        express: `- **Contexte** : cellule design « AI First » dans une banque d’investissement, refonte de la chaîne de crédit — ==5 modules sur 17==, ==~7 000 utilisateurs==.
 - **Problématique** : quand l’IA produit un écran en quelques minutes, garantir la cohérence avec le Design System, une même façon de travailler et un savoir qui ne se perd pas.
 - **Son rôle** : développer avec son équipe un nouveau cadre de travail, puis le formaliser ; créer des skills et gouverner les composants UI pour l’IA.
 - **Solution** : un cadre commun (flow design, Design System AI-ready, connaissance, relais) où l’IA génère plusieurs solutions et le designer juge et décide.
@@ -354,7 +354,7 @@ The skill was not right the first time. After each test she looked at the screen
 It is the same principle as in the team: the AI produces, the designer judges, and that judgement becomes a rule the AI will apply next time.
 
 The file below is the real one: it is also the one the Design System page displays.`,
-        express: `- **Context**: “AI First” design unit at an investment bank, credit-chain redesign — ==5+ of 17 modules==, ==~1,500 users==.
+        express: `- **Context**: “AI First” design unit at an investment bank, credit-chain redesign — ==5 of 17 modules==, ==~7,000 users==.
 - **Problem**: when the AI produces a screen in minutes, guaranteeing consistency with the Design System, one way of working, and knowledge that is not lost.
 - **Her role**: developing a new working framework with her team, then formalising it; creating skills and governing the UI components for AI.
 - **Solution**: a shared framework (design flow, AI-ready Design System, knowledge, handoffs) where the AI generates several solutions and the designer judges and decides.
@@ -587,7 +587,7 @@ The app serves three profiles with very different needs: customers, in-store sal
   'grdf': {
       fr: {
         standard: `### Contexte
-**GRDF** (via mc2i), janvier – mai 2024. La plateforme **Act4Gaz** devient **justdecarb.grdf.fr**.
+**GRDF** (via mc2i), janvier – avril 2024. La plateforme **Act4Gaz** devient **justdecarb.grdf.fr**.
 
 - **Ambition** : faire de GRDF une référence de la décarbonation en France.
 - **Cadre** : une refonte en ==trois mois==, pensée **mobile first**.
@@ -656,7 +656,7 @@ Mobile first, puis ordinateur, à partir d’un Design System dédié.
 - ==EcoIndex de F à C==
 - Conformité ==RGAA==
 - En ligne : [justdecarb.grdf.fr](https://justdecarb.grdf.fr/)`,
-        express: `- **Contexte** : plateforme Act4Gaz de GRDF, devenue **justdecarb.grdf.fr** (janv. – mai 2024).
+        express: `- **Contexte** : plateforme Act4Gaz de GRDF, devenue **justdecarb.grdf.fr** (janv. – avril 2024).
 - **Problématique** : refondre et rebrander, avec une exigence d’accessibilité (RGAA) et d’éco-conception.
 - **Son rôle** : audits, identité graphique, Design System, maquettes et prototypes.
 - **Solution** : audits UX & RGAA, nouvelle identité, Design System sobre et accessible, mobile-first.
@@ -669,7 +669,7 @@ Mobile first, puis ordinateur, à partir d’un Design System dédié.
       },
       en: {
         standard: `### Context
-**GRDF** (through mc2i), January – May 2024. The **Act4Gaz** platform becomes **justdecarb.grdf.fr**.
+**GRDF** (through mc2i), January – April 2024. The **Act4Gaz** platform becomes **justdecarb.grdf.fr**.
 
 - **Ambition**: make GRDF a reference in decarbonisation in France.
 - **Frame**: a redesign in ==three months==, designed **mobile first**.
@@ -738,7 +738,7 @@ Mobile first, then desktop, from a dedicated Design System.
 - ==EcoIndex from F to C==
 - ==RGAA== compliance
 - Live: [justdecarb.grdf.fr](https://justdecarb.grdf.fr/)`,
-        express: `- **Context**: GRDF’s Act4Gaz platform, now **justdecarb.grdf.fr** (Jan – May 2024).
+        express: `- **Context**: GRDF’s Act4Gaz platform, now **justdecarb.grdf.fr** (Jan – Apr 2024).
 - **Problem**: redesign and rebrand, with accessibility (RGAA) and eco-design requirements.
 - **Her role**: audits, visual identity, Design System, mockups and prototypes.
 - **Solution**: UX & RGAA audits, new identity, lean accessible Design System, mobile-first.
@@ -753,7 +753,7 @@ Mobile first, then desktop, from a dedicated Design System.
   'cdc': {
       fr: {
         standard: `### Contexte
-D’avril à août 2024, Anne-Sophie est UX UI Designer pour **La Caisse des Dépôts** (via mc2i), sur **Emaj**, l’outil interne de gestion stratégique des carrières.
+De mai à août 2024, Anne-Sophie est UX UI Designer pour **La Caisse des Dépôts** (via mc2i), sur **Emaj**, l’outil interne de gestion stratégique des carrières.
 
 ### Problématique
 Refondre cet outil métier en partant des besoins réels de ses utilisateurs, et aligner des parties prenantes différentes autour d’une même solution.
@@ -771,7 +771,7 @@ Elle mène les entretiens et l’analyse de données, planifie et anime les atel
 
 ### Ce que cette mission montre
 Sa capacité à mener un cycle de discovery complet sur un outil métier, et à aligner des équipes différentes autour d’une même vision.`,
-        express: `- **Contexte** : **Emaj**, outil interne de gestion stratégique des carrières de la Caisse des Dépôts (avril – août 2024).
+        express: `- **Contexte** : **Emaj**, outil interne de gestion stratégique des carrières de la Caisse des Dépôts (mai – août 2024).
 - **Problématique** : refondre l’outil à partir des besoins réels, en alignant les parties prenantes.
 - **Son rôle** : entretiens, analyse, animation d’ateliers, prototypage, tests, coordination.
 - **Solution** : discovery (entretiens + données), ateliers de co-création, prototype haute fidélité validé par des tests utilisateurs.`,
@@ -782,7 +782,7 @@ Sa capacité à mener un cycle de discovery complet sur un outil métier, et à 
       },
       en: {
         standard: `### Context
-From April to August 2024, Anne-Sophie was a UX/UI Designer for **La Caisse des Dépôts** (through mc2i), on **Emaj**, the internal strategic career-management tool.
+From May to August 2024, Anne-Sophie was a UX/UI Designer for **La Caisse des Dépôts** (through mc2i), on **Emaj**, the internal strategic career-management tool.
 
 ### The problem
 Redesign this business tool starting from its users' real needs, and align different stakeholders around one solution.
@@ -1604,7 +1604,7 @@ Book a 30-minute slot directly, or write to her: the email opens pre-filled.`,
 
 | Projet | Sujet | Impact |
 |---|---|---|
-| **Banque d’investissement** | Cadrer une équipe UX augmentée par l’IA | ==+5 modules sur 17== · ==~1 500 utilisateurs== |
+| **Banque d’investissement** | Cadrer une équipe UX augmentée par l’IA | ==5 modules sur 17== · ==~7 000 utilisateurs== |
 | **Banque d’investissement** | Suivi des clauses de crédit assisté par l’IA | Parcours avant / après · prototype navigable |
 | **GRDF** | Refonte éco-conçue justdecarb.grdf.fr | ==EcoIndex de F à C== + RGAA |
 
@@ -1613,7 +1613,7 @@ Book a 30-minute slot directly, or write to her: the email opens pre-filled.`,
 - **Vitaliz · Des personas à l’application mobile** (2023, Master 2) : étude UX complète d’une application de bracelet connecté, des personas au prototype.
 - **Bloom Bar · Direction artistique et illustration 3D** (2023, Master 2) : direction artistique et illustration 3D d’une marque de barres aux fleurs.
 - **McDonald’s · Rebranding pour une nouvelle cible** (2021, Master 1) : repositionner une marque connue pour une nouvelle cible.`,
-        express: `- **Banque d’investissement** : équipe UX augmentée par l’IA — ==+5 modules sur 17==.
+        express: `- **Banque d’investissement** : équipe UX augmentée par l’IA — ==5 modules sur 17==.
 - **Clauses de crédit** : suivi assisté par l’IA, parcours avant / après, prototype navigable.
 - **GRDF** : refonte éco-conçue — ==EcoIndex de F à C== + RGAA.
 - **Projets personnels** : Design System du portfolio, Vitaliz, Bloom Bar, McDonald’s.`,
@@ -1625,7 +1625,7 @@ Book a 30-minute slot directly, or write to her: the email opens pre-filled.`,
 
 | Project | Topic | Impact |
 |---|---|---|
-| **Investment bank** | Framing an AI-augmented UX team | ==5+ of 17 modules== · ==~1,500 users== |
+| **Investment bank** | Framing an AI-augmented UX team | ==5 of 17 modules== · ==~7,000 users== |
 | **Investment bank** | AI-assisted monitoring of loan clauses | Before / after journey · navigable prototype |
 | **GRDF** | Eco-designed redesign of justdecarb.grdf.fr | ==EcoIndex from F to C== + RGAA |
 
@@ -1634,7 +1634,7 @@ Book a 30-minute slot directly, or write to her: the email opens pre-filled.`,
 - **Vitaliz · From personas to the mobile app** (2023, Master’s year 2): a full UX study of a connected wristband app, from personas to prototype.
 - **Bloom Bar · Art direction and 3D illustration** (2023, Master’s year 2): art direction and 3D illustration for a brand of flower bars.
 - **McDonald’s · Rebranding for a new audience** (2021, Master’s year 1): repositioning a well-known brand for a new audience.`,
-        express: `- **Investment bank**: AI-augmented UX team — ==5+ of 17 modules==.
+        express: `- **Investment bank**: AI-augmented UX team — ==5 of 17 modules==.
 - **Loan clauses**: AI-assisted monitoring, before / after journey, navigable prototype.
 - **GRDF**: eco-designed redesign — ==EcoIndex from F to C== + RGAA.
 - **Personal projects**: portfolio Design System, Vitaliz, Bloom Bar, McDonald’s.`,

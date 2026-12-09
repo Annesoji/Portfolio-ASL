@@ -15,13 +15,13 @@ import { imageSize } from '../data/imageSizes';
 
 const FIGURES: Localized<{ value: string; label: string }[]> = {
   fr: [
-    { value: '+5 / 17', label: 'modules optimisés par l’IA' },
-    { value: '~1 500', label: 'utilisateurs concernés' },
+    { value: '5 / 17', label: 'modules optimisés par l’IA' },
+    { value: '~7 000', label: 'utilisateurs concernés' },
     { value: '2 ans', label: 'de delivery en banque régulée' },
   ],
   en: [
-    { value: '+5 / 17', label: 'modules optimised with AI' },
-    { value: '~1,500', label: 'users reached' },
+    { value: '5 / 17', label: 'modules optimised with AI' },
+    { value: '~7,000', label: 'users reached' },
     { value: '2 years', label: 'of delivery in regulated banking' },
   ],
 };

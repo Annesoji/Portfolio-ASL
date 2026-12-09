@@ -112,7 +112,7 @@ export const experiences: Experience[] = [
             'Gouvernance du Design System : des composants UI pensés pour l’IA.',
             'Stratégie UX & recherche : conduite d’entretiens, cartographie de parcours et analyse de données pour traduire les exigences métier en solutions intuitives.',
             'Collaboration agile : alignement continu entre Product Managers, équipes Tech et utilisateurs finaux.',
-            'Résultats : +5 modules sur 17 optimisés par l’intégration de l’IA (environ 1 500 utilisateurs) ; réduction significative de la dette design, avec des composants unifiés et une navigation homogène ; une optimisation par l’IA adoptée, avec des retours positifs des utilisateurs cibles ; réduction significative des erreurs de données et accélération du delivery.',
+            'Résultats : 5 modules sur 17 optimisés par l’intégration de l’IA (environ 7 000 utilisateurs) ; réduction significative de la dette design, avec des composants unifiés et une navigation homogène ; une optimisation par l’IA adoptée, avec des retours positifs des utilisateurs cibles ; réduction significative des erreurs de données et accélération du delivery.',
           ],
           en: [
             'Full redesign of the credit chain for large corporates: AI automation of complex processes to significantly reduce users’ cognitive load.',
@@ -121,13 +121,13 @@ export const experiences: Experience[] = [
             'Design System governance: UI components designed for AI.',
             'UX strategy & research: interviews, journey mapping and data analysis to translate business requirements into intuitive solutions.',
             'Agile collaboration: continuous alignment between Product Managers, Tech teams and end users.',
-            'Results: 5+ of 17 modules optimised by integrating AI (around 1,500 users); significant reduction of design debt, with unified components and consistent navigation; AI optimisation adopted, with positive feedback from target users; significant reduction of data errors and faster delivery.',
+            'Results: 5 of 17 modules optimised by integrating AI (around 7,000 users); significant reduction of design debt, with unified components and consistent navigation; AI optimisation adopted, with positive feedback from target users; significant reduction of data errors and faster delivery.',
           ],
         },
       },
       {
         client: 'La Caisse des Dépôts',
-        period: { fr: 'Avr. 2024 – Août 2024', en: 'Apr 2024 – Aug 2024' },
+        period: { fr: 'Mai 2024 – Août 2024', en: 'May 2024 – Aug 2024' },
         role: { fr: 'UX UI Designer', en: 'UX UI Designer' },
         bullets: {
           fr: [
@@ -148,7 +148,7 @@ export const experiences: Experience[] = [
       },
       {
         client: 'GRDF',
-        period: { fr: 'Janv. 2024 – Mai 2024', en: 'Jan 2024 – May 2024' },
+        period: { fr: 'Janv. 2024 – Avr. 2024', en: 'Jan 2024 – Apr 2024' },
         role: { fr: 'UX UI Designer', en: 'UX UI Designer' },
         bullets: {
           fr: [
