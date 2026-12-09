@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && gh-pages -d dist --dotfiles",
+    "deploy": "npm run build && rm -rf ../../docs && cp -R dist ../../docs",
     "check": "tsc --noEmit && npm run -s check:ds && npm run -s check:a11y && npm run -s check:kb && npm run -s check:design",
     "check:ds": "node scripts/check-ds.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
