@@ -267,7 +267,7 @@ export const intents: Intent[] = [
       ['sante', 6], ['health', 6], ['application de sante', 8],
       ['vitalize', 9], ['vitaliz', 9], ['bracelet', 7], ['montre connectee', 8], ['smartwatch', 7], ['watch', 6], ['wristband', 7], ['blueprint', 7], ['service blueprint', 8],
       ['charte graphique', 6], ['brand guidelines', 6], ['projet de master', 6], ['master project', 6], ['master 2', 5], ['sport', 4],
-      ['interview', 4], ['persona', 3, ['vitaliz', 'sante', 'bracelet', 'montre', 'sport', 'application', 'app', 'master', 'projet de']], ['experience map', 4], ['carte d experience', 4],
+      ['interview', 4], ['persona', 3, ['vitaliz', 'sante', 'bracelet', 'montre', 'sport', 'application', 'app', 'master', 'projet de']], ['experience map', 4], ['carte d experience', 6],
     ],
     attachment: 'vitalize',
     anchors: true,

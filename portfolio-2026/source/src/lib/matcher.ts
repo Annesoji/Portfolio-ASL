@@ -25,6 +25,9 @@ const SYNONYMS: Record<string, string> = {
  * Mots qui ne relèvent d'aucune question sur Anne-Sophie : météo, blagues, heure, sport.
  * Une question qui en contient une reçoit la réponse de repli, sans chercher d'intention.
  */
+/** Lieux qui, seuls dans une question courte, désignent la disponibilité. */
+const PLACES = ['marseille', 'paca', 'provence', 'aix', 'toulon', 'montpellier', 'paris', 'a nice', 'sud'];
+
 const NOISE = ['meteo', 'weather', 'blague', 'joke', 'horoscope', 'football', 'quel temps fait', 'quel temps il fait', 'quelle heure', 'what time'];
 
 /** Distance d'édition de Damerau-Levenshtein (une transposition compte pour une faute). */
@@ -122,7 +125,9 @@ export function rankIntents(input: string): Ranked[] {
     let hits = 0;
     for (const kw of intent.keywords) {
       const [term, weight, needs] = kw;
-      if (needs && !needs.some((n) => termMatches(normalize(n), padded, tokens))) continue;
+      // Une ville seule (« Marseille ? ») répond à la disponibilité : sa question est assez courte pour être claire
+      const bareCity = PLACES.includes(term) && tokens.length <= 2;
+      if (needs && !bareCity && !needs.some((n) => termMatches(normalize(n), padded, tokens))) continue;
       if (termMatches(term, padded, tokens)) {
         score += weight;
         hits += 1;
@@ -176,9 +181,8 @@ export function detectLang(input: string): Lang | null {
 const FOLLOW_UP = ['resultat', 'result', 'equipe', 'team', 'duree', 'duration', 'chiffre', 'figure', 'outil', 'tool', 'exemple', 'example', 'contexte', 'context', 'role', 'et pour', 'et sur', 'et avec', 'and her', 'and their', 'what about', 'et son', 'et sa', 'et ses'];
 export function isFollowUp(input: string): boolean {
   const text = normalize(input);
-  const words = text.split(' ');
-  if (words.length > 5) return false;
-  return FOLLOW_UP.some((f) => ` ${text} `.includes(` ${f}`)) || /^(et|and)\b/.test(text);
+  if (text.split(' ').length > 5) return false;
+  return FOLLOW_UP.some((f) => ` ${text} `.includes(` ${f}`));
 }
 
 /** Découpe un texte en « mots » (avec leurs espaces) pour le streaming. */
