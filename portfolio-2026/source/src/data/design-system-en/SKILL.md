@@ -1,7 +1,7 @@
-<!-- source-hash: a86011d19235 -->
+<!-- source-hash: 8cb3a5834862 -->
 ---
 name: asl-design-system
-description: Design System of Anne-Sophie Leroy’s portfolio — colours through tokens, neutral and solid surfaces, reserved shadow, colour meanings, component structure (buttons, tags, cards, menus), action hierarchy, layout and typography without all caps. Use it whenever you create or modify a component, a screen, a style, a colour or a button in this project, even if the request does not mention a “design system” (for example “add a card”, “make this block more visible”, “create a banner”).
+description: Design System of Anne-Sophie Leroy’s portfolio — colours through tokens, neutral and solid surfaces, reserved shadow, colour meanings, component structure (buttons, tags, cards, menus), action hierarchy, layout and typography without capitals. Use it whenever a component, screen, style, colour or button is created or changed in this project, even if the request does not say “design system” (for example “add a card”, “make this block stand out”, “button style”, “dark mode”, “accessible colour”, or in French “ajoute une carte”). Not for writing or fixing the text of the assistant’s answers (src/data/knowledgeBase.ts, kbAnswers.ts).
 ---
 
 # ASL portfolio Design System
@@ -121,6 +121,13 @@ With no argument, it checks all of `src/`. It reports two levels:
 - `?` to check: the script cannot decide on its own (a shadow, a coloured surface). See whether the use is legitimate.
 
 The script does not see everything. It judges neither the meaning of a colour (rule 4), nor the structure of a component (icon on the right, suggestion card), nor the composition: a text that covers another escapes it. These points remain yours.
+
+Before delivering the component, also check by hand:
+
+- no text written in the component: everything goes through `i18n.ts`, in French and English;
+- each colour has the meaning set by its table (rule 4);
+- the icon is to the right of the label, and an icon-only button has an `aria-label`;
+- the component is right in both themes, at 375 px as well as 1280 px.
 
 If you changed a colour in `src/index.css`, also run `npm run check:a11y`: it recalculates the contrasts in both themes and blocks below the AA threshold.
 

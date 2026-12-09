@@ -340,9 +340,9 @@ textarea::placeholder {
   width: 46px;
   height: 12px;
   background:
-    radial-gradient(circle at 6px 6px, var(--vermillion) 4.5px, var(--outline) 5px 6px, transparent 6.5px),
-    radial-gradient(circle at 23px 6px, var(--olive) 4.5px, var(--outline) 5px 6px, transparent 6.5px),
-    radial-gradient(circle at 40px 6px, var(--accent) 4.5px, var(--outline) 5px 6px, transparent 6.5px);
+    radial-gradient(circle at 6px 6px, var(--vermillion) 4.5px, var(--outline) 5px 6px, transparent 6.5px), /* ds-ignore: les trois pastilles de la barre de fenêtre sont un décor voulu */
+    radial-gradient(circle at 23px 6px, var(--olive) 4.5px, var(--outline) 5px 6px, transparent 6.5px), /* ds-ignore: les trois pastilles de la barre de fenêtre sont un décor voulu */
+    radial-gradient(circle at 40px 6px, var(--accent) 4.5px, var(--outline) 5px 6px, transparent 6.5px); /* ds-ignore: les trois pastilles de la barre de fenêtre sont un décor voulu */
 }
 
 /* Cartes d'accueil : une fenêtre (barre + contenu) posée sur deux calques de couleur.
@@ -433,6 +433,7 @@ textarea::placeholder {
     --olive-tint: rgba(90, 94, 39, 0.12);
     color-scheme: light;
   }
+  /* ds-ignore: à l'impression, la page doit rester blanche pour économiser l'encre */
   html, body { height: auto; background: #fff; }
   /* Seul le CV s'imprime */
   body * { visibility: hidden; }

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAnswerText, loadAnswers } from '../data/knowledgeBase';
 import { prefersReducedMotion } from '../lib/a11y';
-import { matchIntent, splitWords } from '../lib/matcher';
+import { detectLang, isFollowUp, matchIntent, rankIntents, splitWords } from '../lib/matcher';
+import { countUnanswered } from '../lib/analytics';
 import type { Lang, Message, ModelId } from '../types';
 
 const THINKING_MS = 450;
@@ -12,6 +13,13 @@ export interface StreamState {
   id: string;
   /** Nombre de mots déjà affichés (0 = phase de « réflexion ») */
   count: number;
+}
+
+interface Extra {
+  /** Langue de la réponse : celle de la question si elle est claire */
+  lang?: Lang;
+  /** Autres intentions proposées sous la réponse */
+  suggest?: string[];
 }
 
 /**
@@ -29,6 +37,8 @@ export function useChat(lang: Lang, model: ModelId) {
   const seq = useRef(0);
   const langRef = useRef(lang);
   langRef.current = lang;
+  // Dernière intention répondue : sert aux relances courtes (« et les résultats ? »)
+  const lastIntent = useRef<string | null>(null);
 
   const setStream = (s: StreamState | null) => {
     streamRef.current = s;
@@ -43,14 +53,15 @@ export function useChat(lang: Lang, model: ModelId) {
   useEffect(() => clearTimer, []);
 
   const respond = useCallback(
-    (user: { text?: string; questionOf?: string }, intentId: string) => {
+    (user: { text?: string; questionOf?: string }, intentId: string, extra: Extra = {}) => {
       clearTimer();
       const uid = `m${++seq.current}`;
       const aid = `m${++seq.current}`;
+      const answerLang: Lang = extra.lang ?? langRef.current;
       setMessages((prev) => [
         ...prev,
         { id: uid, role: 'user', ...user },
-        { id: aid, role: 'assistant', intentId, model },
+        { id: aid, role: 'assistant', intentId, model, lang: answerLang, suggest: extra.suggest },
       ]);
       setStream({ id: aid, count: 0 });
       // Les réponses sont en général déjà chargées ; sinon, la « réflexion » dure le temps qu’elles arrivent
@@ -63,7 +74,7 @@ export function useChat(lang: Lang, model: ModelId) {
           return;
         }
         // Longueur calculée une fois par réponse, pas à chaque mot
-        const total = splitWords(getAnswerText(intentId, langRef.current, model)).length;
+        const total = splitWords(getAnswerText(intentId, answerLang, model)).length;
         timer.current = window.setInterval(() => {
           const s = streamRef.current;
           if (!s || s.id !== aid) return;
@@ -80,18 +91,40 @@ export function useChat(lang: Lang, model: ModelId) {
     [model],
   );
 
-  /** Question libre : passe par le moteur de correspondance. Renvoie l'intention trouvée. */
+  /** Question libre : moteur de correspondance, langue de la question, relances et suggestions. */
   const askText = useCallback(
     (text: string) => {
-      const intentId = matchIntent(text);
-      respond({ text }, intentId);
+      const questionLang = detectLang(text) ?? undefined;
+      let intentId = matchIntent(text);
+      let suggest: string[] = [];
+      const ranked = rankIntents(text);
+
+      if (intentId === 'fallback' && lastIntent.current && isFollowUp(text)) {
+        // Relance courte sans sujet précis : on reste sur le sujet précédent
+        intentId = lastIntent.current;
+      } else if (intentId === 'fallback') {
+        suggest = ranked.filter((r) => r.score >= 2).slice(0, 3).map((r) => r.id);
+        countUnanswered();
+      } else if (ranked[1] && ranked[1].score >= 3 && ranked[0].score - ranked[1].score <= 2) {
+        // Deux sujets à égalité : la réponse la plus probable, et l'autre en proposition
+        suggest = [ranked[1].id];
+      }
+
+      if (intentId !== 'fallback') lastIntent.current = intentId;
+      respond({ text }, intentId, { lang: questionLang, suggest });
       return intentId;
     },
     [respond],
   );
 
   /** Question prédéfinie (prompt suggéré, étude de cas, relance). */
-  const askIntent = useCallback((intentId: string) => respond({ questionOf: intentId }, intentId), [respond]);
+  const askIntent = useCallback(
+    (intentId: string) => {
+      if (intentId !== 'fallback') lastIntent.current = intentId;
+      respond({ questionOf: intentId }, intentId);
+    },
+    [respond],
+  );
 
   const stop = useCallback(() => {
     clearTimer();
@@ -106,6 +139,7 @@ export function useChat(lang: Lang, model: ModelId) {
     clearTimer();
     setStream(null);
     setMessages([]);
+    lastIntent.current = null;
   }, []);
 
   return { messages, stream, isStreaming: stream !== null, askText, askIntent, stop, reset };

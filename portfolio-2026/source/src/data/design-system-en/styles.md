@@ -1,4 +1,4 @@
-<!-- source-hash: 61af084d2979 -->
+<!-- source-hash: 71d4affc74e4 -->
 # Styles
 
 Colour, typography, shapes, elevation, icons. The source of truth for values remains `src/index.css`:
@@ -47,10 +47,10 @@ The dark theme uses the same tokens, with its own values in `src/index.css`.
 |---|---|---|
 | Solid olive | Main action | `bg-olive` + `text-olive-fg` |
 | Pale olive | Positive element: tag, result | `bg-olive-tint` + `text-olive-text` |
-| Burgundy | Secondary action as an icon button, step number, icon badge, link, monogram | `bg-accent` + `text-accent-fg`, `bg-accent-tint` + `text-accent-text` |
-| Turquoise | What comes from the AI | `bg-[var(--ai-tint)]` + `text-[var(--ai-text)]` |
+| Burgundy | Secondary action as an icon button, step number, icon badge, link, answer heading, card layer, base of a button with a burgundy badge | `bg-accent` + `text-accent-fg`, `bg-accent-tint` + `text-accent-text` |
+| Turquoise | What comes from the AI, and only that: never as decoration (layer, base, bubble, background) | `bg-[var(--ai-tint)]` + `text-[var(--ai-text)]` |
 | Orange | Friction point, alert | `bg-[var(--warn-tint)]` + `text-[var(--warn-text)]` |
-| Vermilion | Punctuation: list bullet, caret, small arrow | `bg-vermillion`, `text-vermillion` |
+| Vermilion | Punctuation and small elements: bullet, caret, small arrow, send button, card layer. Never a text, never a large surface | `bg-vermillion`, `text-vermillion` |
 
 ### Reserved tokens
 

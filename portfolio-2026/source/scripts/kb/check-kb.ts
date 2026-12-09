@@ -12,7 +12,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { intents, intentsById, getAnswerText, loadAnswers } from '../../src/data/knowledgeBase';
-import { matchIntent } from '../../src/lib/matcher';
+import { matchIntent, normalize } from '../../src/lib/matcher';
 import { ui } from '../../src/data/i18n';
 import { projects, personalProjects } from '../../src/data/profile';
 import { dsStrings, getDsPages } from '../../src/data/designSystem';
@@ -183,6 +183,18 @@ for (const file of SOURCES) {
       }
     });
 }
+
+// Un mot-clé qui ne survit pas à la normalisation de la question ne correspondra jamais
+// (ex. une apostrophe typographique : « carte d’experience » ne pouvait pas marcher).
+const keywordProblems: string[] = [];
+let keywordCount = 0;
+for (const i of intents) {
+  for (const [term] of i.keywords) {
+    keywordCount += 1;
+    if (normalize(term) !== term) keywordProblems.push(`${i.id} : « ${term} » ne correspondra jamais`);
+  }
+}
+report('Mots-clés : des termes ne peuvent jamais correspondre', keywordProblems, `Mots-clés : ${keywordCount} termes, tous reconnaissables`);
 
 report(
   'Rendu : des réponses risquent de mal s’afficher',

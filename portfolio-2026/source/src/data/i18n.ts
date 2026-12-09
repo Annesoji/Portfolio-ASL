@@ -21,6 +21,8 @@ export interface UIStrings {
   /** Accessibilité : onglets, annonce de fin de réponse, lien d’évitement, titre caché de la conversation */
   openDocs: string;
   answerReady: string;
+  /** Propositions quand la question n'est pas claire */
+  didYouMean: string;
   skipToContent: string;
   chatHeading: string;
   /** Exemple de question raccourci, pour les petits écrans */
@@ -80,6 +82,7 @@ export const ui: Record<Lang, UIStrings> = {
     model: 'Niveau de détail',
     openDocs: 'Onglets ouverts',
     answerReady: 'Réponse de l’assistant terminée.',
+    didYouMean: 'Vouliez-vous dire ?',
     skipToContent: 'Aller au contenu',
     chatHeading: 'Conversation avec l’assistant d’Anne-Sophie',
     placeholderShort: 'Posez votre question…',
@@ -162,6 +165,7 @@ export const ui: Record<Lang, UIStrings> = {
     model: 'Level of detail',
     openDocs: 'Open tabs',
     answerReady: 'The assistant’s answer is complete.',
+    didYouMean: 'Did you mean?',
     skipToContent: 'Skip to content',
     chatHeading: 'Conversation with Anne-Sophie’s assistant',
     placeholderShort: 'Ask your question…',

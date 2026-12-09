@@ -1,11 +1,11 @@
-import{c as e}from"./index-t15U3Bin.js";/**
+import{c as e}from"./index-sB-8a9eP.js";/**
  * @license lucide-react v0.460.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
- */const o=e("Copy",[["rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2",key:"17jyea"}],["path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",key:"zix9uf"}]]),n=`---
+ */const i=e("Copy",[["rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2",key:"17jyea"}],["path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",key:"zix9uf"}]]),n=`---
 name: asl-design-system
-description: Design System du portfolio d’Anne-Sophie Leroy — couleurs par tokens, surfaces neutres et unies, ombre réservée, sens des couleurs, structure des composants (boutons, tags, cartes, menus), hiérarchie des actions, mise en page et typographie sans majuscules. À utiliser dès qu’on crée ou modifie un composant, un écran, un style, une couleur ou un bouton dans ce projet, même si la demande ne parle pas de « design system » (par exemple « ajoute une carte », « rends ce bloc plus visible », « crée une bannière »).
+description: Design System du portfolio d’Anne-Sophie Leroy — couleurs par tokens, surfaces neutres et unies, ombre réservée, sens des couleurs, structure des composants (boutons, tags, cartes, menus), hiérarchie des actions, mise en page et typographie sans majuscules. À utiliser dès qu’on crée ou modifie un composant, un écran, un style, une couleur ou un bouton dans ce projet, même si la demande ne parle pas de « design system » (par exemple « ajoute une carte », « rends ce bloc plus visible », « crée une bannière »). Demandes en anglais aussi, comme « add a card », « button style », « dark mode » ou « accessible colour ». Pas pour écrire ou corriger le texte des réponses de l’assistant (src/data/knowledgeBase.ts, kbAnswers.ts).
 ---
 
 # Design System du portfolio ASL
@@ -125,6 +125,13 @@ Sans argument, il vérifie tout \`src/\`. Il signale deux niveaux :
 - \`?\` à vérifier : le script ne peut pas trancher seul (une ombre, une surface colorée). Regarde si l’usage est légitime.
 
 Le script ne voit pas tout. Il ne juge ni le sens d’une couleur (règle 4), ni la structure d’un composant (icône à droite, carte de suggestion), ni la composition : un texte qui en recouvre un autre lui échappe. Ces points restent les tiens.
+
+Avant de rendre le composant, vérifie aussi à la main :
+
+- aucun texte écrit en dur dans le composant : tout passe par \`i18n.ts\`, en français et en anglais ;
+- chaque couleur a le sens prévu par son tableau (règle 4) ;
+- l’icône est à droite du libellé, et un bouton à icône seule porte un \`aria-label\` ;
+- le composant est juste dans les deux thèmes, à 375 px comme à 1280 px.
 
 Si tu as changé une couleur dans \`src/index.css\`, lance aussi \`npm run check:a11y\` : il recalcule les contrastes dans les deux thèmes et bloque sous le seuil AA.
 
@@ -726,10 +733,10 @@ Le thème sombre suit les mêmes tokens, avec des valeurs à part dans \`src/ind
 |---|---|---|
 | Olive plein | Action principale | \`bg-olive\` + \`text-olive-fg\` |
 | Olive pâle | Élément positif : tag, résultat | \`bg-olive-tint\` + \`text-olive-text\` |
-| Bordeaux | Action secondaire en bouton-icône, numéro d’étape, pastille d’icône, lien, monogramme | \`bg-accent\` + \`text-accent-fg\`, \`bg-accent-tint\` + \`text-accent-text\` |
-| Turquoise | Ce qui vient de l’IA | \`bg-[var(--ai-tint)]\` + \`text-[var(--ai-text)]\` |
+| Bordeaux | Action secondaire en bouton-icône, numéro d’étape, pastille d’icône, lien, titre d’une réponse, calque de carte, socle d’un bouton à pastille bordeaux | \`bg-accent\` + \`text-accent-fg\`, \`bg-accent-tint\` + \`text-accent-text\` |
+| Turquoise | Ce qui vient de l’IA, et seulement ça : jamais en décoration (calque, socle, bulle, fond) | \`bg-[var(--ai-tint)]\` + \`text-[var(--ai-text)]\` |
 | Orange | Point de friction, alerte | \`bg-[var(--warn-tint)]\` + \`text-[var(--warn-text)]\` |
-| Vermillon | Ponctuation : puce de liste, curseur, petite flèche | \`bg-vermillion\`, \`text-vermillion\` |
+| Vermillon | Ponctuation et petits éléments : puce, curseur, petite flèche, bouton d’envoi, calque de carte. Jamais un texte, jamais une grande surface | \`bg-vermillion\`, \`text-vermillion\` |
 
 ### Tokens réservés
 
@@ -825,16 +832,18 @@ Une seule bibliothèque, \`lucide-react\`, entre 12 et 18 px.
 - Une icône décorative porte \`aria-hidden\`.
 `,a=`#!/usr/bin/env node
 /**
- * Vérifie les règles du Design System ASL contrôlables automatiquement (couleurs, fonds, ombres, majuscules) dans des fichiers .tsx / .jsx.
+ * Vérifie les règles du Design System ASL contrôlables automatiquement, dans les composants (.tsx, .jsx)
+ * et dans les feuilles de style (.css) : couleurs, fonds, ombres, majuscules, valeurs inventées.
  *
  *   node .claude/skills/asl-design-system/scripts/check.mjs               → tout src/
  *   node .claude/skills/asl-design-system/scripts/check.mjs src/a.tsx …   → fichiers donnés
  *
  * Sortie : une ligne par écart (fichier:ligne, règle, extrait). Code de retour 1 s'il y a une erreur.
- * Les « à vérifier » ne font pas échouer : ils demandent un regard humain.
+ * Les « à vérifier » ne font pas échouer : ils demandent un regard humain (valeur inventée, grande surface).
  *
- * Pour assumer un écart, écrire sur la même ligne ou la ligne précédente :
+ * Pour assumer un écart, écrire sur la même ligne ou la ligne précédente, avec la raison :
  *   // ds-ignore: la raison
+ * Sans raison, l'écart reste une erreur.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -842,10 +851,29 @@ import { join, relative } from 'node:path';
 const STANDARD =
   'red|blue|green|gray|grey|slate|zinc|neutral|stone|amber|yellow|orange|lime|emerald|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose|white|black';
 
+/** Espaces de noms de couleur CSS (hsl, oklch…) : une couleur doit venir d'un token. */
+const COLOR_FUNCTIONS = /\\b(?:hsla?|oklch|oklab|lab|lch|hwb|color)\\(/g;
+
+/**
+ * Propriétés qui portent une couleur, écrites en style en ligne (style={{ color: 'red' }}) ou en CSS.
+ */
+const NAMED_COLOR_STYLE = new RegExp(
+  \`\\\\b(?:color|backgroundColor|background|borderColor|fill|stroke|outlineColor)\\\\s*:\\\\s*['"](?:\${STANDARD}|transparent|currentColor)['"]\`,
+  'g',
+);
+
+/**
+ * Valeurs inventées : une classe Tailwind avec une valeur entre crochets. Les tailles déjà utilisées
+ * par le portfolio sont tolérées ; le reste demande un regard (un jeton existe-t-il ?).
+ */
+const ARBITRARY = /(?<![\\w-])(?:p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|w|h|min-w|min-h|max-w|max-h|rounded|top|bottom|left|right|inset|leading|tracking|z|duration|text|basis|grid-cols)-\\[[^\\]]+\\]/g;
+
 /** Chaque contrôle : règle du skill, niveau, motif, message. */
 const CHECKS = [
-  { rule: 1, level: 'erreur', re: /#[0-9a-fA-F]{3,8}\\b/g, msg: 'couleur écrite en dur (hex) : utiliser un token' },
+  { rule: 1, level: 'erreur', re: /#[0-9a-fA-F]{3,8}\\b/g, msg: 'couleur écrite en dur (hex) : utiliser un token', context: /(?<=["'\`(\\[:,=\\s])#[0-9a-fA-F]{3,8}\\b/g },
   { rule: 1, level: 'erreur', re: /\\brgba?\\(/g, msg: 'couleur écrite en dur (rgb) : utiliser un token' },
+  { rule: 1, level: 'erreur', re: COLOR_FUNCTIONS, msg: 'couleur écrite en dur (hsl, oklch…) : utiliser un token' },
+  { rule: 1, level: 'erreur', re: NAMED_COLOR_STYLE, msg: 'couleur nommée en style en ligne : utiliser un token' },
   {
     rule: 1,
     level: 'erreur',
@@ -854,8 +882,9 @@ const CHECKS = [
   },
   { rule: 1, level: 'erreur', re: /\\bdark:/g, msg: 'préfixe dark: — le thème passe par les tokens' },
   { rule: 2, level: 'erreur', re: /\\b(?:bg-gradient-to-[a-z]+|bg-\\[(?:linear|radial|conic)-gradient)|(?:linear|radial|conic)-gradient\\(/g, msg: 'dégradé : les fonds sont unis' },
-  { rule: 2, level: 'erreur', re: /\\bbg-\\[url\\(|backgroundImage/g, msg: 'texture ou image de fond : les fonds sont unis' },
+  { rule: 2, level: 'erreur', re: /\\bbg-\\[url\\(|backgroundImage|background-image:\\s*url\\(/g, msg: 'texture ou image de fond : les fonds sont unis' },
   { rule: 2, level: 'erreur', re: /(?<!backdrop-)\\bblur-(?:2xl|3xl|\\[)/g, msg: 'halo flou décoratif : les fonds sont unis' },
+  { rule: 2, level: 'erreur', re: /\\bbackdrop-(?:blur|filter)\\b|backdrop-filter\\s*:/g, msg: 'effet de verre (flou d’arrière-plan) : les fonds sont unis' },
   {
     rule: 2,
     level: 'à vérifier',
@@ -865,9 +894,14 @@ const CHECKS = [
   { rule: 3, level: 'erreur', re: /\\b(?:drop-)?shadow-(?!signature\\b|none\\b)[\\w[\\]().,%#/-]+/g, msg: 'ombre floue : le relief passe par un calque plein (card-window, socle des boutons, shadow-signature)' },
   // le mot « shadow » seul n'est une classe que dans un attribut de classes, pas dans un texte
   { rule: 3, level: 'erreur', onlyIn: /class(?:Name)?=|cls:/, re: /(?<![\\w-])shadow(?![\\w-])/g, msg: 'ombre floue : le relief passe par un calque plein (card-window, socle des boutons, shadow-signature)' },
-  { rule: 'typo', level: 'erreur', onlyIn: /class(?:Name)?=|cls:|\`/, re: /(?<![\\w-])uppercase(?![\\w-])/g, msg: 'texte tout en majuscules : casse normale partout (fondations.md)' },
+  { rule: 3, level: 'erreur', re: /box-shadow\\s*:\\s*[^;}]*?-?\\d+(?:\\.\\d+)?px\\s+-?\\d+(?:\\.\\d+)?px\\s+(?!0(?:px)?\\b)\\d+(?:\\.\\d+)?px/g, msg: 'ombre floue (rayon non nul) : le relief passe par un calque plein' },
+  { rule: 3, level: 'erreur', re: /drop-shadow\\(/g, msg: 'ombre floue (drop-shadow) : le relief passe par un calque plein' },
+  { rule: 'typo', level: 'erreur', onlyIn: /class(?:Name)?=|cls:|\`|textTransform|text-transform/, re: /(?<![\\w-])uppercase(?![\\w-])/g, msg: 'texte tout en majuscules : casse normale partout (fondations.md)' },
   { rule: 3, level: 'à vérifier', re: /\\bshadow-signature\\b/g, msg: 'socle plein : réservé à ce qui se clique (boutons, zone de saisie, relances)' },
+  { rule: 'valeur', level: 'à vérifier', re: ARBITRARY, msg: 'valeur inventée entre crochets : un jeton existe-t-il ? (sinon, la valeur demande une décision)' },
 ];
+
+const SCANNED = /\\.(tsx|jsx|css)$/;
 
 function listFiles(target) {
   const st = statSync(target);
@@ -875,39 +909,62 @@ function listFiles(target) {
   return readdirSync(target).flatMap((name) => {
     if (name === 'node_modules' || name.startsWith('.')) return [];
     const p = join(target, name);
-    return statSync(p).isDirectory() ? listFiles(p) : /\\.(tsx|jsx)$/.test(name) ? [p] : [];
+    return statSync(p).isDirectory() ? listFiles(p) : SCANNED.test(name) ? [p] : [];
   });
+}
+
+/**
+ * Le code qui compte : sans commentaires, et sans les adresses et identifiants (href, src, id, to),
+ * où « #faded » n'est pas une couleur.
+ */
+function codeOf(line, isCss) {
+  // Dans une feuille de style, une couleur n'est écrite en dur que dans la définition d'un token (--nom: valeur)
+  if (isCss && /^\\s*--[\\w-]+\\s*:/.test(line)) return '';
+  let code = isCss ? line.replace(/\\/\\*.*?\\*\\//g, '') : line.replace(/\\/\\/.*$/, '').replace(/\\/\\*.*?\\*\\//g, '').replace(/^\\s*\\*.*$/, '');
+  code = code.replace(/\\b(?:href|src|id|to)=(?:"[^"]*"|'[^']*'|\\{[^}]*\\})/g, '');
+  return code;
 }
 
 const targets = process.argv.slice(2);
 const files = (targets.length ? targets : ['src']).flatMap(listFiles);
 const findings = [];
+const ignores = [];
 
 for (const file of files) {
-  const lines = readFileSync(file, 'utf8').split('\\n');
-  lines.forEach((line, i) => {
-    const ignored = /ds-ignore:/.test(line) || (i > 0 && /ds-ignore:/.test(lines[i - 1]));
-    // les commentaires ne sont pas du code affiché
-    const code = line.replace(/\\/\\/.*$/, '').replace(/\\/\\*.*?\\*\\//g, '').replace(/^\\s*\\*.*$/, '');
+  const isCss = file.endsWith('.css');
+  const original = readFileSync(file, 'utf8').split('\\n');
+  // Les commentaires sur plusieurs lignes ne sont pas du code : on les vide, en gardant les retours à la ligne
+  const stripped = readFileSync(file, 'utf8')
+    .replace(/\\/\\*[\\s\\S]*?\\*\\//g, (m) => m.replace(/[^\\n]/g, ' '))
+    .split('\\n');
+  original.forEach((line, i) => {
+    const marker = /ds-ignore:\\s*(.*)$/.exec(line) ?? (i > 0 ? /ds-ignore:\\s*(.*)$/.exec(original[i - 1]) : null);
+    const reason = marker ? marker[1].replace(/\\*\\/.*$/, '').trim() : null;
+    const code = codeOf(stripped[i], isCss);
     for (const c of CHECKS) {
       if (c.onlyIn && !c.onlyIn.test(code)) continue;
-      for (const m of code.matchAll(c.re)) {
-        findings.push({ file: relative(process.cwd(), file), line: i + 1, ...c, hit: m[0].slice(0, 60), ignored });
+      const pattern = c.context ?? c.re;
+      for (const m of code.matchAll(pattern)) {
+        const finding = { file: relative(process.cwd(), file), line: i + 1, ...c, hit: m[0].slice(0, 60) };
+        if (reason) {
+          if (reason.length > 0) ignores.push({ ...finding, reason });
+          // un ds-ignore sans raison ne masque rien
+          if (reason.length > 0) continue;
+        }
+        findings.push(finding);
       }
     }
+    if (marker && !reason) findings.push({ file: relative(process.cwd(), file), line: i + 1, rule: 'ignore', level: 'erreur', msg: 'ds-ignore sans raison : écrire la raison après « ds-ignore: »', hit: 'ds-ignore:' });
   });
 }
 
-const active = findings.filter((f) => !f.ignored);
-const errors = active.filter((f) => f.level === 'erreur');
-const reviews = active.filter((f) => f.level === 'à vérifier');
-const ignoredCount = findings.length - active.length;
+const errors = findings.filter((f) => f.level === 'erreur');
+const reviews = findings.filter((f) => f.level === 'à vérifier');
 
 for (const f of [...errors, ...reviews]) {
   console.log(\`\${f.level === 'erreur' ? '✗' : '?'} \${f.file}:\${f.line}  règle \${f.rule}  \${f.msg}  →  \${f.hit}\`);
 }
-console.log(
-  \`\\n\${files.length} fichier(s) · \${errors.length} erreur(s) · \${reviews.length} à vérifier · \${ignoredCount} écart(s) assumé(s) (ds-ignore)\`,
-);
+for (const f of ignores) console.log(\`  ↷ \${f.file}:\${f.line}  assumé : \${f.reason}\`);
+console.log(\`\\n\${files.length} fichier(s) · \${errors.length} erreur(s) · \${reviews.length} à vérifier · \${ignores.length} écart(s) assumé(s) (ds-ignore)\`);
 process.exit(errors.length ? 1 : 0);
-`,l="asl-design-system/",u="https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/",c=[{path:"SKILL.md",content:n},{path:"references/fondations.md",content:s},{path:"references/styles.md",content:r},{path:"references/composants.md",content:t},{path:"scripts/check.mjs",content:a}];export{o as C,l as S,r as a,u as b,t as c,c as d,s as f,n as s};
+`,l="asl-design-system/",u="https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/",c=[{path:"SKILL.md",content:n},{path:"references/fondations.md",content:s},{path:"references/styles.md",content:r},{path:"references/composants.md",content:t},{path:"scripts/check.mjs",content:a}];export{i as C,l as S,r as a,u as b,t as c,c as d,s as f,n as s};

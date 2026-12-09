@@ -7,7 +7,12 @@ export type AttachmentId = 'skill' | 'covenant' | 'ds' | 'grdf' | 'vitalize';
 export type Localized<T = string> = Record<Lang, T>;
 
 /** [terme normalisé (sans accent, minuscule), poids] */
-export type Keyword = [string, number];
+/**
+ * Mot-clé : [terme, poids]. Un troisième élément, si présent, donne les mots qui doivent aussi figurer
+ * dans la question pour que le terme compte (une « association »). Ex. : la ville ne compte que si la
+ * question parle de déménagement, de poste ou de lieu de travail : « météo à Marseille » n'est pas une question de disponibilité.
+ */
+export type Keyword = [string, number] | [string, number, string[]];
 
 export interface AnswerVariants {
   /** Réponse équilibrée (Réponse complète) */
@@ -51,6 +56,10 @@ export interface AssistantMessage {
   model: ModelId;
   /** Nombre de mots affichés si la génération a été stoppée */
   stoppedAt?: number;
+  /** Langue de la réponse : celle de la question, si elle diffère de l'interface */
+  lang?: Lang;
+  /** Autres intentions proposées (« Vouliez-vous dire… ») */
+  suggest?: string[];
 }
 
 export type Message = UserMessage | AssistantMessage;

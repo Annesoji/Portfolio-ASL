@@ -1341,11 +1341,11 @@ Un Design System classique documente pour des personnes. Un skill rend ces même
 La page n’a pas de contenu à elle : elle affiche directement les fichiers du skill. Un script vérifie que la version anglaise suit chaque modification de la version française. Ce que vous lisez est ce que l’IA applique : [voir le skill sur GitHub](https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/SKILL.md).
 
 ### Ce que ça change
-Même demande confiée à deux agents, sur un projet vide : ==7 critères sur 7== respectés avec le skill, ==3 sur 7== sans. Anne-Sophie l’a conçu et testé avec Claude Code, en corrigeant la règle après chaque test.`,
+Même demande confiée à deux agents, sur un projet vide, un seul essai par version : ==7 critères sur 7== respectés avec le skill, ==3 sur 7== sans. Anne-Sophie l’a conçu et testé avec Claude Code, en corrigeant la règle après chaque test.`,
         express: `- **Un Design System lisible par l’IA** : la démarche qu’elle mène avec son équipe dans une banque d’investissement, testée ici de bout en bout.
 - **Une page** en trois niveaux (fondations, styles, composants), avec des tokens, un thème clair et sombre, et des contrastes AA vérifiés.
 - **Un skill** : les mêmes règles, chacune avec sa raison, et un script de vérification.
-- **Résultat du test** : ==7 critères sur 7== avec le skill, ==3 sur 7== sans.`,
+- **Résultat du test** (un seul essai) : ==7 critères sur 7== avec le skill, ==3 sur 7== sans.`,
       },
       en: {
         standard: `Yes: this portfolio has its own Design System, readable by a person as well as by an AI. It is the approach Anne-Sophie leads with her team at an investment bank to make a Design System usable by AI. Here, she applied it end to end.
@@ -1373,11 +1373,11 @@ A classic Design System documents for people. A skill makes those same rules **a
 The page has no content of its own: it displays the skill files directly. A script checks that the English version follows every change to the French one. What you read is what the AI applies: [see the skill on GitHub](https://github.com/Annesoji/Portfolio-ASL/blob/main/portfolio-2026/source/.claude/skills/asl-design-system/SKILL.md).
 
 ### What it changes
-The same request given to two agents, on an empty project: ==7 criteria out of 7== met with the skill, ==3 out of 7== without. Anne-Sophie designed and tested it with Claude Code, fixing the rule after each test.`,
+The same request given to two agents, on an empty project, one trial per version: ==7 criteria out of 7== met with the skill, ==3 out of 7== without. Anne-Sophie designed and tested it with Claude Code, fixing the rule after each test.`,
         express: `- **An AI-readable Design System**: the approach she leads with her team at an investment bank, tested here end to end.
 - **A page** on three levels (foundations, styles, components), with tokens, light and dark themes, and checked AA contrasts.
 - **A skill**: the same rules, each with its reason, and a check script.
-- **Test result**: ==7 criteria out of 7== with the skill, ==3 out of 7== without.`,
+- **Test result** (one trial): ==7 criteria out of 7== with the skill, ==3 out of 7== without.`,
       },
     },
   'education': {

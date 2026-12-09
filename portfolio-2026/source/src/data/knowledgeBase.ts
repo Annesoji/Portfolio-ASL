@@ -1,6 +1,9 @@
 import type { Intent, IntentAnswers, Lang, ModelId } from '../types';
 import { careerIntents } from './kbCareer';
 
+/** Mots qui donnent son sens à un lieu : « Marseille » seul ne suffit pas, « poste à Marseille » oui. */
+const LIEU = ['work', 'would', 'move', 'bouger', 'travaill', 'poste', 'localis', 'location', 'ville', 'habite', 'base', 'demenag', 'relocat', 'hybrid', 'mobil', 'deplac', 'ou', 'where', 'based', 'live', 'venir', 'sur site', 'on site', 'remote', 'teletravail', 'recherch', 'cherch', 'dispo', 'quand', 'when'];
+
 /**
  * Base de connaissances d’Anne-Sophie Leroy.
  *
@@ -27,6 +30,7 @@ export const intents: Intent[] = [
       ['valeur ajoutee', 4], ['added value', 4], ['summar', 3], ['resum', 2], ['30 secondes', 4],
       ['30 seconds', 4], ['about her', 4], ['sets her apart', 5], ['pourquoi elle', 4], ['why her', 4],
       ['why hire', 5], ['recrut', 4], ['embauch', 4], ['hire', 4], ['anne sophie', 2],
+      ['candidat', 4], ['candidate', 4], ['plutot qu', 5],
     ],
     followUps: ['ai', 'impact', 'background'],
     actions: ['cv'],
@@ -45,6 +49,7 @@ export const intents: Intent[] = [
       ['agent', 3], ['prompt', 4], ['workflow', 4], ['automatis', 3], ['automat', 3], ['design ops', 5],
       ['designops', 5], ['intelligence artificielle', 5], ['artificial intelligence', 5], ['llm', 4],
       ['genai', 4], ['industrialis', 4], ['industrializ', 4],
+      ['cursor', 5], ['copilot', 5], ['chatgpt', 6], ['midjourney', 4], ['gemini', 4], ['gpt', 5],
     ],
     attachment: 'skill',
     followUps: ['bnp', 'responsibleai', 'designsystem'],
@@ -63,6 +68,7 @@ export const intents: Intent[] = [
       ['mesur', 4], ['measur', 4], ['performance', 3], ['roi', 4], ['succes', 3], ['success', 3],
       ['achievement', 4], ['reussite', 4], ['numbers', 4], ['retours utilisateurs', 5],
       ['user feedback', 5], ['dette design', 5], ['design debt', 5], ['apport', 3],
+      ['valeur du design', 6], ['prouv', 4], ['prove', 4],
     ],
     followUps: ['success', 'bnp', 'kering'],
   },
@@ -80,6 +86,7 @@ export const intents: Intent[] = [
       ['opportunit', 4], ['souhait', 3], ['ideal', 3], ['seeking', 4], ['type d equipe', 4], ['kind of team', 4],
       ['projet professionnel', 5], ['next step', 4], ['motivation', 4], ['ambition', 4], ['position', 3],
       ['lead', 3], ['evoluer', 4], ['evolution', 3], ['growth', 3], ['secteur', 3], ['sector', 3],
+      ['startup', 5], ['scale up', 5], ['scaleup', 5], ['recherche active', 6], ['en recherche', 6],
     ],
     followUps: ['whyleave', 'future', 'availability'],
     actions: ['email', 'booking', 'cv'],
@@ -190,6 +197,7 @@ export const intents: Intent[] = [
       ['indress', 6], ['broderie', 5], ['embroider', 5], ['creati', 3], ['histoire', 3], ['career', 3],
       ['background', 4], ['avant', 2], ['textile', 4], ['reconversion', 5], ['e commerce', 4], ['ecommerce', 4],
       ['trajectoire', 4], ['journey', 3], ['history', 3], ['work history', 5], ['arts', 3],
+      ['avant le design', 6], ['before design', 6],
     ],
     followUps: ['education', 'bnp', 'softskills'],
     actions: ['cv'],
@@ -208,6 +216,7 @@ export const intents: Intent[] = [
       ['strength', 3], ['discovery', 4], ['user research', 5], ['recherche utilisateur', 5], ['ux', 2], ['ui', 2],
       ['methode', 3], ['method', 3], ['process', 3], ['prototyp', 3], ['test utilisateur', 4], ['user test', 4],
       ['hard skills', 5], ['sait elle faire', 4], ['can she do', 4],
+      ['points forts', 6], ['best at', 6], ['forte en', 5], ['strengths', 5],
     ],
     followUps: ['stack', 'ai', 'designsystem'],
   },
@@ -258,7 +267,7 @@ export const intents: Intent[] = [
       ['sante', 6], ['health', 6], ['application de sante', 8],
       ['vitalize', 9], ['vitaliz', 9], ['bracelet', 7], ['montre connectee', 8], ['smartwatch', 7], ['watch', 6], ['wristband', 7], ['blueprint', 7], ['service blueprint', 8],
       ['charte graphique', 6], ['brand guidelines', 6], ['projet de master', 6], ['master project', 6], ['master 2', 5], ['sport', 4],
-      ['interview', 4], ['persona', 3], ['experience map', 4], ["carte d’experience", 4],
+      ['interview', 4], ['persona', 3, ['vitaliz', 'sante', 'bracelet', 'montre', 'sport', 'application', 'app', 'master', 'projet de']], ['experience map', 4], ['carte d experience', 4],
     ],
     attachment: 'vitalize',
     anchors: true,
@@ -386,13 +395,14 @@ export const intents: Intent[] = [
     },
     chip: { fr: 'Localisation & disponibilité', en: 'Location & availability' },
     keywords: [
-      ['bouger', 5], ['a nice', 6], ['toulon', 5], ['aix', 4], ['montpellier', 3],
+      ['bouger', 5], ['a nice', 6, LIEU], ['toulon', 5, LIEU], ['aix', 4, LIEU], ['montpellier', 3, LIEU],
       ['dispon', 6], ['availab', 6], ['mobilit', 6], ['remote', 5], ['teletravail', 6], ['preavis', 6],
-      ['notice', 5], ['localis', 5], ['location', 4], ['paris', 4], ['habite', 4], ['based', 4], ['relocat', 5],
+      ['notice', 5], ['localis', 5], ['location', 4], ['paris', 4, LIEU], ['habite', 4], ['based', 4], ['relocat', 5],
       ['freelance', 5], ['cdi', 5], ['contrat', 4], ['contract', 4], ['quand', 2], ['when can', 4], ['start date', 5],
       ['commencer', 4], ['hybride', 5], ['hybrid', 5], ['demenag', 5], ['deplacement', 4], ['ville', 3], ['where', 2],
-      ['ou est', 3], ['full time', 4], ['temps plein', 4], ['paca', 6], ['marseille', 5],
-      ['provence', 5], ['sud', 2],
+      ['ou est', 3], ['full time', 4], ['temps plein', 4], ['paca', 6, LIEU], ['marseille', 5, LIEU],
+      ['provence', 5, LIEU], ['sud', 2, LIEU],
+      ['temps partiel', 6], ['part time', 6], ['sur site', 5], ['on site', 5], ['jours par semaine', 4], ['days a week', 4],
     ],
     followUps: ['search', 'languages', 'profile'],
     actions: ['email', 'booking'],
@@ -408,6 +418,7 @@ export const intents: Intent[] = [
       ['appeler', 5], ['call', 3], ['reach', 4], ['ecrire', 4], ['rendez vous', 5], ['meeting', 4], ['entretien', 4],
       ['interview', 4], ['rencontrer', 5], ['meet', 4], ['numero', 4], ['coordonnees', 6], ['get in touch', 6],
       ['creneau', 5], ['reserver', 4], ['rdv', 5], ['book a call', 6], ['slot', 4],
+      ['parler', 5], ['talk to', 5], ['talk with', 5],
     ],
     followUps: ['search', 'profile', 'projects'],
     actions: ['email', 'booking', 'cv'],
@@ -420,7 +431,7 @@ export const intents: Intent[] = [
     chip: { fr: 'Voir son CV', en: 'See her CV' },
     keywords: [
       ['cv', 6], ['curriculum', 6], ['telecharg', 5], ['download', 5], ['pdf', 5], ['her resume', 5],
-      ['resume', 2],
+      ['resume', 3],
     ],
     followUps: ['profile', 'impact', 'contact'],
     actions: ['cv', 'email'],
@@ -435,6 +446,7 @@ export const intents: Intent[] = [
       ['ses projets', 6], ['show me her work', 7],
       ['projet', 3], ['project', 2], ['her projects', 5], ['all projects', 5], ['main projects', 6], ['principaux projets', 6], ['etude de cas', 6], ['etudes de cas', 6], ['case stud', 6], ['portfolio', 5],
       ['realisation', 5], ['mission', 4], ['client', 4], ['travaux', 4], ['her work', 5], ['reference', 4],
+      ['regarder en premier', 6], ['commencer par', 5], ['recommand', 4],
     ],
     followUps: ['bnp', 'covenant', 'grdf', 'vitalize'],
   },

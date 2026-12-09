@@ -46,10 +46,10 @@ Le thème sombre suit les mêmes tokens, avec des valeurs à part dans `src/inde
 |---|---|---|
 | Olive plein | Action principale | `bg-olive` + `text-olive-fg` |
 | Olive pâle | Élément positif : tag, résultat | `bg-olive-tint` + `text-olive-text` |
-| Bordeaux | Action secondaire en bouton-icône, numéro d’étape, pastille d’icône, lien, monogramme | `bg-accent` + `text-accent-fg`, `bg-accent-tint` + `text-accent-text` |
-| Turquoise | Ce qui vient de l’IA | `bg-[var(--ai-tint)]` + `text-[var(--ai-text)]` |
+| Bordeaux | Action secondaire en bouton-icône, numéro d’étape, pastille d’icône, lien, titre d’une réponse, calque de carte, socle d’un bouton à pastille bordeaux | `bg-accent` + `text-accent-fg`, `bg-accent-tint` + `text-accent-text` |
+| Turquoise | Ce qui vient de l’IA, et seulement ça : jamais en décoration (calque, socle, bulle, fond) | `bg-[var(--ai-tint)]` + `text-[var(--ai-text)]` |
 | Orange | Point de friction, alerte | `bg-[var(--warn-tint)]` + `text-[var(--warn-text)]` |
-| Vermillon | Ponctuation : puce de liste, curseur, petite flèche | `bg-vermillion`, `text-vermillion` |
+| Vermillon | Ponctuation et petits éléments : puce, curseur, petite flèche, bouton d’envoi, calque de carte. Jamais un texte, jamais une grande surface | `bg-vermillion`, `text-vermillion` |
 
 ### Tokens réservés
 

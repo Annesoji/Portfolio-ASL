@@ -1,13 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  // Les pages de revue des tests du skill sont rangées dans .claude/skills/asl-design-system-workspace/review-pages.
+  // Les pages de revue des tests du skill sont rangées dans .claude/eval-workspaces/asl-design-system-workspace/review-pages.
   // Elles gardent leurs styles en développement, mais n'alourdissent pas le CSS publié.
   content: [
     './index.html',
     './src/**/*.{ts,tsx}',
     ...(process.env.NODE_ENV === 'production'
       ? []
-      : ['./.claude/skills/asl-design-system-workspace/review-pages/**/*.{html,tsx}']),
+      : ['./.claude/eval-workspaces/asl-design-system-workspace/review-pages/**/*.{html,tsx}']),
   ],
   theme: {
     extend: {

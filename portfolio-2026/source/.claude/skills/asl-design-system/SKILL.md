@@ -1,6 +1,6 @@
 ---
 name: asl-design-system
-description: Design System du portfolio d’Anne-Sophie Leroy — couleurs par tokens, surfaces neutres et unies, ombre réservée, sens des couleurs, structure des composants (boutons, tags, cartes, menus), hiérarchie des actions, mise en page et typographie sans majuscules. À utiliser dès qu’on crée ou modifie un composant, un écran, un style, une couleur ou un bouton dans ce projet, même si la demande ne parle pas de « design system » (par exemple « ajoute une carte », « rends ce bloc plus visible », « crée une bannière »).
+description: Design System du portfolio d’Anne-Sophie Leroy — couleurs par tokens, surfaces neutres et unies, ombre réservée, sens des couleurs, structure des composants (boutons, tags, cartes, menus), hiérarchie des actions, mise en page et typographie sans majuscules. À utiliser dès qu’on crée ou modifie un composant, un écran, un style, une couleur ou un bouton dans ce projet, même si la demande ne parle pas de « design system » (par exemple « ajoute une carte », « rends ce bloc plus visible », « crée une bannière »). Demandes en anglais aussi, comme « add a card », « button style », « dark mode » ou « accessible colour ». Pas pour écrire ou corriger le texte des réponses de l’assistant (src/data/knowledgeBase.ts, kbAnswers.ts).
 ---
 
 # Design System du portfolio ASL
@@ -120,6 +120,13 @@ Sans argument, il vérifie tout `src/`. Il signale deux niveaux :
 - `?` à vérifier : le script ne peut pas trancher seul (une ombre, une surface colorée). Regarde si l’usage est légitime.
 
 Le script ne voit pas tout. Il ne juge ni le sens d’une couleur (règle 4), ni la structure d’un composant (icône à droite, carte de suggestion), ni la composition : un texte qui en recouvre un autre lui échappe. Ces points restent les tiens.
+
+Avant de rendre le composant, vérifie aussi à la main :
+
+- aucun texte écrit en dur dans le composant : tout passe par `i18n.ts`, en français et en anglais ;
+- chaque couleur a le sens prévu par son tableau (règle 4) ;
+- l’icône est à droite du libellé, et un bouton à icône seule porte un `aria-label` ;
+- le composant est juste dans les deux thèmes, à 375 px comme à 1280 px.
 
 Si tu as changé une couleur dans `src/index.css`, lance aussi `npm run check:a11y` : il recalcule les contrastes dans les deux thèmes et bloque sous le seuil AA.
 

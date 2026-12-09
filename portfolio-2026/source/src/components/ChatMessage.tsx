@@ -71,7 +71,9 @@ function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollow
   }
 
   const intent = getIntent(message.intentId);
-  const full = getAnswerText(message.intentId, lang, message.model);
+  // La langue de la réponse suit celle de la question quand elle est claire
+  const aLang = message.lang ?? lang;
+  const full = getAnswerText(message.intentId, aLang, message.model);
   const streaming = streamCount !== null;
   const limit = streaming ? streamCount : message.stoppedAt;
   const visible = limit === undefined || limit === null ? full : splitWords(full).slice(0, limit).join('');
@@ -227,14 +229,11 @@ function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollow
           </div>
         )}
 
-        {complete && isLast && intent.followUps && (
+        {complete && message.suggest && message.suggest.length > 0 && (
           <div className="rise mt-6">
-            <p className="eyebrow mb-3 flex items-center gap-3 text-muted">
-              <span>{t.followUps}</span>
-              <span className="h-px flex-1 bg-line" aria-hidden />
-            </p>
+            <p className="eyebrow mb-3 text-muted">{t.didYouMean}</p>
             <div className="flex flex-wrap gap-2">
-              {intent.followUps.map((id) => {
+              {message.suggest.map((id) => {
                 const f = getIntent(id);
                 return (
                   <button
@@ -242,7 +241,31 @@ function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollow
                     onClick={() => onFollowUp(id)}
                     className="t-all group inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated px-3.5 py-1.5 text-left text-sm text-ink hover:border-rule hover:bg-surface-2"
                   >
-                    {(f.chip ?? f.question)[lang]}
+                    {(f.chip ?? f.question)[aLang]}
+                    <ArrowUpRight size={14} className="shrink-0 text-vermillion" aria-hidden />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {complete && isLast && intent.followUps && (
+          <div className="rise mt-6">
+            <p className="eyebrow mb-3 flex items-center gap-3 text-muted">
+              <span>{t.followUps}</span>
+              <span className="h-px flex-1 bg-line" aria-hidden />
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {intent.followUps.filter((id) => !(message.suggest ?? []).includes(id)).map((id) => {
+                const f = getIntent(id);
+                return (
+                  <button
+                    key={id}
+                    onClick={() => onFollowUp(id)}
+                    className="t-all group inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated px-3.5 py-1.5 text-left text-sm text-ink hover:border-rule hover:bg-surface-2"
+                  >
+                    {(f.chip ?? f.question)[aLang]}
                     <ArrowUpRight size={14} className="shrink-0 text-vermillion" aria-hidden />
                   </button>
                 );

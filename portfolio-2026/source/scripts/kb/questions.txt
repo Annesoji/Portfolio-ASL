@@ -207,3 +207,112 @@ confidential|Peut-on voir ses projets sous NDA ?
 education|Connaît-elle le numérique responsable ?
 covenant|Qu'est-ce qu'un covenant ?
 softskills|Quels sont ses soft skills ?
+
+# Ajoutées après l’audit du moteur de réponses
+kering,impact|parle-moi de Kering et de ses chiffres
+fallback|quel temps fait-il
+fallback|quel temps fait il à Paris ?
+profile|pourquoi devrais-je l'embaucher plutôt qu'un autre
+seniority|a-t-elle déjà managé
+seniority|a t elle deja manage des gens
+salary|salaire
+salary|salaire ?
+salary|c'est quoi son TJM
+salary|What's her rate?
+availability|remote
+availability|remote ok ?
+availability|disponible quand
+availability|dispo quand ?
+availability|elle peut commencer quand
+availability|is she open to full remote?
+weaknesses|points faibles
+weaknesses|ses faiblesses
+stack|outils
+stack|Figma
+stack|figma?
+stack|Elle utilise Figma ou Sketch ?
+grdf|accessibilité
+grdf|accessibility experience?
+grdf|connait elle les WCAG
+designsystem|design system
+designsystem|design sytem
+designsystem|a-t-elle fait un DS ?
+ai|IA générative
+ai|generative AI
+ai|elle utilise chatgpt ?
+ai|Does she use Cursor or Copilot?
+failure|exemple d'échec
+failure|un exemple d'echec
+failure|tell me about a time she failed
+failure|un projet qui a mal tourné ?
+profile|Why should I pick her over other candidates?
+profile|en 3 mots, qui est-elle
+impact|des résultats chiffrés ?
+impact|any metrics?
+impact|ROI de son travail
+impact,kering|et ses résultats ?
+fallback,impact|et ensuite ?
+kering|Kering
+kering|kering app
+bnp|BNP Paribas
+bnp|sa mission dans la banque
+cdc|caisse des depots
+cdc|CDC
+grdf|gdrf
+covenant|covenants bancaires
+vitalize|vitalize
+vitalize|application santé
+bloombar|bloom bar
+rebrand|mcdo
+background|elle a fait quoi avant le design ?
+background|reconversion ?
+background|career change?
+education|quelle école ?
+education|bac+5 ?
+education|master ?
+languages|english level?
+languages|niveau d'anglais
+softskills|hobbies
+softskills|passions ?
+method|comment elle mène une interview utilisateur
+method|does she do discovery?
+method|personas ?
+method|wireframes
+method|prototypage
+collab|comment elle gère un stakeholder difficile
+collab|travail avec les devs front
+seniority|lead designer ?
+seniority|a-t-elle déjà été lead ?
+seniority|has she managed people?
+seniority|how senior is she
+search|elle cherche quoi comme job
+search|open to startups?
+search|intéressée par le secteur bancaire ?
+whyleave|pourquoi quitter le conseil ?
+future|où se voit-elle dans 5 ans ?
+future|where does she see herself in 5 years
+environment|quelle culture d'entreprise lui convient
+veille|quels podcasts écoute-t-elle
+contact|son numéro de téléphone
+contact|je voudrais lui parler
+contact|how do I get in touch
+cv|resume
+cv|CV pdf
+portfoliobuild|tu es une IA ?
+portfoliobuild|are you a bot?
+portfoliobuild|qui me répond là ?
+fallback|quelle est la capitale de l'australie
+fallback|raconte une blague
+fallback|asdfgh
+greeting|salut ça va
+thanks|ok top merci
+skills|What is she best at?
+skills|ses points forts
+skills|strengths?
+search|est-elle en recherche active
+availability|temps partiel ?
+availability|peut-elle venir sur site 3 jours par semaine ?
+availability,salary|freelance, et à quel tarif ?
+designsystem,ai|DS et IA, comment elle combine les deux ?
+seniority|combien de personnes a-t-elle encadrées
+collab|comment elle onboarde un nouveau designer
