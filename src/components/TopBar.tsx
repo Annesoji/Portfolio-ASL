@@ -95,7 +95,7 @@ export default function TopBar({ t, title, model, setModel, onMenu, menuButtonRe
           ))}
         </nav>
       ) : (
-        <h2 className="window-title eyebrow min-w-0 flex-1 truncate text-ink">{title}</h2>
+        <p className="window-title eyebrow min-w-0 flex-1 truncate text-ink">{title}</p>
       )}
 
       {docAction ?? (!chatActive ? null : (

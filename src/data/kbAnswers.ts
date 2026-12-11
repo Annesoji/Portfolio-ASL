@@ -800,7 +800,7 @@ She ran the interviews and data analysis, planned and facilitated the workshops,
 
 ### What this engagement shows
 Her ability to run a full discovery cycle on a business tool and align different teams around a shared vision.`,
-        express: `- **Context**: **Emaj**, Caisse des Dépôts' internal strategic career-management tool (Apr – Aug 2024).
+        express: `- **Context**: **Emaj**, Caisse des Dépôts' internal strategic career-management tool (May – Aug 2024).
 - **Problem**: redesign the tool from real needs, aligning the stakeholders.
 - **Her role**: interviews, analysis, workshop facilitation, prototyping, testing, coordination.
 - **Solution**: discovery (interviews + data), co-creation workshops, high-fidelity prototype validated by user testing.`,
@@ -1666,13 +1666,13 @@ I can tell you about her background, her projects (une banque d’investissement
     },
   'experience': {
       fr: {
-        standard: `Anne-Sophie a commencé en 2019 : designer broderie chez Balmain et designer studio chez Indress, à Paris, entre octobre et décembre. Elle devient ensuite coordinatrice de contenu digital et de projet chez Eden Park (janvier 2021 – juillet 2022), puis Product Designer chez le Groupe Kering (septembre 2022 – décembre 2023). Depuis janvier 2024, elle est Product Designer UX/UI chez mc2i, en mission pour de grands comptes. Cela fait quatre ans de design digital et produit.
+        standard: `Anne-Sophie a commencé en 2019 : designer broderie chez Balmain et designer studio chez Indress, à Paris, entre octobre et décembre. Elle devient ensuite coordinatrice de contenu digital et de projet chez Eden Park (janvier 2021 – juillet 2022), puis Product Designer chez le Groupe Kering (septembre 2022 – décembre 2023). Depuis janvier 2024, elle est Product Designer UX/UI Senior chez mc2i, en mission pour de grands comptes. Cela fait quatre ans de design digital et produit.
 
 Pour son poste actuel, ses projets ou le rôle qu’elle recherche, posez-moi une autre question.`,
         express: `Elle a commencé en 2019 (design textile et studio), puis coordinatrice digitale chez Eden Park, Product Designer chez Kering (2022 – 2023) et chez mc2i depuis 2024. Quatre ans de design digital et produit. Posez-moi une question sur son **profil** ou ses **projets**.`,
       },
       en: {
-        standard: `Anne-Sophie started in 2019: embroidery designer at Balmain and studio designer at Indress, in Paris, between October and December. She then became digital content and project coordinator at Eden Park (January 2021 – July 2022), then Product Designer at Kering Group (September 2022 – December 2023). Since January 2024, she has been a UX/UI Product Designer at mc2i, on assignments for major accounts. That makes four years of digital and product design.
+        standard: `Anne-Sophie started in 2019: embroidery designer at Balmain and studio designer at Indress, in Paris, between October and December. She then became digital content and project coordinator at Eden Park (January 2021 – July 2022), then Product Designer at Kering Group (September 2022 – December 2023). Since January 2024, she has been a Senior UX/UI Product Designer at mc2i, on assignments for major accounts. That makes four years of digital and product design.
 
 For her current role, her projects or the role she is looking for, ask me another question.`,
         express: `She started in 2019 (textile and studio design), then digital coordinator at Eden Park, Product Designer at Kering (2022 – 2023) and at mc2i since 2024. Four years of digital and product design. Ask me about her **profile** or her **projects**.`,
