@@ -22,7 +22,7 @@ interface Props {
   docAction?: ReactNode;
 }
 
-const TAB = 't-all flex min-w-0 items-center rounded-full text-[12.5px] font-medium';
+const TAB = 't-all flex min-w-0 items-center rounded-full text-xs font-medium';
 const tabState = (active: boolean) => (active ? 'bg-surface-2 text-ink' : 'text-muted hover:text-ink');
 
 export default function TopBar({ t, title, model, setModel, onMenu, menuButtonRef, onToggleSidebar, docTabs = [], chatActive = true, onSelectChat, docAction }: Props) {
@@ -106,7 +106,7 @@ export default function TopBar({ t, title, model, setModel, onMenu, menuButtonRe
           aria-expanded={open}
           aria-controls="detail-level"
           aria-label={`${t.model}, ${t.models[model].name}`}
-          className="t-all flex items-center gap-2 rounded-full border border-line bg-elevated px-3.5 py-1.5 text-[13px] hover:border-rule"
+          className="t-all flex items-center gap-2 rounded-full border border-line bg-elevated px-3.5 py-1.5 text-sm hover:border-rule"
         >
           <span className="h-2 w-2 rounded-full bg-vermillion" aria-hidden />
           <span className="font-semibold text-ink">{t.models[model].name}</span>

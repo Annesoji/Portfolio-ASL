@@ -87,8 +87,8 @@ function ProjectFolder({ id, label, open, onToggle, items }: { id: string; label
         className="t-all -mx-2 flex w-[calc(100%+1rem)] items-center gap-2.5 rounded-2xl px-2 py-2 text-left hover:bg-surface-2"
       >
         <Icon size={15} className="shrink-0 text-accent-text" aria-hidden />
-        <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink">{label}</span>
-        <span className="text-[11px] font-normal text-muted">{items.length}</span>
+        <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{label}</span>
+        <span className="text-xs font-normal text-muted">{items.length}</span>
         <ChevronDown size={15} className={`t-all shrink-0 text-muted ${open ? 'rotate-180' : ''}`} aria-hidden />
       </button>
       {open && (
@@ -103,15 +103,15 @@ function ProjectFolder({ id, label, open, onToggle, items }: { id: string; label
                 }`}
               >
                 <span
-                  className={`t-all w-6 shrink-0 font-display text-[13px] font-medium italic leading-none ${
+                  className={`t-all w-6 shrink-0 font-display text-sm font-medium italic leading-none ${
                     it.active ? 'text-vermillion' : 'text-accent-text'
                   }`}
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0">
-                  <span className={`block text-[13.5px] leading-snug text-ink ${it.active ? 'font-semibold' : 'font-normal'}`}>{it.title}</span>
-                  <span className="mt-1 block text-[11px] font-normal text-muted">{it.tag}</span>
+                  <span className={`block text-sm leading-snug text-ink ${it.active ? 'font-semibold' : 'font-normal'}`}>{it.title}</span>
+                  <span className="mt-1 block text-xs font-normal text-muted">{it.tag}</span>
                 </span>
               </button>
             </li>
@@ -191,7 +191,7 @@ export default function Sidebar(p: Props) {
           <div className="flex items-center gap-3">
             <Avatar size={56} />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-display text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{contact.name}</p>
+              <p className="truncate font-display text-lg font-semibold leading-tight tracking-[-0.02em] text-ink">{contact.name}</p>
               <p className="tag mt-1 !inline-block max-w-full !rounded-xl !whitespace-normal leading-snug bg-olive-tint text-olive-text">
                 {/* Une spécialité par ligne ; la virgule masquée garde la pause pour les lecteurs d'écran */}
                 {t.role.split(' · ').map((part, i) => (

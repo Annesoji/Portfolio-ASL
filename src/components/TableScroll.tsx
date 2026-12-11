@@ -37,7 +37,7 @@ export default function TableScroll({ children }: { children: ReactNode }) {
       {overflows && (
         <p
           aria-hidden
-          className={`t-all mb-1.5 flex items-center justify-end gap-1 text-[11.5px] font-light text-muted ${atEnd ? 'opacity-0' : ''}`}
+          className={`t-all mb-1.5 flex items-center justify-end gap-1 text-xs font-light text-muted ${atEnd ? 'opacity-0' : ''}`}
         >
           {en ? 'Scroll' : 'Faites défiler'} <ArrowRight size={12} className="text-vermillion" />
         </p>

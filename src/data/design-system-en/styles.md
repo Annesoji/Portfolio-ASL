@@ -1,4 +1,4 @@
-<!-- source-hash: 71d4affc74e4 -->
+<!-- source-hash: 0986682550b5 -->
 # Styles
 
 Colour, typography, shapes, elevation, icons. The source of truth for values remains `src/index.css`:
@@ -48,8 +48,8 @@ The dark theme uses the same tokens, with its own values in `src/index.css`.
 | Solid olive | Main action | `bg-olive` + `text-olive-fg` |
 | Pale olive | Positive element: tag, result | `bg-olive-tint` + `text-olive-text` |
 | Burgundy | Secondary action as an icon button, step number, icon badge, link, answer heading, card layer, base of a button with a burgundy badge | `bg-accent` + `text-accent-fg`, `bg-accent-tint` + `text-accent-text` |
-| Turquoise | What comes from the AI, and only that: never as decoration (layer, base, bubble, background) | `bg-[var(--ai-tint)]` + `text-[var(--ai-text)]` |
-| Orange | Friction point, alert | `bg-[var(--warn-tint)]` + `text-[var(--warn-text)]` |
+| Turquoise | What comes from the AI, and only that: never as decoration (layer, base, bubble, background) | `bg-[var(--ai-tint)]` + `text-ai-text` |
+| Orange | Friction point, alert | `bg-[var(--warn-tint)]` + `text-warn-text` |
 | Vermilion | Punctuation and small elements: bullet, caret, small arrow, send button, card layer. Never a text, never a large surface | `bg-vermillion`, `text-vermillion` |
 
 ### Reserved tokens
@@ -81,11 +81,11 @@ Two typefaces, not one more: Gloock for large titles, Outfit for everything else
 | Use | Classes |
 |---|---|
 | Large title (name, page title) | `font-title font-normal`, 30 px and above |
-| Key figure | `font-display text-[1.7rem] font-semibold` |
-| Section heading, answer heading | `font-display text-[1.2rem] font-bold` |
-| Body text | `text-[15px]` or `text-sm` |
+| Key figure | `font-display text-2xl font-semibold` |
+| Section heading, answer heading | `font-display text-xl font-bold` |
+| Body text | `text-base` or `text-sm` |
 | Small label | `eyebrow` |
-| Caption, detail | `text-xs`, `text-[12.5px]` |
+| Caption, detail | `text-xs` |
 
 ### Rules
 

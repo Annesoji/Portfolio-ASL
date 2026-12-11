@@ -33,7 +33,7 @@ Un bouton déclenche une action. Son aspect dit son importance.
 | Principal | `btn-primary` | L’action principale. Une seule par zone. |
 | Contour | `btn-secondary` | Une action voisine, moins importante. |
 
-Tous les boutons sont des pilules. Le libellé est en casse normale, 13,5 px, semi-gras : c’est dans les classes, ne le réécris pas.
+Tous les boutons sont des pilules. Le libellé est en casse normale, 14 px, semi-gras : c’est dans les classes, ne le réécris pas.
 
 #### Anatomie
 
@@ -92,7 +92,7 @@ Une action secondaire ou d’appoint, portée par une seule icône.
 | Variante | Aspect | Quand |
 |---|---|---|
 | Standard | `icon-btn` : rond bordeaux pâle | Fermer, ouvrir le menu, replier |
-| Envoi | Rond vermillon `bg-[var(--send-bg)] text-[var(--send-fg)]`, à contour, identique dans les deux thèmes | Uniquement l’envoi du message |
+| Envoi | Rond vermillon `bg-[var(--send-bg)] text-send-fg`, à contour, identique dans les deux thèmes | Uniquement l’envoi du message |
 | Stop | Rond `bg-ink text-bg` | Pendant une réponse |
 | Contact | `btn-secondary !h-11 !w-11 !p-0` : rond à contour, sur son socle, 44 px | À côté d’une action principale à laquelle il offre une alternative, avec une icône universelle (l’email) et un libellé au survol (`title`) |
 
@@ -181,8 +181,8 @@ Un tag informe, il ne se clique pas.
 | Sens | Classes |
 |---|---|
 | Élément positif, résultat | `bg-olive-tint text-olive-text` |
-| Ce que fait l’IA | `bg-[var(--ai-tint)] text-[var(--ai-text)]` |
-| Friction, point de douleur | `bg-[var(--warn-tint)] text-[var(--warn-text)]` |
+| Ce que fait l’IA | `bg-[var(--ai-tint)] text-ai-text` |
+| Friction, point de douleur | `bg-[var(--warn-tint)] text-warn-text` |
 | Information neutre | `border border-rule text-ink`, sans fond |
 | Neutre secondaire (un acteur comme le système) | `bg-surface-2 text-ink` |
 | Neutre en retrait (ce qui se passe hors de l’outil) | `border border-line text-muted` |
@@ -270,7 +270,7 @@ Une carte cliquable qui propose une question. Sa structure est fixe, ne la réin
     <span className="eyebrow flex-1 font-bold text-ink">Titre</span>
     <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
   </span>
-  <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">Texte de la carte</span>
+  <span className="card-window-body text-sm font-light leading-relaxed text-ink">Texte de la carte</span>
 </button>
 ```
 
@@ -441,7 +441,7 @@ Une tuile par chiffre : le chiffre en grand, ce qu’il mesure en dessous.
 ```tsx
 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
   <li className="min-w-0 rounded-2xl border border-line bg-elevated p-4">
-    <span className="block font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-ink">40 000</span>
+    <span className="block font-display text-2xl font-semibold leading-none tracking-[-0.03em] text-ink">40 000</span>
     <span className="mt-1.5 block text-xs font-light leading-snug text-muted">utilisateurs actifs</span>
   </li>
 </ul>

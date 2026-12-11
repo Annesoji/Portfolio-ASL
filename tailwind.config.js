@@ -43,6 +43,11 @@ export default {
         'code-bg': 'var(--code-bg)',
         'code-ink': 'var(--code-ink)',
         'code-muted': 'var(--code-muted)',
+        'ai-text': 'var(--ai-text)',
+        'warn-text': 'var(--warn-text)',
+        'send-fg': 'var(--send-fg)',
+        'code-key': 'var(--code-key)',
+        'code-heading': 'var(--code-heading)',
       },
       boxShadow: {
         signature: 'var(--shadow)',

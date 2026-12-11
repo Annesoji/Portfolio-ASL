@@ -97,8 +97,8 @@ function Swatch({ cls, name, label, border }: { cls: string; name: string; label
     <li className="flex items-center gap-3">
       <span className={`h-10 w-10 shrink-0 rounded-2xl ${cls} ${border ? 'border border-line' : ''}`} aria-hidden />
       <span className="min-w-0">
-        <span className="block text-[13px] font-medium leading-snug text-ink">{label}</span>
-        <code className="font-mono text-[11.5px] text-muted">{name}</code>
+        <span className="block text-sm font-medium leading-snug text-ink">{label}</span>
+        <code className="font-mono text-xs text-muted">{name}</code>
       </span>
     </li>
   );
@@ -134,11 +134,11 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             </Row>
           </div>
           <div className="rounded-2xl border border-line bg-elevated p-4">
-            <p className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--warn-text)]"><X size={13} aria-hidden /> {s.no}</p>
+            <p className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-warn-text"><X size={13} aria-hidden /> {s.no}</p>
             <Row>
               {/* Contre-exemple : la casse est écrite dans le texte, pas par une classe */}
-              <span className="inline-flex items-center rounded-full bg-olive px-4 py-2 text-[11.5px] font-semibold tracking-[0.14em] text-olive-fg">{s.contact.toUpperCase()}</span>
-              <span className="rounded-full bg-olive-tint px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-olive-text">{s.result.toUpperCase()}</span>
+              <span className="inline-flex items-center rounded-full bg-olive px-4 py-2 text-xs font-semibold tracking-[0.14em] text-olive-fg">{s.contact.toUpperCase()}</span>
+              <span className="rounded-full bg-olive-tint px-2.5 py-0.5 text-xs font-semibold tracking-[0.1em] text-olive-text">{s.result.toUpperCase()}</span>
             </Row>
           </div>
         </div>
@@ -151,7 +151,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             <p className="eyebrow mb-3 text-muted">{s.ordered}</p>
             <Row>
               {[s.step1, s.step2].map((x, i) => (
-                <span key={x} className="inline-flex items-center gap-2 text-[13px] font-medium text-ink">
+                <span key={x} className="inline-flex items-center gap-2 text-sm font-medium text-ink">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-fg">{i + 1}</span> {x}
                 </span>
               ))}
@@ -161,7 +161,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
             <p className="eyebrow mb-3 text-muted">{s.unordered}</p>
             <Row>
               {[{ I: UserRound, x: s.topic1 }, { I: BarChart3, x: s.topic2 }].map(({ I, x }) => (
-                <span key={x} className="inline-flex items-center gap-2 text-[13px] font-medium text-ink">
+                <span key={x} className="inline-flex items-center gap-2 text-sm font-medium text-ink">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-tint text-accent-text"><I size={14} aria-hidden /></span> {x}
                 </span>
               ))}
@@ -198,16 +198,16 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
       return (
         <ul className="space-y-4">
           {[
-            { cls: 'font-title text-[2rem] font-normal leading-none tracking-[-0.01em]', label: s.display, spec: 'Gloock · 2rem' },
-            { cls: 'font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em]', label: s.figure, spec: 'Outfit · 1.7rem · semibold' },
-            { cls: 'font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em]', label: s.title, spec: 'Outfit · 1.2rem · bold' },
-            { cls: 'text-[15px] font-light leading-relaxed', label: s.body, spec: 'Outfit · 15px · light' },
+            { cls: 'font-title text-3xl font-normal leading-none tracking-[-0.01em]', label: s.display, spec: 'Gloock · 2rem' },
+            { cls: 'font-display text-2xl font-semibold leading-none tracking-[-0.03em]', label: s.figure, spec: 'Outfit · 1.7rem · semibold' },
+            { cls: 'font-display text-xl font-bold leading-tight tracking-[-0.01em]', label: s.title, spec: 'Outfit · 1.2rem · bold' },
+            { cls: 'text-base font-light leading-relaxed', label: s.body, spec: 'Outfit · 15px · light' },
             { cls: 'eyebrow', label: s.label, spec: 'Outfit · 12.5px · medium' },
             { cls: 'text-xs font-light text-muted', label: s.caption, spec: 'Outfit · 12px · light' },
           ].map((r) => (
             <li key={r.spec} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4 last:border-b-0 last:pb-0">
               <span className={`min-w-0 text-ink ${r.cls}`}>{r.label}</span>
-              <code className="shrink-0 font-mono text-[11.5px] text-muted">{r.spec}</code>
+              <code className="shrink-0 font-mono text-xs text-muted">{r.spec}</code>
             </li>
           ))}
         </ul>
@@ -223,8 +223,8 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
           ].map((r) => (
             <li key={r.spec}>
               <span className={`block h-16 border border-rule bg-elevated ${r.cls}`} aria-hidden />
-              <span className="mt-2 block text-[13px] font-medium text-ink">{r.label}</span>
-              <code className="font-mono text-[11.5px] text-muted">{r.spec}</code>
+              <span className="mt-2 block text-sm font-medium text-ink">{r.label}</span>
+              <code className="font-mono text-xs text-muted">{r.spec}</code>
             </li>
           ))}
         </ul>
@@ -233,9 +233,9 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
     case 'elevation':
       return (
         <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-3">
-          <div className="card-window flex h-12 items-center px-4 text-[13px] font-light text-muted">{s.promptZone}</div>
+          <div className="card-window flex h-12 items-center px-4 text-sm font-light text-muted">{s.promptZone}</div>
           <div className="flex justify-center"><button className="btn-primary">{s.contact}</button></div>
-          <div className="flex h-12 items-center rounded-2xl border border-line bg-elevated px-4 text-[13px] font-light text-muted">{s.noShadow}</div>
+          <div className="flex h-12 items-center rounded-2xl border border-line bg-elevated px-4 text-sm font-light text-muted">{s.noShadow}</div>
         </div>
       );
 
@@ -243,7 +243,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
       return (
         <Row>
           <button className="btn-secondary">{s.cv} <ArrowDownToLine size={16} aria-hidden /></button>
-          <span className={`${TAG} bg-[var(--ai-tint)] text-[var(--ai-text)]`}><Bot size={12} aria-hidden /> Claude</span>
+          <span className={`${TAG} bg-[var(--ai-tint)] text-ai-text`}><Bot size={12} aria-hidden /> Claude</span>
         </Row>
       );
 
@@ -301,7 +301,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
           <button className="icon-btn" aria-label={s.menu}><Menu size={19} aria-hidden /></button>
           <button className="icon-btn" aria-label={s.collapse}><PanelLeft size={18} aria-hidden /></button>
           <span className="mx-1 h-6 w-px bg-line" aria-hidden />
-          <button aria-label={s.send} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-[var(--send-bg)] text-[var(--send-fg)] hover:opacity-90">
+          <button aria-label={s.send} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-[var(--send-bg)] text-send-fg hover:opacity-90">
             <ArrowUp size={18} strokeWidth={2.5} aria-hidden />
           </button>
           <button aria-label={s.stop} className="t-all flex h-10 w-10 items-center justify-center rounded-full bg-ink text-bg hover:opacity-85">
@@ -342,8 +342,8 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
       return (
         <Row>
           <span className={`${TAG} bg-olive-tint text-olive-text`}>{s.result}</span>
-          <span className={`${TAG} bg-[var(--ai-tint)] text-[var(--ai-text)]`}><Bot size={12} aria-hidden /> Claude</span>
-          <span className={`${TAG} bg-[var(--warn-tint)] text-[var(--warn-text)]`}><TriangleAlert size={12} aria-hidden /> {s.friction}</span>
+          <span className={`${TAG} bg-[var(--ai-tint)] text-ai-text`}><Bot size={12} aria-hidden /> Claude</span>
+          <span className={`${TAG} bg-[var(--warn-tint)] text-warn-text`}><TriangleAlert size={12} aria-hidden /> {s.friction}</span>
           <span className={`${TAG} border border-rule text-ink`}><Repeat size={12} aria-hidden /> {s.repeat}</span>
         </Row>
       );
@@ -362,7 +362,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
       return (
         <div className="space-y-5">
           <div className="flex justify-end">
-            <div className="max-w-[85%] rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-[15px] leading-relaxed text-bubble-fg">{s.question}</div>
+            <div className="max-w-[85%] rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-base leading-relaxed text-bubble-fg">{s.question}</div>
           </div>
           <div className="flex gap-4">
             <div className="mt-0.5 hidden sm:block"><Avatar size={40} ai /></div>
@@ -392,7 +392,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
                 <span className="eyebrow flex-1 font-bold text-ink">{a}</span>
                 <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
               </span>
-              <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">{b}</span>
+              <span className="card-window-body text-sm font-light leading-relaxed text-ink">{b}</span>
             </button>
           ))}
         </div>
@@ -406,7 +406,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-3xl border border-line bg-elevated p-5">
           <div className="min-w-0 flex-1 basis-56">
             <p className="text-sm font-semibold text-ink">{s.ctaTitle}</p>
-            <p className="mt-1 text-[13px] font-light leading-relaxed text-muted">{s.ctaText}</p>
+            <p className="mt-1 text-sm font-light leading-relaxed text-muted">{s.ctaText}</p>
           </div>
           <button className="btn-primary">{s.open} <Play size={14} className="fill-current" aria-hidden /></button>
         </div>
@@ -421,26 +421,26 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
           <div className={`t-all flex shrink-0 flex-col overflow-hidden bg-sidebar ${drawer ? 'w-[62%] max-w-[250px] border-r border-line p-4' : 'w-0 p-0'}`}>
             <div className="flex items-center gap-2.5">
               <Avatar size={32} />
-              <p className="min-w-0 flex-1 truncate font-display text-[14px] font-semibold text-ink">Anne-Sophie Leroy</p>
+              <p className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-ink">Anne-Sophie Leroy</p>
             </div>
-            <p className="mt-5 flex items-center gap-2 text-[12.5px] font-medium text-ink">
+            <p className="mt-5 flex items-center gap-2 text-xs font-medium text-ink">
               <FolderOpen size={13} className="shrink-0 text-accent-text" aria-hidden />
               <span className="min-w-0 flex-1 truncate">{s.projects}</span>
               <ChevronDown size={13} className="rotate-180 text-muted" aria-hidden />
             </p>
             <ul className="mt-2 space-y-2 pl-2">
               {[s.p1, s.p2].map((p, i) => (
-                <li key={p} className="flex items-baseline gap-2.5 text-[12.5px] leading-snug text-ink">
-                  <span className="font-display text-[12px] font-medium italic text-accent-text">{String(i + 1).padStart(2, '0')}</span> {p}
+                <li key={p} className="flex items-baseline gap-2.5 text-xs leading-snug text-ink">
+                  <span className="font-display text-xs font-medium italic text-accent-text">{String(i + 1).padStart(2, '0')}</span> {p}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 flex items-center gap-2 text-[12.5px] font-medium text-ink">
+            <p className="mt-3 flex items-center gap-2 text-xs font-medium text-ink">
               <Folder size={13} className="shrink-0 text-accent-text" aria-hidden />
               <span className="min-w-0 flex-1 truncate">{s.personal}</span>
               <ChevronDown size={13} className="text-muted" aria-hidden />
             </p>
-            <span className="mt-auto inline-flex items-center justify-between rounded-full bg-olive py-1.5 pl-3.5 pr-1.5 text-[12px] font-semibold text-olive-fg">
+            <span className="mt-auto inline-flex items-center justify-between rounded-full bg-olive py-1.5 pl-3.5 pr-1.5 text-xs font-semibold text-olive-fg">
               {s.email}
               <span className="icon-chip !h-5 !w-5 bg-olive-fg text-olive"><Mail size={11} aria-hidden /></span>
             </span>
@@ -466,8 +466,8 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
     case 'tabs':
       return (
         <div className="flex items-center gap-1 rounded-2xl border border-line bg-bg px-3 py-2">
-          <span className="rounded-full px-3 py-1.5 text-[12.5px] font-medium text-muted">{s.newChat}</span>
-          <span className="flex items-center rounded-full bg-surface-2 text-[12.5px] font-medium text-ink">
+          <span className="rounded-full px-3 py-1.5 text-xs font-medium text-muted">{s.newChat}</span>
+          <span className="flex items-center rounded-full bg-surface-2 text-xs font-medium text-ink">
             <span className="py-1.5 pl-3 pr-1.5">{t.cv.tab}</span>
             <button aria-label={t.cv.closeTab} className="t-all mr-1 flex h-6 w-6 items-center justify-center rounded-full text-muted hover:bg-line hover:text-ink">
               <X size={13} aria-hidden />
@@ -483,7 +483,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
       return (
         <div className={menu ? 'h-52' : ''}>
           <div className="relative inline-block">
-            <button onClick={() => setMenu(!menu)} aria-haspopup="listbox" aria-expanded={menu} className="t-all flex items-center gap-2 rounded-full border border-line bg-elevated px-3.5 py-1.5 text-[13px] hover:border-rule">
+            <button onClick={() => setMenu(!menu)} aria-haspopup="listbox" aria-expanded={menu} className="t-all flex items-center gap-2 rounded-full border border-line bg-elevated px-3.5 py-1.5 text-sm hover:border-rule">
               <span className="h-2 w-2 rounded-full bg-vermillion" aria-hidden />
               <span className="font-semibold text-ink">{models[model][0]}</span>
               <ChevronDown size={15} className={`t-all text-muted ${menu ? 'rotate-180' : ''}`} aria-hidden />
@@ -536,7 +536,7 @@ function Specimen({ id, lang, t }: { id: string; lang: Lang; t: UIStrings }) {
 type Section = DsPage['sections'][number];
 
 function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="mb-3 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] text-ink">{children}</h2>;
+  return <h2 className="mb-3 font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ink">{children}</h2>;
 }
 
 /** Texte d’une section : le Markdown du skill, avec ses exemples vivants à la place des repères. */
@@ -570,7 +570,7 @@ function AnatomySection({ section, lang, t }: { section: Section; lang: Lang; t:
       <ol className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {items.map((it, i) => (
           <li key={i} className="flex items-start gap-2.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-accent-fg">{i + 1}</span>
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-fg">{i + 1}</span>
             <span className="min-w-0 pt-px"><Markdown text={it} /></span>
           </li>
         ))}
@@ -584,7 +584,7 @@ function DoDontCard({ section }: { section: Section }) {
   const ok = section.kind === 'do';
   return (
     <div className="rounded-3xl border border-line bg-elevated p-5">
-      <p className={`tag mb-3 ${ok ? 'bg-olive-tint text-olive-text' : 'bg-[var(--warn-tint)] text-[var(--warn-text)]'}`}>
+      <p className={`tag mb-3 ${ok ? 'bg-olive-tint text-olive-text' : 'bg-[var(--warn-tint)] text-warn-text'}`}>
         {ok ? <Check size={12} aria-hidden /> : <X size={12} aria-hidden />} {section.title}
       </p>
       <ul className="space-y-2">
@@ -643,7 +643,7 @@ export default function DesignSystem({ lang, t }: Props) {
       <button
         onClick={() => go(p.id)}
         aria-current={p.id === pageId ? 'page' : undefined}
-        className={`t-all w-full rounded-full px-3 py-1.5 text-left text-[13.5px] ${
+        className={`t-all w-full rounded-full px-3 py-1.5 text-left text-sm ${
           p.id === pageId ? 'bg-surface-2 font-semibold text-ink' : 'font-normal text-muted hover:text-ink'
         }`}
       >
@@ -661,10 +661,10 @@ export default function DesignSystem({ lang, t }: Props) {
             const categories = [...new Set(inGroup.map((p) => p.category ?? ''))];
             return (
               <div key={g.id} className="mb-6">
-                <p className="px-3 font-display text-[13px] font-semibold text-ink">{g.title[lang]}</p>
+                <p className="px-3 font-display text-sm font-semibold text-ink">{g.title[lang]}</p>
                 {categories.map((c) => (
                   <div key={c}>
-                    {c && <p className="mt-4 px-3 text-[11.5px] font-medium text-accent-text">{c}</p>}
+                    {c && <p className="mt-4 px-3 text-xs font-medium text-accent-text">{c}</p>}
                     <ul className="mt-1.5 space-y-0.5">{inGroup.filter((p) => (p.category ?? '') === c).map(navItem)}</ul>
                   </div>
                 ))}
@@ -681,7 +681,7 @@ export default function DesignSystem({ lang, t }: Props) {
               id="ds-page"
               value={page.id}
               onChange={(e) => go(e.target.value)}
-              className="w-full rounded-full border border-rule bg-elevated px-4 py-2 text-[13.5px] font-semibold text-ink"
+              className="w-full rounded-full border border-rule bg-elevated px-4 py-2 text-sm font-semibold text-ink"
             >
               {dsGroups.map((g) => (
                 <optgroup key={g.id} label={g.title[lang]}>
@@ -700,7 +700,7 @@ export default function DesignSystem({ lang, t }: Props) {
             </p>
             <h1 ref={heading} tabIndex={-1} className="mt-2 font-title text-[clamp(1.8rem,5vw,2.4rem)] font-normal leading-none tracking-[-0.01em] text-ink outline-none">{page.title}</h1>
             {page.lead && (
-              <div className="mt-4 text-muted [&>div]:text-[16px] [&>div]:font-light [&>div]:text-muted">
+              <div className="mt-4 text-muted [&>div]:text-base [&>div]:font-light [&>div]:text-muted">
                 <Markdown text={page.lead} />
               </div>
             )}
@@ -716,7 +716,7 @@ export default function DesignSystem({ lang, t }: Props) {
                 href={SKILL_SOURCE_URL + page.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="t-all font-mono text-[11.5px] font-medium text-accent-text underline decoration-1 underline-offset-4 hover:decoration-2"
+                className="t-all font-mono text-xs font-medium text-accent-text underline decoration-1 underline-offset-4 hover:decoration-2"
               >
                 {SKILL_FOLDER}{page.path}
                 <ArrowUpRight size={13} className="ml-0.5 inline-block align-[-1px] text-vermillion" aria-hidden />

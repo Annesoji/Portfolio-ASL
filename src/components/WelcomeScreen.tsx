@@ -51,7 +51,7 @@ export default function WelcomeScreen({ lang, t, onPick }: Props) {
             <span className="mt-3 block text-[clamp(1.2rem,2.5vw,1.7rem)] font-light leading-snug">{tail}</span>
           )}
         </h1>
-        <p className="mt-6 max-w-xl text-[15px] font-light leading-relaxed text-muted sm:text-base">{t.heroSubtitle}</p>
+        <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-muted sm:text-base">{t.heroSubtitle}</p>
       </div>
 
       <div className="card-window-grid mt-10 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-2">
@@ -74,7 +74,7 @@ export default function WelcomeScreen({ lang, t, onPick }: Props) {
               <span className="eyebrow flex-1 font-bold text-ink">{s.title}</span>
               <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
             </span>
-            <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">
+            <span className="card-window-body text-sm font-light leading-relaxed text-ink">
               {getIntent(s.intentId).question[lang]}
             </span>
           </button>

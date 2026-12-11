@@ -31,10 +31,10 @@ export function FigureTiles({ lang }: { lang: Lang }) {
     <ul className="my-4 grid grid-cols-3 gap-2 sm:gap-3">
       {FIGURES[lang].map((f) => (
         <li key={f.label} className="rounded-2xl border border-line bg-elevated p-3 sm:p-4">
-          <span className="block font-display text-[1.35rem] font-semibold leading-none tracking-[-0.03em] text-ink sm:text-[1.7rem]">
+          <span className="block font-display text-xl font-semibold leading-none tracking-[-0.03em] text-ink sm:text-2xl">
             {f.value}
           </span>
-          <span className="mt-1.5 block text-[11.5px] font-light leading-snug text-muted sm:text-xs">{f.label}</span>
+          <span className="mt-1.5 block text-xs font-light leading-snug text-muted sm:text-xs">{f.label}</span>
         </li>
       ))}
     </ul>
@@ -67,8 +67,8 @@ export function PrincipleCards({ lang }: { lang: Lang }) {
             {i + 1}
           </span>
           <span className="min-w-0">
-            <span className="block text-[13.5px] font-semibold leading-snug text-ink">{p.title}</span>
-            <span className="mt-1 block text-[12.5px] font-light leading-snug text-muted">{p.text}</span>
+            <span className="block text-sm font-semibold leading-snug text-ink">{p.title}</span>
+            <span className="mt-1 block text-xs font-light leading-snug text-muted">{p.text}</span>
           </span>
         </li>
       ))}
@@ -101,19 +101,19 @@ export function RoleCards({ lang }: { lang: Lang }) {
         const Icon = ROLE_ICONS[i];
         return (
           <li key={r.role} className="rounded-2xl border border-line bg-elevated p-4">
-            <span className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
+            <span className="flex items-center gap-2 text-sm font-semibold text-ink">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-tint text-accent-text">
                 <Icon size={14} aria-hidden />
               </span>
               {r.role}
             </span>
-            <span className="mt-3 flex items-start gap-2 text-[12.5px] leading-snug text-ink">
-              <span className="tag shrink-0 bg-[var(--ai-tint)] text-[var(--ai-text)]">
+            <span className="mt-3 flex items-start gap-2 text-xs leading-snug text-ink">
+              <span className="tag shrink-0 bg-[var(--ai-tint)] text-ai-text">
                 <Bot size={12} aria-hidden /> Claude
               </span>
               <span className="font-light">{r.ai}</span>
             </span>
-            <span className="mt-1.5 block text-[12.5px] font-medium leading-snug text-ink">{r.human}</span>
+            <span className="mt-1.5 block text-xs font-medium leading-snug text-ink">{r.human}</span>
           </li>
         );
       })}
@@ -159,12 +159,12 @@ export function RelaySteps({ lang }: { lang: Lang }) {
           return (
             <li key={st} className="flex items-center gap-1.5">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-[12px] font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-xs font-medium ${
                   last ? 'bg-accent text-accent-fg' : 'border border-line bg-bg text-ink'
                 }`}
               >
                 <span
-                  className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold ${
+                  className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-semibold ${
                     last ? 'bg-accent-fg text-accent' : 'bg-accent-tint text-accent-text'
                   }`}
                 >
@@ -177,7 +177,7 @@ export function RelaySteps({ lang }: { lang: Lang }) {
           );
         })}
       </ol>
-      <p className="mt-2.5 text-[12px] font-light text-muted">{r.note}</p>
+      <p className="mt-2.5 text-xs font-light text-muted">{r.note}</p>
     </div>
   );
 }
@@ -228,7 +228,7 @@ function Mark({ ok, label }: { ok: boolean; label: string }) {
     <span
       role="img"
       aria-label={label}
-      className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-olive-tint text-olive-text' : 'bg-[var(--warn-tint)] text-[var(--warn-text)]'}`}
+      className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-olive-tint text-olive-text' : 'bg-[var(--warn-tint)] text-warn-text'}`}
     >
       {ok ? <Check size={11} strokeWidth={3} aria-hidden /> : <X size={11} strokeWidth={3} aria-hidden />}
     </span>
@@ -252,19 +252,19 @@ export function SkillTest({ lang }: { lang: Lang }) {
         <tbody>
           {t.rows.map(([label, a, b]) => (
             <tr key={label} className="border-b border-line">
-              <td className="px-4 py-2 text-[12.5px] font-light leading-snug text-ink">{label}</td>
+              <td className="px-4 py-2 text-xs font-light leading-snug text-ink">{label}</td>
               <td className="px-2 py-2 text-center"><Mark ok={a} label={a ? t.yes : t.no} /></td>
               <td className="px-2 py-2 text-center"><Mark ok={b} label={b ? t.yes : t.no} /></td>
             </tr>
           ))}
           <tr>
             <td className="px-4 py-2.5" />
-            <td className="px-2 py-2.5 text-center font-display text-[1.05rem] font-semibold text-ink">{score(1)}</td>
-            <td className="px-2 py-2.5 text-center font-display text-[1.05rem] font-semibold text-ink">{score(2)}</td>
+            <td className="px-2 py-2.5 text-center font-display text-lg font-semibold text-ink">{score(1)}</td>
+            <td className="px-2 py-2.5 text-center font-display text-lg font-semibold text-ink">{score(2)}</td>
           </tr>
         </tbody>
       </table>
-      <p className="border-t border-line px-4 py-2.5 text-[12px] font-light leading-snug text-muted">{t.note}</p>
+      <p className="border-t border-line px-4 py-2.5 text-xs font-light leading-snug text-muted">{t.note}</p>
     </figure>
   );
 }
@@ -302,11 +302,11 @@ export function SkillLessons({ lang }: { lang: Lang }) {
           <span className="grid min-w-0 flex-1 grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
             <span className="min-w-0">
               <span className="eyebrow block text-muted">{t.seen}</span>
-              <span className="mt-0.5 block text-[12.5px] font-light leading-snug text-ink">{it.seen}</span>
+              <span className="mt-0.5 block text-xs font-light leading-snug text-ink">{it.seen}</span>
             </span>
             <span className="min-w-0">
               <span className="eyebrow block text-muted">{t.fixed}</span>
-              <span className="mt-0.5 block text-[12.5px] font-medium leading-snug text-ink">{it.fixed}</span>
+              <span className="mt-0.5 block text-xs font-medium leading-snug text-ink">{it.fixed}</span>
             </span>
           </span>
         </li>
@@ -353,7 +353,7 @@ export function GrdfCompare({ lang }: { lang: Lang }) {
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
       </div>
-      <figcaption className="mt-2 text-[12.5px] font-light leading-snug text-muted">{t.caption}</figcaption>
+      <figcaption className="mt-2 text-xs font-light leading-snug text-muted">{t.caption}</figcaption>
     </figure>
   );
 }
@@ -382,7 +382,7 @@ export function GrdfGallery({ lang, set }: { lang: Lang; set: GrdfSet }) {
           <a href={grdfImage(shot.file)} target="_blank" rel="noopener noreferrer" className="t-all flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
             {/* Une image seule s’affiche en entier ; une paire est recadrée à la même hauteur */}
             <img src={grdfImage(shot.file)} {...imageSize(grdfImage(shot.file))} alt={shot.caption[lang]} loading="lazy" className={single ? 'block h-auto w-full' : 'block aspect-[16/10] w-full object-cover object-top'} />
-            <span className="block flex-1 border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{shot.caption[lang]}</span>
+            <span className="block flex-1 border-t border-line px-4 py-2.5 text-xs font-light leading-snug text-muted">{shot.caption[lang]}</span>
             <NewTabHint />
           </a>
         </li>
@@ -411,8 +411,8 @@ function PhonePrototype({ id, eyebrow, title, text, embed, frameTitle, links, ta
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_auto]">
         <div className="min-w-0">
           <p className="eyebrow text-muted">{eyebrow}</p>
-          <h3 className="mt-1 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] text-ink">{title}</h3>
-          <p className="mt-2 text-[13.5px] font-light leading-relaxed text-muted">{text}</p>
+          <h3 className="mt-1 font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ink">{title}</h3>
+          <p className="mt-2 text-sm font-light leading-relaxed text-muted">{text}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             {links.map((link, i) => (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? 'btn-primary' : 'btn-secondary'}>
@@ -462,7 +462,7 @@ export function VitalizeShot({ lang, shot }: { lang: Lang; shot: VitalizeShotId 
   return (
     <a href={src} target="_blank" rel="noopener noreferrer" className="t-all my-4 block overflow-hidden rounded-2xl border border-line bg-elevated hover:border-rule">
       <img src={src} {...imageSize(src)} alt={caption} loading="lazy" className="block h-auto w-full" />
-      <span className="block border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</span>
+      <span className="block border-t border-line px-4 py-2.5 text-xs font-light leading-snug text-muted">{caption}</span>
       <NewTabHint />
     </a>
   );
@@ -477,11 +477,11 @@ export function VitalizDecision({ lang, n }: { lang: Lang; n: number }) {
       <div className="grid grid-cols-1 gap-x-6 gap-y-4 p-5 sm:grid-cols-2">
         <div className="min-w-0">
           <span className="tag border border-rule text-ink">{t.problem}</span>
-          <p className="mt-2 text-[13.5px] font-light leading-relaxed text-ink">{d.problem[lang]}</p>
+          <p className="mt-2 text-sm font-light leading-relaxed text-ink">{d.problem[lang]}</p>
         </div>
         <div className="min-w-0">
           <span className="tag bg-olive-tint text-olive-text">{t.answer}</span>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-ink">{d.answer[lang]}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink">{d.answer[lang]}</p>
         </div>
       </div>
       <ul className="flex justify-center gap-4 border-t border-line bg-surface-2 p-5">
@@ -494,7 +494,7 @@ export function VitalizDecision({ lang, n }: { lang: Lang; n: number }) {
               loading="lazy"
               className="block h-auto w-full rounded-xl border border-rule"
             />
-            <span className="mt-2 block text-center text-[12.5px] font-light leading-snug text-muted">{screen.caption[lang]}</span>
+            <span className="mt-2 block text-center text-xs font-light leading-snug text-muted">{screen.caption[lang]}</span>
           </li>
         ))}
       </ul>
@@ -544,7 +544,7 @@ export function RebrandShot({ lang, shot }: { lang: Lang; shot: 'logo' | 'hero' 
   return (
     <figure className={`my-4 overflow-hidden rounded-2xl border border-line bg-elevated ${shot === 'logo' ? 'max-w-[420px]' : ''}`}>
       <img src={rebrandImage(shot)} {...imageSize(rebrandImage(shot))} alt={caption} loading="lazy" className="block h-auto w-full" />
-      <figcaption className="border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</figcaption>
+      <figcaption className="border-t border-line px-4 py-2.5 text-xs font-light leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -561,7 +561,7 @@ function ScrollFrame({ file, caption, label, phone, src }: { file: string; capti
       >
         <img src={src ?? rebrandImage(file)} {...imageSize(src ?? rebrandImage(file))} alt={caption} loading="lazy" className="block h-auto w-full" />
       </div>
-      <figcaption className="mt-2 text-[12.5px] font-light leading-snug text-muted">{caption}</figcaption>
+      <figcaption className="mt-2 text-xs font-light leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -602,7 +602,7 @@ export function BloomShot({ lang, shot }: { lang: Lang; shot: 'hero' | 'box' }) 
   return (
     <figure className="my-4 overflow-hidden rounded-2xl border border-line bg-elevated">
       <img src={bloomImage(shot)} {...imageSize(bloomImage(shot))} alt={caption} loading="lazy" className="block h-auto w-full" />
-      <figcaption className="border-t border-line px-4 py-2.5 text-[12.5px] font-light leading-snug text-muted">{caption}</figcaption>
+      <figcaption className="border-t border-line px-4 py-2.5 text-xs font-light leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
 }

@@ -62,7 +62,7 @@ function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollow
     const text = message.text ?? getIntent(message.questionOf ?? '').question[lang];
     return (
       <div className="rise flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-[15px] leading-relaxed text-bubble-fg">
+        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-bubble px-5 py-3 text-base leading-relaxed text-bubble-fg">
           <span className="sr-only">{t.you}{lang === 'fr' ? '\u00a0: ' : ': '}</span>
           {text}
         </div>
@@ -187,7 +187,7 @@ function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollow
           <div className="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-3xl border border-line bg-elevated p-5">
             <div className="min-w-0 flex-1 basis-64">
               <p className="text-sm font-semibold text-ink">{dsStrings[lang].openTitle}</p>
-              <p className="mt-1 text-[13px] font-light leading-relaxed text-muted">{dsStrings[lang].openText}</p>
+              <p className="mt-1 text-sm font-light leading-relaxed text-muted">{dsStrings[lang].openText}</p>
             </div>
             <button onClick={onOpenDesignSystem} className="btn-primary">
               {dsStrings[lang].open} <LayoutGrid size={14} aria-hidden />
@@ -206,7 +206,7 @@ function ChatMessage({ message, lang, t, streamCount, isLast, onAction, onFollow
           >
             <div className="min-w-0 flex-1 basis-64">
               <p className="text-sm font-semibold text-ink">{flowStrings[lang].ctaTitle}</p>
-              <p className="mt-1 text-[13px] font-light leading-relaxed text-muted">{flowStrings[lang].ctaText}</p>
+              <p className="mt-1 text-sm font-light leading-relaxed text-muted">{flowStrings[lang].ctaText}</p>
             </div>
             <button onClick={() => onOpenPrototype('covenant')} className="btn-primary">
               {flowStrings[lang].open} <Play size={14} className="fill-current" aria-hidden />

@@ -177,21 +177,21 @@ textarea::placeholder {
   }
   /* Petit libellé : titre de section, étiquette */
   .eyebrow {
-    @apply text-[12.5px] font-medium leading-normal;
+    @apply text-xs font-medium leading-normal;
   }
   /* Légende en italique */
   .caption {
-    @apply text-[11.5px] font-normal italic leading-relaxed;
+    @apply text-xs font-normal italic leading-relaxed;
   }
   /* Action principale : plein, vert olive, seule à porter l'ombre */
   .btn-primary {
-    @apply t-all inline-flex items-center justify-center gap-2 rounded-full bg-olive px-5 py-3 text-[13.5px] font-semibold text-olive-fg hover:opacity-90;
+    @apply t-all inline-flex items-center justify-center gap-2 rounded-full bg-olive px-5 py-3 text-sm font-semibold text-olive-fg hover:opacity-90;
     border: var(--outline-w) solid var(--outline);
     box-shadow: 0 4px 0 0 var(--outline);
   }
   /* Action voisine, moins importante : contour. Le socle est olive, ou de la couleur de sa pastille (btn-socle-accent) */
   .btn-secondary {
-    @apply t-all inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-5 py-3 text-[13.5px] font-semibold text-ink hover:bg-surface-2;
+    @apply t-all inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-5 py-3 text-sm font-semibold text-ink hover:bg-surface-2;
     border: var(--outline-w) solid var(--outline);
     box-shadow: 0 4px 0 0 var(--socle, var(--olive)), 0 4px 0 var(--outline-w) var(--outline);
   }

@@ -121,7 +121,7 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
       out.push(
         <pre
           key={key++}
-          className="my-4 overflow-x-auto rounded-2xl bg-code-bg px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-code-ink"
+          className="my-4 overflow-x-auto rounded-2xl bg-code-bg px-4 py-3.5 font-mono text-xs leading-relaxed text-code-ink"
         >
           {body.join('\n')}
         </pre>,
@@ -176,7 +176,7 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
           key={key++}
           // Seuls les titres ### portent une ancre : ce sont eux que liste la barre de navigation
           id={anchorPrefix && h[1].length === 3 ? `${anchorPrefix}-s${heading++}` : undefined}
-          className="answer-title scroll-mt-16 mb-2 mt-7 font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] first:mt-0"
+          className="answer-title scroll-mt-16 mb-2 mt-7 font-display text-xl font-bold leading-tight tracking-[-0.01em] first:mt-0"
         >
           {inline(h[2])}
         </h3>,
@@ -202,7 +202,7 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
             {items.map((it, j) => (
               <li key={j} className="flex gap-3 leading-relaxed">
                 {/* Le numéro visible double celui de la liste : il est masqué aux lecteurs d'écran */}
-                <span aria-hidden className="w-6 shrink-0 font-display text-[0.85rem] font-medium italic leading-[1.9] text-accent-text">
+                <span aria-hidden className="w-6 shrink-0 font-display text-sm font-medium italic leading-[1.9] text-accent-text">
                   {String(j + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0">{inline(it)}</span>
@@ -244,5 +244,5 @@ export default function Markdown({ text, anchorPrefix, embeds }: Props) {
     );
   }
 
-  return <div className="text-[15px] font-normal text-ink">{out}</div>;
+  return <div className="text-base font-normal text-ink">{out}</div>;
 }

@@ -88,7 +88,7 @@ export default function CVPage({ t, lang }: Props) {
             {experiences.map((xp) => (
               <div key={xp.company}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{xp.company}</h3>
+                  <h3 className="font-display text-lg font-semibold leading-tight tracking-[-0.02em] text-ink">{xp.company}</h3>
                   <span className="text-xs font-medium text-muted">
                     {xp.period[lang]} · {xp.location}
                   </span>

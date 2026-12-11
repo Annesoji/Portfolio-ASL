@@ -1,4 +1,4 @@
-<!-- source-hash: 58d796a8ad86 -->
+<!-- source-hash: 29d47ec5da4e -->
 # Components
 
 All the portfolio’s components, organised by function. Every component follows the same outline: when to use it, example, anatomy, states, do, don’t. Reuse what exists before creating; if you need a component that is not here, build it with the same building blocks (pill, card, badge) and say so when you deliver.
@@ -34,7 +34,7 @@ A button triggers an action. Its appearance states its importance.
 | Primary | `btn-primary` | The main action. Only one per area. |
 | Outlined | `btn-secondary` | A neighbouring, less important action. |
 
-All buttons are pills. The label is in sentence case, 13.5 px, semibold: it is in the classes, do not rewrite it.
+All buttons are pills. The label is in sentence case, 14 px, semibold: it is in the classes, do not rewrite it.
 
 #### Anatomy
 
@@ -93,7 +93,7 @@ A secondary or supporting action, carried by a single icon.
 | Variant | Appearance | When |
 |---|---|---|
 | Standard | `icon-btn`: round, pale burgundy | Close, open the menu, collapse |
-| Send | Round vermilion `bg-[var(--send-bg)] text-[var(--send-fg)]`, with an outline, identical in both themes | Only for sending the message |
+| Send | Round vermilion `bg-[var(--send-bg)] text-send-fg`, with an outline, identical in both themes | Only for sending the message |
 | Stop | Round `bg-ink text-bg` | During an answer |
 | Contact | `btn-secondary !h-11 !w-11 !p-0`: round and outlined, on its base, 44 px | Next to a main action it offers an alternative to, with a universal icon (email) and a hover label (`title`) |
 
@@ -182,8 +182,8 @@ A tag informs, it is not clickable.
 | Meaning | Classes |
 |---|---|
 | Positive element, result | `bg-olive-tint text-olive-text` |
-| What the AI does | `bg-[var(--ai-tint)] text-[var(--ai-text)]` |
-| Friction, pain point | `bg-[var(--warn-tint)] text-[var(--warn-text)]` |
+| What the AI does | `bg-[var(--ai-tint)] text-ai-text` |
+| Friction, pain point | `bg-[var(--warn-tint)] text-warn-text` |
 | Neutral information | `border border-rule text-ink`, no background |
 | Secondary neutral (an actor such as the system) | `bg-surface-2 text-ink` |
 | Receding neutral (what happens outside the tool) | `border border-line text-muted` |
@@ -271,7 +271,7 @@ A clickable card that suggests a question. Its structure is fixed, do not reinve
     <span className="eyebrow flex-1 font-bold text-ink">Titre</span>
     <ArrowUpRight size={15} className="t-all shrink-0 text-muted group-hover:text-ink" aria-hidden />
   </span>
-  <span className="card-window-body text-[14.5px] font-light leading-relaxed text-ink">Texte de la carte</span>
+  <span className="card-window-body text-sm font-light leading-relaxed text-ink">Texte de la carte</span>
 </button>
 ```
 
@@ -442,7 +442,7 @@ One tile per figure: the figure in large, what it measures below.
 ```tsx
 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
   <li className="min-w-0 rounded-2xl border border-line bg-elevated p-4">
-    <span className="block font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-ink">40 000</span>
+    <span className="block font-display text-2xl font-semibold leading-none tracking-[-0.03em] text-ink">40 000</span>
     <span className="mt-1.5 block text-xs font-light leading-snug text-muted">utilisateurs actifs</span>
   </li>
 </ul>

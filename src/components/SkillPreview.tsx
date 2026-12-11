@@ -5,8 +5,8 @@ import type { UIStrings } from '../data/i18n';
 
 function lineClass(line: string, inFrontmatter: boolean) {
   if (line === '---') return 'text-code-muted';
-  if (inFrontmatter) return 'text-[var(--code-key)]';
-  if (/^#{1,3}\s/.test(line)) return 'font-semibold text-[var(--code-heading)]';
+  if (inFrontmatter) return 'text-code-key';
+  if (/^#{1,3}\s/.test(line)) return 'font-semibold text-code-heading';
   if (/^\s*- \[ \]/.test(line)) return 'text-code-ink';
   return 'text-code-ink';
 }
@@ -35,7 +35,7 @@ export default function SkillPreview({ t }: { t: UIStrings }) {
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--code-line)] px-4 py-3">
         <FolderOpen size={15} className="text-code-muted" aria-hidden />
         <span className="font-mono text-xs text-code-muted">{SKILL_FOLDER}</span>
-        <span className="ml-auto rounded-full bg-[var(--code-key-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--code-key)]">
+        <span className="ml-auto rounded-full bg-[var(--code-key-tint)] px-2.5 py-0.5 text-xs font-semibold text-code-key">
           {t.skill.badge}
         </span>
       </div>
@@ -64,7 +64,7 @@ export default function SkillPreview({ t }: { t: UIStrings }) {
         </button>
       </div>
 
-      <pre className="max-h-[380px] overflow-auto py-3 font-mono text-[12.5px] leading-[1.65]" role="tabpanel">
+      <pre className="max-h-[380px] overflow-auto py-3 font-mono text-xs leading-[1.65]" role="tabpanel">
         {lines.map((line, i) => {
           const isDelim = line === '---';
           const inFm = active === 0 && fm === 1 && !isDelim;

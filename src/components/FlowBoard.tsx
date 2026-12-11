@@ -4,7 +4,7 @@ import { flowStrings, type Actor, type FlowBoardData } from '../data/covenantFlo
 import type { Lang } from '../types';
 
 const ACTOR: Record<Actor, { icon: typeof Bot; chip: string; dot: string }> = {
-  ai: { icon: Bot, chip: 'bg-[var(--ai-tint)] text-[var(--ai-text)]', dot: 'bg-[var(--ai)]' },
+  ai: { icon: Bot, chip: 'bg-[var(--ai-tint)] text-ai-text', dot: 'bg-[var(--ai)]' },
   human: { icon: UserRound, chip: 'border border-rule text-ink', dot: 'bg-ink' },
   system: { icon: Server, chip: 'bg-surface-2 text-ink', dot: 'bg-muted' },
   offline: { icon: MessagesSquare, chip: 'border border-line text-muted', dot: 'border border-muted' },
@@ -35,7 +35,7 @@ export default function FlowBoard({ id, lang, board, cta }: Props) {
       <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line px-5 py-4">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <p className="eyebrow text-muted">{board.eyebrow[lang]}</p>
-          <h3 className="mt-1 font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+          <h3 className="mt-1 font-display text-lg font-semibold leading-tight tracking-[-0.02em] text-ink">
             {board.title[lang]}
           </h3>
         </div>
@@ -118,7 +118,7 @@ export default function FlowBoard({ id, lang, board, cta }: Props) {
                         >
                           <Icon size={12} aria-hidden /> {actorLabel(n.actor)}
                         </span>
-                        <span className="text-[12.5px] font-light leading-snug text-ink">{n.label[lang]}</span>
+                        <span className="text-xs font-light leading-snug text-ink">{n.label[lang]}</span>
                       </span>
                     </li>
                   );
@@ -129,7 +129,7 @@ export default function FlowBoard({ id, lang, board, cta }: Props) {
                   {stage.frictions.map((f) => (
                     <li
                       key={f.en}
-                      className="tag bg-[var(--warn-tint)] text-[var(--warn-text)]"
+                      className="tag bg-[var(--warn-tint)] text-warn-text"
                     >
                       <TriangleAlert size={12} aria-hidden /> {f[lang]}
                     </li>

@@ -66,7 +66,7 @@ function Chip({ name }: { name: string }) {
   const isFile = name.endsWith('.md');
   const Icon = isFile ? FileText : Folder;
   return (
-    <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-2.5 py-1 font-mono text-[11px] text-ink">
+    <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-2.5 py-1 font-mono text-xs text-ink">
       <Icon size={11} className="shrink-0 text-muted" aria-hidden /> {name}
     </li>
   );
@@ -84,19 +84,19 @@ export default function RepoMap({ lang }: { lang: Lang }) {
           <p className="mt-2 inline-flex items-center gap-2 font-mono text-sm font-semibold text-accent-text">
             <FileText size={14} aria-hidden /> CLAUDE.md
           </p>
-          <p className="mt-1 text-[13px] font-medium leading-snug text-ink">{e.title}</p>
+          <p className="mt-1 text-sm font-medium leading-snug text-ink">{e.title}</p>
           <ol className="mt-4 space-y-2.5">
             {e.parts.map((p, i) => (
               <li key={p.title} className="flex gap-2.5">
-                <span className="font-display text-[12px] font-medium italic leading-[1.5] text-accent-text">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-xs font-medium italic leading-[1.5] text-accent-text">{String(i + 1).padStart(2, '0')}</span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-semibold leading-snug text-ink">{p.title}</span>
-                  <span className="block text-[12px] font-light leading-snug text-muted">{p.detail}</span>
+                  <span className="block text-sm font-semibold leading-snug text-ink">{p.title}</span>
+                  <span className="block text-xs font-light leading-snug text-muted">{p.detail}</span>
                 </span>
               </li>
             ))}
           </ol>
-          <p className="mt-4 border-t border-line pt-3 text-[12px] font-medium leading-snug text-olive-text">{e.goal}</p>
+          <p className="mt-4 border-t border-line pt-3 text-xs font-medium leading-snug text-olive-text">{e.goal}</p>
         </div>
 
         {/* L’arborescence */}
@@ -105,7 +105,7 @@ export default function RepoMap({ lang }: { lang: Lang }) {
           <ul className="mt-3 space-y-3">
             {TREE.map((g) => (
               <li key={g.group.en}>
-                <p className="mb-1.5 text-[12px] font-semibold text-ink">{g.group[lang]}</p>
+                <p className="mb-1.5 text-xs font-semibold text-ink">{g.group[lang]}</p>
                 <ul className="flex flex-wrap gap-1.5">
                   {g.items.map((it) => (
                     <Chip key={it} name={it} />
@@ -121,7 +121,7 @@ export default function RepoMap({ lang }: { lang: Lang }) {
       <div className="flex flex-col items-stretch gap-2 border-t border-line p-5 sm:flex-row sm:items-center">
         <div className="flex flex-1 items-start gap-2.5 rounded-2xl border border-line bg-bg p-3">
           <RefreshCw size={14} className="mt-0.5 shrink-0 text-olive-text" aria-hidden />
-          <p className="min-w-0 text-[12px] leading-snug">
+          <p className="min-w-0 text-xs leading-snug">
             <span className="block font-semibold text-ink">{f.auto}</span>
             <span className="font-light text-muted">{f.autoDetail}</span>
           </p>
@@ -132,7 +132,7 @@ export default function RepoMap({ lang }: { lang: Lang }) {
         </span>
         <div className="flex flex-1 items-start gap-2.5 rounded-2xl border border-line bg-bg p-3">
           <Folder size={14} className="mt-0.5 shrink-0 text-muted" aria-hidden />
-          <p className="min-w-0 text-[12px] leading-snug">
+          <p className="min-w-0 text-xs leading-snug">
             <span className="block font-semibold text-ink">{f.dev}</span>
             <span className="font-light text-muted">{f.devDetail}</span>
           </p>
@@ -143,7 +143,7 @@ export default function RepoMap({ lang }: { lang: Lang }) {
         </span>
         <div className="flex flex-1 items-start gap-2.5 rounded-2xl border border-line bg-bg p-3">
           <Link2 size={14} className="mt-0.5 shrink-0 text-muted" aria-hidden />
-          <p className="min-w-0 text-[12px] leading-snug">
+          <p className="min-w-0 text-xs leading-snug">
             <span className="block font-semibold text-ink">{f.preview}</span>
             <span className="font-light text-muted">{f.previewDetail}</span>
           </p>

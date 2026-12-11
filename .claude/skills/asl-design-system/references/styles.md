@@ -47,8 +47,8 @@ Le thème sombre suit les mêmes tokens, avec des valeurs à part dans `src/inde
 | Olive plein | Action principale | `bg-olive` + `text-olive-fg` |
 | Olive pâle | Élément positif : tag, résultat | `bg-olive-tint` + `text-olive-text` |
 | Bordeaux | Action secondaire en bouton-icône, numéro d’étape, pastille d’icône, lien, titre d’une réponse, calque de carte, socle d’un bouton à pastille bordeaux | `bg-accent` + `text-accent-fg`, `bg-accent-tint` + `text-accent-text` |
-| Turquoise | Ce qui vient de l’IA, et seulement ça : jamais en décoration (calque, socle, bulle, fond) | `bg-[var(--ai-tint)]` + `text-[var(--ai-text)]` |
-| Orange | Point de friction, alerte | `bg-[var(--warn-tint)]` + `text-[var(--warn-text)]` |
+| Turquoise | Ce qui vient de l’IA, et seulement ça : jamais en décoration (calque, socle, bulle, fond) | `bg-[var(--ai-tint)]` + `text-ai-text` |
+| Orange | Point de friction, alerte | `bg-[var(--warn-tint)]` + `text-warn-text` |
 | Vermillon | Ponctuation et petits éléments : puce, curseur, petite flèche, bouton d’envoi, calque de carte. Jamais un texte, jamais une grande surface | `bg-vermillion`, `text-vermillion` |
 
 ### Tokens réservés
@@ -80,11 +80,11 @@ Deux polices, pas une de plus : Gloock pour les grands titres, Outfit pour tout 
 | Usage | Classes |
 |---|---|
 | Grand titre (nom, titre de page) | `font-title font-normal`, 30 px et plus |
-| Chiffre clé | `font-display text-[1.7rem] font-semibold` |
-| Titre de section, titre de réponse | `font-display text-[1.2rem] font-bold` |
-| Texte courant | `text-[15px]` ou `text-sm` |
+| Chiffre clé | `font-display text-2xl font-semibold` |
+| Titre de section, titre de réponse | `font-display text-xl font-bold` |
+| Texte courant | `text-base` ou `text-sm` |
 | Petit libellé | `eyebrow` |
-| Légende, détail | `text-xs`, `text-[12.5px]` |
+| Légende, détail | `text-xs` |
 
 ### Règles
 

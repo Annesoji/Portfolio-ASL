@@ -138,7 +138,7 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
             aria-expanded={menuOpen}
             aria-controls={menuOpen ? 'slash-menu' : undefined}
             aria-activedescendant={menuOpen ? `slash-${menuIdx}` : undefined}
-            className="max-h-[200px] min-h-[40px] flex-1 resize-none bg-transparent py-2 text-[15px] leading-relaxed text-ink outline-none placeholder:font-light placeholder:text-muted"
+            className="max-h-[200px] min-h-[40px] flex-1 resize-none bg-transparent py-2 text-base leading-relaxed text-ink outline-none placeholder:font-light placeholder:text-muted"
           />
           {isStreaming ? (
             <button
@@ -157,7 +157,7 @@ export default function PromptInput({ t, isStreaming, onSend, onStop }: Props) {
               disabled={!value.trim()}
               aria-label={t.send}
               title={t.send}
-              className="t-all flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--send-bg)] text-[var(--send-fg)] hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="t-all flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--send-bg)] text-send-fg hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowUp size={18} strokeWidth={2.5} aria-hidden />
             </button>
